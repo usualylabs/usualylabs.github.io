@@ -8,5 +8,6 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
 The page collects nothing, sets no cookies and loads nothing from other sites. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
+- 1.1.2 (2026-11-30): Google Play links on the Android apps tile; fixed a script error that hid the live counts.
 - 1.1.1 (2026-11-30): ownership and licence notice in the footer.
 - 1.1.0 (2026-11-30): first public release.
