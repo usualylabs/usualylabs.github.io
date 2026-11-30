@@ -127,7 +127,7 @@ if (apps.length) {
   document.getElementById('appStat').textContent = `${apps.length} app${apps.length === 1 ? '' : 's'}${latest ? ' · latest release ' + new Date(latest + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}`;
   document.getElementById('appTags').innerHTML = [...new Set(apps.map(a => a.category).filter(Boolean))].map(c => `<span class="chip">${esc(c)}</span>`).join('');
   document.getElementById('appList').innerHTML = apps.map(a => {
-    const p = a.privacy || PRIVACY[a.slug];
+    const p = a.privacy ? (/^(https?:)?//.test(a.privacy) ? a.privacy : "/android-apps/" + a.privacy) : PRIVACY[a.slug];
     return `${esc(a.title)}${a.version ? ` <span style="opacity:.8">v${esc(a.version)}</span>` : ''}${p ? ` (<a href="${esc(p)}">privacy policy</a>)` : ''}`;
   }).join(' · ');
 }
