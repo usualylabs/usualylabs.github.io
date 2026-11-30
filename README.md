@@ -1,0 +1,11 @@
+# Usualy Labs
+
+Home page for https://usualylabs.github.io/ - little helpers for a usual day.
+
+- [Interactive HTMLs](https://usualylabs.github.io/interactive-htmls/): single-file tools that run in your browser.
+- [Android apps](https://usualylabs.github.io/android-apps/): apps for your phone.
+
+The page collects nothing, sets no cookies and loads nothing from other sites. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
+
+## Version history
+- 1.1.0 (2026-11-30): first public release.
