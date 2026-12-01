@@ -117,17 +117,17 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const PRIVACY = { 'expense-planner': '/android-apps/apps/expense-planner/privacy.html' };
 const tools = (window.TOOLS || []).filter(t => t && t.slug && (!t.status || t.status === 'approved'));
 if (tools.length) {
-  const themes = [...new Set(tools.map(t => t.category).filter(Boolean))];
+  const themes = [...new Set(tools.map(t => t.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en-GB"));
   document.getElementById('htmlStat').textContent = `${tools.length} tools in ${themes.length} themes`;
   document.getElementById('htmlThemes').innerHTML = themes.map(c => `<span class="chip">${esc(c)}</span>`).join('');
-  const pick = tools.slice().sort((a, b) => a.title.localeCompare(b.title)).slice(0, 5).map(t => esc(t.title));
+  const pick = tools.slice().sort((a, b) => a.title.localeCompare(b.title, "en-GB")).slice(0, 5).map(t => esc(t.title));
   document.getElementById('htmlList').innerHTML = pick.join(' · ') + (tools.length > 5 ? ` and ${tools.length - 5} more` : '');
 }
-const apps = (window.APPS || []).filter(a => a && a.slug);
+const apps = (window.APPS || []).filter(a => a && a.slug).sort((a, b) => a.title.localeCompare(b.title, "en-GB"));
 if (apps.length) {
   const latest = apps.map(a => a.released).filter(Boolean).sort().pop();
   document.getElementById('appStat').textContent = `${apps.length} app${apps.length === 1 ? '' : 's'}${latest ? ' · latest release ' + new Date(latest + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}`;
-  document.getElementById('appTags').innerHTML = [...new Set(apps.map(a => a.category).filter(Boolean))].map(c => `<span class="chip">${esc(c)}</span>`).join('');
+  document.getElementById('appTags').innerHTML = [...new Set(apps.map(a => a.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en-GB")).map(c => `<span class="chip">${esc(c)}</span>`).join('');
   document.getElementById('appList').innerHTML = apps.map(a => {
     const p = a.privacy ? (a.privacy.startsWith("/") || a.privacy.startsWith("http") ? a.privacy : "/android-apps/" + a.privacy) : PRIVACY[a.slug];
     return `${esc(a.title)}${a.version ? ` <span style="opacity:.8">v${esc(a.version)}</span>` : ''}${a.play || p ? ` (${[a.play ? `<a href="${esc(a.play)}">Google Play</a>` : '', p ? `<a href="${esc(p)}">privacy policy</a>` : ''].filter(Boolean).join(', ')})` : ''}`;
