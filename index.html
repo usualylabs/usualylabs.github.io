@@ -36,7 +36,8 @@ h1 span{color:var(--coral)}
 .tiles{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:-46px}
 .tile{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;box-shadow:var(--shadow);min-height:300px}
 .tile::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;margin-left:-32px;border-radius:3px;background:var(--tape);opacity:.95}
-.t1{--tape:var(--coral)}.t2{--tape:var(--mint)}
+.t1{--tape:var(--coral)}.t2{--tape:var(--mint)}.t3{--tape:var(--lilac)}
+.tile h2 .soon{font-size:13px;font-weight:700;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;background:var(--stat);color:var(--stat-ink);letter-spacing:0}
 .tile h2{margin:4px 0 0;font-size:25px;letter-spacing:-.01em}
 .tile h2 a{color:var(--ink);text-decoration:none}
 .tile h2 a::after{content:"";position:absolute;inset:0;border-radius:18px}
@@ -93,6 +94,15 @@ footer p{margin:6px 0}
 <span class="list" id="appList"><a href="/android-apps/apps/expense-planner/privacy.html">Expense Planner privacy policy</a></span>
 <span class="list"><a href="https://play.google.com/store/apps/dev?id=8431941512791971504">Usualy Labs on Google Play</a></span>
 <span class="go">Open Android apps →</span>
+</section>
+<section class="tile t3">
+<span class="ic" aria-hidden="true">🪺</span>
+<h2>Tech for home <span class="soon">Coming soon</span></h2>
+<p>Open-source projects that make the devices you already own work together at home.</p>
+<span class="stat">1 project in progress</span>
+<div class="chips"><span class="chip">Smart home</span><span class="chip">Open source</span></div>
+<span class="list"><b>OpenBaya</b>: the smart display you already own. Weaves your TV, phones and speakers into one family display for calendars, reminders and chores. Local-first, no new hardware.</span>
+<span class="go" style="color:var(--muted)">Coming soon</span>
 </section>
 </main>
 
