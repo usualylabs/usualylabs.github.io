@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBaya architecture</title>
+<meta name="claude:search" content="An interactive architecture map of a family assistant: phones, TV and smart speakers talking to one small cloud hub and database. Click a part to read what it does, play a data flow to see the path it takes, or pick a milestone to see which parts it builds. Black-and-white technical drawing with one yellow highlight, like an architect's plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm engineer's plan, exact and quiet.
+   IDEA: an architect's site plan of the household system, one drawing, callouts beside it.
+   PICTURE: the system drawing itself: home devices, the hub, outside services, paths that light up.
+   COLOUR and TYPE: white, black, concrete planes, safety yellow for the one thing in focus; Hanken Grotesk.
+   LAYOUT: modest title, big drawing, detail panel to its right (below on narrow screens), milestones band. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5d5d58,#a3a39d);--plane:light-dark(#d8d8d4,#2b2b29);--card:light-dark(#fff,#1f1f1e);--hi:#ffe600;--line:light-dark(#111,#ececea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+p.lede{max-width:68ch;color:var(--mute);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 12px}
+.bar span{color:var(--mute);font-size:14px;margin-right:4px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0;cursor:pointer}
+button[aria-pressed=true]{background:var(--hi);color:#111;border-color:#111}
+button:focus-visible,g.node:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.plan{background:var(--plane);padding:8px}
+.plan svg{display:block;width:100%;height:auto;color:var(--ink)}
+g.node{cursor:pointer}
+g.node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+g.node.future rect{stroke-dasharray:5 4}
+g.node.on rect{fill:var(--hi);stroke:#111}
+g.node.on text{fill:#111}
+g.node text{fill:currentColor;font-size:14px}
+g.node text.s{font-size:11.5px;fill:var(--mute)}
+g.node.on text.s{fill:#333}
+.edge path{fill:none;stroke:var(--line);stroke-width:1.4;transition:opacity .25s}
+.edge text{font-size:11px;fill:var(--mute);paint-order:stroke;stroke:var(--plane);stroke-width:4px}
+.dim .edge:not(.lit){opacity:.15}.dim g.node:not(.on){opacity:.45}
+.edge.lit path{stroke-width:3}.edge.lit text{fill:var(--ink);font-weight:700}
+.panel{border:1.5px solid var(--ink);padding:20px;background:var(--card)}
+.panel .k{font-size:13px;color:var(--mute);margin:14px 0 2px}
+.panel ul,.panel ol{margin:6px 0 0;padding-left:20px}.panel li{margin:3px 0}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--ink);margin:0 6px 6px 0}
+.tag.live{background:var(--ink);color:var(--bg)}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ms button{text-align:left;padding:14px;min-height:0;display:block;width:100%}
+.ms b{display:block;font-size:16px}.ms small{color:var(--mute);font-size:13px}
+.ms button[aria-pressed=true] small{color:#333}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:26px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.legend i.d{border-style:dashed}.legend i.y{background:var(--hi);border-color:#111}
+a{color:inherit}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.edge path{transition:none}}
+</style>
+</head>
+<body>
+<header class="band wrap" style="padding-bottom:0">
+  <h1>OpenBaya: one hub, every screen in the house</h1>
+  <p class="lede">Phones, the TV and both Echos talk to one small Cloudflare Worker and its database. Reading letters, PDFs and photos happens on the phone with free packages, so nothing is paid per use. Click a part, play a flow, or pick a milestone.</p>
+  <div class="bar" id="flows"><span>Play a flow</span></div>
+</header>
+<main class="band wrap" style="padding-top:0">
+  <div class="grid">
+    <div>
+      <div class="plan"><svg id="svg" viewBox="0 0 1000 612" role="img" aria-label="System drawing: home devices on the left, the OpenBaya hub with its API, crons, push sender and database in the middle, outside services on the right."></svg></div>
+      <div class="legend"><span><i></i>Live or in review</span><span><i class="d"></i>Planned</span><span><i class="y"></i>In focus</span></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <section style="margin-top:40px">
+    <h2>Milestones: which parts each one builds</h2>
+    <div class="ms" id="ms"></div>
+    <p class="note">Dates are targets and may move. <a href="./" target="_top">Back to OpenBaya</a>.</p>
+  </section>
+</main>
+<script>
+{
+const N=[
+ {id:"echo",x:40,y:60,t:"Echo speakers",s:"Kitchen and lounge",st:"future",by:["M8"],d:"Two Echos with the \"family board\" skill. Today: routine announcements only. M8 adds voice capture, lists and read-outs.",tech:["Alexa custom skill, English (UK)","Invocation: family board"]},
+ {id:"phone",x:40,y:220,t:"Phones",s:"Installed web app",st:"live",by:["M2","M2.5","M3","M4","M5","M6"],d:"iPhone and Android run the installable app: Today, Week, Lists, Family. Reads PDFs and photos on the phone itself, so letters never leave it.",tech:["PWA with service worker (offline shell)","pdfjs-dist, tesseract.js, chrono-node (M3, lazy-loaded)","Web Share to WhatsApp; share target on Android (M3)"]},
+ {id:"tv",x:40,y:400,t:"LG TV",s:"32-inch webOS",st:"live",by:["M7"],d:"Large-type family agenda in the TV browser, driven by the remote's D-pad. Spike passed: all sizes readable, page runs 20 minutes.",tech:["Same web app in TV mode","Shared device: no person, never sees private items"]},
+ {id:"net",x:40,y:530,t:"Home network",s:"Optional add-on",st:"future",by:["Add-on"],d:"Per-device view of Wi-Fi traffic (services and volume, not content). The hub can't see the home network, so this needs the router, NextDNS or a Pi-hole. Spike and consent first.",tech:["Router report, NextDNS or Pi-hole","Children's and unknown devices by default"]},
+ {id:"pwa",x:345,y:70,t:"Web app files",s:"Static assets",st:"live",by:["M2","M2.5","M3"],d:"The Worker serves the app shell: HTML, CSS, JS, icons, manifest and service worker.",tech:["hub/public, served by Workers static assets"]},
+ {id:"api",x:345,y:170,t:"API /api/v0",s:"Device tokens",st:"live",by:["M1","M2","M2.5","M3","M5","M6"],d:"One contract for every screen: setup, pairing, people, events, agenda, lists, rules, notifications. Privacy is enforced here: private items only reach their owner's devices.",tech:["api/openapi.yaml is the contract","Per-device bearer tokens, hashed at rest"]},
+ {id:"alexa",x:530,y:70,t:"Alexa endpoint",s:"Planned in M8",st:"future",by:["M8"],d:"Checks Amazon's signature and timestamp, parses the spoken sentence with the same capture parser, reads it back, and saves on \"yes\".",tech:["Same handlers as the API","Capture parser shared with phones"]},
+ {id:"push",x:530,y:180,t:"Push sender",s:"VAPID + aes128gcm",st:"live",by:["M2","M4"],d:"Signs and encrypts notifications with WebCrypto and sends them to each phone's push service. Dead subscriptions (404/410) are removed.",tech:["RFC 8291 payload encryption","RFC 8292 VAPID, keys as Worker secrets"]},
+ {id:"rules",x:530,y:290,t:"Rules engine",s:"Cron every minute",st:"live",by:["M2","M4","M6"],d:"Event reminders and the 07:30 morning summary today. M4 adds weekend look-ahead, prep-due, renewals at 60/30/7 days and bin night-before. Each send is claimed once per person.",tech:["notification_log dedupe","Up to 5 minutes late still sends"]},
+ {id:"sync",x:530,y:400,t:"Calendar sync",s:"Cron every 15 min",st:"live",by:["M1","M3"],d:"Pulls ICS feeds (school, council bins, Google) and merges them into events without duplicates.",tech:["ICS today; ical.js parsing","Google write-back waits on its spike"]},
+ {id:"d1",x:345,y:400,t:"D1 database",s:"SQLite at the edge",st:"live",by:["M1","M2.5","M3","M5","M6"],d:"Household, people, devices, events, lists, rules, notification log. Later: event kinds, meals, purchases, stock, routines.",tech:["Migrations 0001 to 0005","Free tier"]},
+ {id:"alexasvc",x:800,y:60,t:"Amazon Alexa",s:"Voice service",st:"future",by:["M8"],d:"Turns speech into a skill request and speaks our reply.",tech:["Signed HTTPS requests"]},
+ {id:"pushsvc",x:800,y:180,t:"Push services",s:"Apple, Google",st:"live",by:["M2"],d:"Deliver encrypted notifications to the phones. They can't read the content.",tech:["Web Push standard"]},
+ {id:"feeds",x:800,y:400,t:"Calendar feeds",s:"School, council, Google",st:"live",by:["M1","M3"],d:"Public or secret ICS links the family already has.",tech:["Read-only, polled"]}
+];
+const E=[
+ {a:"phone",b:"pwa",l:"loads app",f:["capture","lists"]},
+ {a:"phone",b:"api",l:"reads, writes",f:["capture","lists"]},
+ {a:"tv",b:"api",l:"agenda",f:["tv"]},
+ {a:"api",b:"d1",l:"SQL",f:["capture","lists","tv","voice"]},
+ {a:"echo",b:"alexasvc",l:"speech",f:["voice"],via:[[115,26],[875,26]]},
+ {a:"alexasvc",b:"alexa",l:"signed request",f:["voice"]},
+ {a:"alexa",b:"api",l:"same handlers",f:["voice"]},
+ {a:"rules",b:"d1",l:"what's due",f:["remind"]},
+ {a:"rules",b:"push",l:"send",f:["remind"]},
+ {a:"push",b:"pushsvc",l:"encrypted",f:["remind"]},
+ {a:"pushsvc",b:"phone",l:"notification",f:["remind"],via:[[970,208],[970,596],[20,596],[20,248]]},
+ {a:"sync",b:"feeds",l:"fetch ICS",f:["sync"]},
+ {a:"sync",b:"d1",l:"merge",f:["sync"]}
+];
+const F=[
+ {id:"capture",t:"Capture a letter",steps:["Pick a PDF or photo on the phone, or paste a message","pdfjs-dist or tesseract.js reads it on the phone","chrono-node and keyword rules fill a draft: date, time, place, kind, prep items","You check the confirm card, then the app sends only the fields to the API","Saved as an event plus prep items in D1"]},
+ {id:"remind",t:"Send a reminder",steps:["Every minute the rules engine looks for what's due","It claims each send once per person in the notification log","The push sender encrypts and signs the message","Apple or Google push delivers it to the phone"]},
+ {id:"lists",t:"Add to a list",steps:["Quick-add on the Lists tab (car park, shopping, thinking leaf)","API stores it with list, visibility and creator","Private items are only returned to the creator's devices","Share the shopping list to WhatsApp from the phone"]},
+ {id:"sync",t:"Sync calendars",steps:["Every 15 minutes the sync cron fetches each ICS feed","Events are matched and merged without duplicates","Phones and TV see them on next refresh"]},
+ {id:"tv",t:"Show on the TV",steps:["The TV opens the app in TV mode with its own device token","It reads the agenda through the API","Private items never reach a shared device"]},
+ {id:"voice",t:"Speak an event (M8)",steps:["\"Alexa, tell family board GP for Sam Tuesday at 10\"","Amazon sends a signed request to the hub's Alexa endpoint","The capture parser reads the sentence; Alexa reads it back with the day","\"Yes\" saves it through the same handlers as the API"]}
+];
+const M=[
+ {id:"M1",t:"M0–M1 Foundations and shared brain",d:"Done",g:"Hub, database, setup and pairing, ICS sync, chores."},
+ {id:"M2",t:"M2 Phones",d:"Live, closing ~13 Dec",g:"Installable app, push notifications, reminder rules, morning summary."},
+ {id:"M2.5",t:"M2.5 Car park and lists",d:"21 Dec 2026",g:"Private and family car park, shopping, thinking leaf, prep items. PR #38."},
+ {id:"M3",t:"M3 Smart capture",d:"11 Jan 2027",g:"Paste, photo or PDF to a checked event, using free packages on the phone."},
+ {id:"M4",t:"M4 Plan ahead",d:"25 Jan 2027",g:"Weekend look-ahead, prep reminders, renewals, bin night-before, layers."},
+ {id:"M5",t:"M5 Meals and shopping",d:"15 Feb 2027",g:"Diet plan to shopping list, shop view, purchase history, stock."},
+ {id:"M6",t:"M6 Routine planner",d:"1 Mar 2027",g:"Laundry and uniforms planned backwards around busy days."},
+ {id:"M7",t:"M7 TV display",d:"15 Mar 2027",g:"Large-type agenda, layers and Coming up on the LG TV."},
+ {id:"M8",t:"M8 Alexa",d:"5 Apr 2027",g:"Voice capture, voice lists and read-outs on both Echos."},
+ {id:"M9",t:"M9 Go public",d:"19 Apr 2027",g:"Guide, threat model, licence, ready for other families."},
+ {id:"Add-on",t:"Add-on: Home network",d:"After M9, optional",g:"Spike and consent model for per-device traffic."}
+];
+const svg=document.getElementById("svg"),panel=document.getElementById("panel"),W=150,H=56;
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ctr=n=>[n.x+W/2,n.y+H/2];
+function clip(n,[px,py]){const[cx,cy]=ctr(n),dx=px-cx,dy=py-cy,k=Math.min(Math.abs((W/2)/(dx||1e-9)),Math.abs((H/2)/(dy||1e-9)));return[cx+dx*k,cy+dy*k]}
+function edgeSvg(e,i){const A=byId[e.a],B=byId[e.b],via=e.via||[];const first=via[0]||ctr(B),last=via[via.length-1]||ctr(A);
+ const pts=[clip(A,first),...via,clip(B,last)];const d="M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" L");
+ const mid=via.length?[(pts[1][0]+pts[2][0])/2,(pts[1][1]+pts[2][1])/2]:[(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2];
+ return `<g class="edge" data-i="${i}"><path d="${d}" marker-end="url(#ah)"/><text x="${mid[0]}" y="${mid[1]-5}" text-anchor="middle">${esc(e.l)}</text></g>`}
+svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="320" y="44" width="390" height="430" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="330" y="62" font-size="12" fill="currentColor" font-weight="700">openbaya-hub · Cloudflare Worker, free tier</text>
+<text x="40" y="48" font-size="12" fill="currentColor" font-weight="700">At home</text>
+<text x="800" y="48" font-size="12" fill="currentColor" font-weight="700">Outside services</text>
+${E.map(edgeSvg).join("")}
+${N.map(n=>`<g class="node ${n.st==="future"?"future":""}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}"/><text x="${n.x+12}" y="${n.y+24}" font-weight="700">${esc(n.t)}</text><text class="s" x="${n.x+12}" y="${n.y+42}">${esc(n.s)}</text></g>`).join("")}`;
+const nodes=[...svg.querySelectorAll("g.node")],edges=[...svg.querySelectorAll(".edge")];
+const fBar=document.getElementById("flows"),msBox=document.getElementById("ms");
+fBar.insertAdjacentHTML("beforeend",F.map(f=>`<button data-f="${f.id}" aria-pressed="false">${esc(f.t)}</button>`).join(""));
+msBox.innerHTML=M.map(m=>`<button data-m="${esc(m.id)}" aria-pressed="false"><b>${esc(m.t)}</b><small>${esc(m.d)}</small><br>${esc(m.g)}</button>`).join("");
+function reset(){svg.classList.remove("dim");nodes.forEach(g=>g.classList.remove("on"));edges.forEach(g=>g.classList.remove("lit"));document.querySelectorAll("[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed","false"))}
+function light(ids,edgeIdx){svg.classList.add("dim");nodes.forEach(g=>g.classList.toggle("on",ids.includes(g.dataset.id)));edges.forEach(g=>g.classList.toggle("lit",edgeIdx.includes(+g.dataset.i)))}
+function showNode(id){reset();const n=byId[id];const ei=E.map((e,i)=>e.a===id||e.b===id?i:-1).filter(i=>i>=0);light([id],ei);
+ panel.innerHTML=`<span class="tag ${n.st==="live"?"live":""}">${n.st==="live"?"Live":"Planned"}</span><h2>${esc(n.t)}</h2><p>${esc(n.d)}</p><p class="k">How</p><ul>${n.tech.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="k">Built or extended in</p>${n.by.map(b=>`<span class="tag">${esc(b)}</span>`).join("")}<p class="k">Talks to</p><ul>${ei.map(i=>{const e=E[i];const o=e.a===id?e.b:e.a;return`<li>${esc(byId[o].t)}: ${esc(e.l)}</li>`}).join("")}</ul>`;
+ save("n:"+id)}
+function showFlow(id){reset();const f=F.find(x=>x.id===id);const ei=E.map((e,i)=>e.f.includes(id)?i:-1).filter(i=>i>=0);const ids=[...new Set(ei.flatMap(i=>[E[i].a,E[i].b]))];light(ids,ei);
+ fBar.querySelector(`[data-f="${id}"]`).setAttribute("aria-pressed","true");
+ panel.innerHTML=`<span class="tag">Flow</span><h2>${esc(f.t)}</h2><ol>${f.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;save("f:"+id)}
+function showMs(id){reset();const m=M.find(x=>x.id===id);const ids=N.filter(n=>n.by.includes(id)||(id==="M1"&&n.by.includes("M1"))).map(n=>n.id);light(ids,[]);
+ msBox.querySelector(`[data-m="${CSS.escape(id)}"]`).setAttribute("aria-pressed","true");
+ panel.innerHTML=`<span class="tag">Milestone</span><h2>${esc(m.t)}</h2><p class="k">Target</p><p style="margin:0">${esc(m.d)}</p><p class="k">Goal</p><p style="margin:0">${esc(m.g)}</p><p class="k">Parts it touches (yellow)</p><ul>${ids.map(i=>`<li>${esc(byId[i].t)}</li>`).join("")||"<li>None</li>"}</ul>`;save("m:"+id)}
+function save(v){try{localStorage.setItem("ob-arch",v)}catch(e){}}
+svg.addEventListener("click",e=>{const g=e.target.closest("g.node");if(g)showNode(g.dataset.id)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest("g.node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showNode(g.dataset.id)}});
+fBar.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)showFlow(b.dataset.f)});
+msBox.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)showMs(b.dataset.m)});
+let start="f:capture";try{start=localStorage.getItem("ob-arch")||start}catch(e){}
+const[k,v]=start.split(/:(.*)/);try{({n:showNode,f:showFlow,m:showMs})[k](v)}catch(e){showFlow("capture")}
+}
+</script>
+</body>
+</html>
