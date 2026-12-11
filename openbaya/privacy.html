@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBaya · Privacy and disclaimer</title>
+<meta name="description" content="How OpenBaya handles your family's data (it stays in your own Cloudflare account), what passes through other companies, and the disclaimer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪺</text></svg>">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><i aria-hidden="true">🪺</i>Open<span>Baya</span></a>
+  <nav class="links" aria-label="Site"><a class="hide-sm" href="./">Home</a><a class="hide-sm" href="install.html">Install</a><a class="hide-sm" href="guide.html">Guide</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+</div></header>
+
+<div class="page-hero"><div class="wrap narrow">
+  <span class="eyebrow">Privacy and disclaimer</span>
+  <h1>Your family's data stays in your nest.</h1>
+  <p class="lead">OpenBaya is software you run yourself. There is no OpenBaya company, server or account. The author never sees, receives or stores your data, and has no way to.</p>
+  <p style="color:var(--muted);font-size:14.5px">Last updated December 2026.</p>
+</div></div>
+
+<main class="doc"><div class="wrap narrow">
+
+<h2>Where your data lives</h2>
+<ul>
+<li><b>Your hub</b>: a Cloudflare Worker and D1 database in <b>your own</b> Cloudflare account. It holds your household's names and colours, events, lists, meals, gifts, routines, reminders and device records. Cloudflare's privacy policy applies to your account.</li>
+<li><b>Calendar links and iCloud passwords</b> are encrypted on the hub with your own key.</li>
+<li><b>Devices</b> join with one-time codes; their tokens are stored only as hashes. Remove any device at any time; the primary phone can factory-reset everything.</li>
+</ul>
+
+<h2>What stays on the phone</h2>
+<p>Pasted messages, photos, PDFs and speech are read <b>on the phone</b> with open-source readers (Tesseract, pdf.js, chrono). They are never uploaded. Only the event you check and tap <b>Add</b> on is saved. Speech uses the phone's own speech recognition, which on some phones is done by Apple or Google.</p>
+
+<h2>What passes through other companies</h2>
+<div class="table-scroll"><table><thead><tr><th>Service</th><th>When</th><th>What it sees</th></tr></thead><tbody>
+<tr><td>Apple / Google push</td><td>Notifications on phones</td><td>The notification, encrypted end to end to the phone (Web Push).</td></tr>
+<tr><td>Calendar providers</td><td>Links you add</td><td>Requests for your feeds, from your hub.</td></tr>
+<tr><td>Amazon</td><td>Only if you set up Alexa</td><td>What you say to the skill and the hub's answers. Alexa notifications carry no text.</td></tr>
+<tr><td>Voice Monkey</td><td>Only if you set it up</td><td>The text of each alert spoken aloud (up to your daily limit). A small third-party service: read its terms first.</td></tr>
+</tbody></table></div>
+<p>Nothing else: <b>no analytics, no ads, no tracking, no AI services, nothing sold.</b></p>
+
+<h2>This website</h2>
+<p>This site is hosted by GitHub Pages. It sets no cookies, loads no trackers or third-party scripts, and has no forms. GitHub may log visits as any web host does (see GitHub's privacy statement).</p>
+
+<h2>Children</h2>
+<p>You can add children to your household; their names live only in your hub. Children don't receive reminders on their own. Add no more detail about children than your family needs.</p>
+
+<h2>Your control</h2>
+<p>Everything is yours: export it any time (<code>npx wrangler d1 export openbaya --remote</code>), change it, or delete it (Family → Factory reset, or delete the Worker and database in Cloudflare).</p>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<div class="note warn">OpenBaya is a free hobby project provided <b>as is</b>, without warranty of any kind (MIT licence). It is <b>not</b> a medical, safety or emergency system.</div>
+<ul>
+<li><b>Don't rely on it alone</b> for anything that matters if missed: medication, appointments you can't miss, renewals with penalties, school deadlines. Notifications can be delayed or dropped by phones, push services, Amazon or Voice Monkey.</li>
+<li>Calendar feeds, text recognition and date reading can be wrong. Check what it fills in before saving.</li>
+<li>You are responsible for your own Cloudflare, Amazon and Voice Monkey accounts, their terms and any costs (their free tiers cover a normal family).</li>
+<li>Keep your setup key, calendar key, Alexa link and backups private.</li>
+<li>The screenshots and video on this site show a made-up family.</li>
+<li>Alexa, Echo, Cloudflare, LG, webOS, WhatsApp, iPhone, Android and Voice Monkey are trademarks of their owners. OpenBaya isn't affiliated with or endorsed by any of them.</li>
+</ul>
+
+<h2>Security</h2>
+<p>Found a security problem? Please report it privately through GitHub's "Report a vulnerability" on the <a href="https://github.com/usualylabs/openbaya-home/security">repository</a>, not in a public issue.</p>
+
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>🪺 OpenBaya · a <a href="../">Usualy Labs</a> project</span>
+  <a href="./">Home</a><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="https://github.com/usualylabs/openbaya-home">GitHub</a>
+  <span class="spacer">MIT licence</span>
+</div></footer>
+</body>
+</html>

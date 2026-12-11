@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install OpenBaya · step by step</title>
+<meta name="description" content="Install OpenBaya, the free family display, in about 15 minutes: accounts, the hub, phones, TV, Alexa, Voice Monkey and calendars.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪺</text></svg>">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><i aria-hidden="true">🪺</i>Open<span>Baya</span></a>
+  <nav class="links" aria-label="Site"><a class="hide-sm" href="./">Home</a><a href="install.html" aria-current="page">Install</a><a class="hide-sm" href="guide.html">Guide</a><a class="hide-sm" href="privacy.html">Privacy</a><a class="hide-sm" href="https://github.com/usualylabs/openbaya-home">GitHub</a></nav>
+</div></header>
+
+<div class="page-hero"><div class="wrap narrow">
+  <span class="eyebrow">Install guide</span>
+  <h1>From nothing to your family's hub in 15 minutes.</h1>
+  <p class="lead">One computer for the setup, then everything happens on phones. Nothing here costs money. Add the TV (5 minutes) and Alexa (15 minutes) whenever you like.</p>
+  <nav class="toc" aria-label="On this page"><a href="#accounts">0 · Accounts</a><a href="#hub">1 · The hub</a><a href="#phone">2 · First phone</a><a href="#others">3 · Other phones</a><a href="#tv">4 · TV</a><a href="#alexa">5 · Alexa</a><a href="#voice">6 · Spoken alerts</a><a href="#calendars">7 · Calendars</a><a href="#running">Keeping it running</a><a href="#trouble">Troubleshooting</a><a href="#ai">With an AI</a></nav>
+</div></div>
+
+<main class="doc"><div class="wrap narrow">
+
+<h2 id="accounts">0 · Accounts you need</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Account</th><th>For</th><th>Cost</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><a href="https://dash.cloudflare.com/sign-up">Cloudflare</a></td><td>The hub (always)</td><td>Free plan</td><td>Turn on two-factor sign-in: your family's calendar lives here.</td></tr>
+<tr><td><a href="https://developer.amazon.com">Amazon developer</a></td><td>Alexa (optional)</td><td>Free</td><td>Use the <b>same Amazon account as your Echos</b>. No AWS account needed.</td></tr>
+<tr><td><a href="https://voicemonkey.io">Voice Monkey</a></td><td>Echos speaking alerts (optional)</td><td>Free: 200 a month</td><td>A third-party service; see <a href="privacy.html">privacy</a>.</td></tr>
+<tr><td><a href="https://github.com">GitHub</a></td><td>Only to suggest changes</td><td>Free</td><td>Not needed to install or update.</td></tr>
+</tbody></table></div>
+<p>On the computer (Windows, Mac or Linux): <a href="https://nodejs.org">Node.js 22 LTS</a> and <a href="https://git-scm.com">Git</a>. Windows: <code>winget install OpenJS.NodeJS.LTS Git.Git</code>. Mac: <code>brew install node git</code>.</p>
+
+<h2 id="hub">1 · The hub (5 minutes)</h2>
+<pre>git clone https://github.com/usualylabs/openbaya-home.git openbaya
+cd openbaya
+npm install
+npm run setup</pre>
+<p><code>npm run setup</code> tells you what it's doing at each step:</p>
+<ol class="steps">
+<li><b>Cloudflare sign-in.</b> A browser opens the first time; allow access.</li>
+<li><b>Database.</b> Makes a D1 database called <code>openbaya</code> and saves its id in <code>hub/wrangler.toml</code>.</li>
+<li><b>Tables.</b> Creates them (later updates only ever add).</li>
+<li><b>Online.</b> Deploys to <code>https://openbaya-hub.&lt;your-subdomain&gt;.workers.dev</code>.</li>
+<li><b>Keys.</b> Makes the setup key, calendar encryption key and notification keys, and stores them in Cloudflare. The setup and calendar keys are also written to <code>openbaya-keys.txt</code>.</li>
+<li><b>Check.</b> Waits until the hub answers, then prints the address and your <b>setup key</b>.</li>
+</ol>
+<div class="note warn"><b>Keep your keys safe.</b> Move <code>openbaya-keys.txt</code> into a password manager, then delete the file. The setup key creates your family; the calendar key is needed to restore calendar links from a backup.</div>
+<p>Safe to run again: it skips what's already done. If something fails it shows Cloudflare's message (see <a href="#trouble">Troubleshooting</a>).</p>
+<details class="faq"><summary>Prefer to do it by hand?</summary>
+<pre>cd hub
+npx wrangler login
+npx wrangler d1 create openbaya        <span class="c"># copy the database_id into hub/wrangler.toml</span>
+npm run db:migrate:remote
+npm run deploy                          <span class="c"># prints your address</span>
+node scripts/config-key.mjs             <span class="c"># → CONFIG_KEY</span>
+node scripts/vapid.mjs                  <span class="c"># → VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY</span>
+npx wrangler secret put SETUP_KEY       <span class="c"># a long passphrase you make up</span>
+npx wrangler secret put CONFIG_KEY
+npx wrangler secret put VAPID_PUBLIC_KEY
+npx wrangler secret put VAPID_PRIVATE_KEY
+npx wrangler secret put VAPID_SUBJECT   <span class="c"># your hub's address</span></pre></details>
+
+<h2 id="phone">2 · The first phone (3 minutes)</h2>
+<ol class="steps">
+<li>On the phone, open your hub's address.</li>
+<li><b>Add it to the Home Screen first.</b> iPhone: Safari → Share → <b>Add to Home Screen</b>. Android: Chrome menu → <b>Install app</b>. Open it from the new icon (on iPhone, notifications only work this way).</li>
+<li>Tap <b>Set up your family</b>: the setup key, your home's name, and everyone who lives there, each with a colour. Pick which one is you.</li>
+<li>Family → This device → <b>turn notifications on</b> → <b>Send a test</b>.</li>
+</ol>
+<div class="note">This phone is the <b>primary</b> device: the only one that can remove devices or factory-reset. It can hand the role to another phone. Times are UK time.</div>
+<div class="shot-row">
+<figure><img src="media/phone-today.jpg" alt="Today screen" loading="lazy"><figcaption>Today, once you're set up</figcaption></figure>
+<figure><img src="media/phone-family.jpg" alt="Family screen" loading="lazy"><figcaption>Family: people, devices, settings</figcaption></figure>
+<figure><img src="media/theme-blossom.jpg" alt="Blossom theme" loading="lazy"><figcaption>Pick a theme at the top</figcaption></figure>
+</div>
+
+<h2 id="others">3 · Everyone else's phones (1 minute each)</h2>
+<p>On a set-up phone: Family → <b>+ Add a device</b> shows a 6-digit code for 10 minutes. On the new phone open the hub's address, choose <b>Join</b>, enter the code, then add it to the Home Screen and turn notifications on.</p>
+
+<h2 id="tv">4 · The TV (5 minutes)</h2>
+<ul>
+<li><b>Any smart TV with a browser:</b> open <code>&lt;your hub&gt;/tv</code>. Type the code it shows into Family → <b>+ Add a TV</b> on a phone. Bookmark the page.</li>
+<li><b>LG webOS, opening straight to OpenBaya:</b> follow <a href="https://github.com/usualylabs/openbaya-home/blob/main/tv/webos/README.md">tv/webos/README.md</a> (put your hub's address in <code>tv/webos/index.html</code> first).</li>
+<li><b>Remote:</b> 1–4 or left/right switch views, <b>0</b> refreshes, Back returns to Today. The TV theme is chosen on a phone: Family → TV theme.</li>
+</ul>
+<div class="tv" style="margin:26px 0 60px"><img src="media/tv-forest-week.jpg" alt="The TV's Week view" loading="lazy"></div>
+
+<h2 id="alexa">5 · Alexa (optional, 15 minutes)</h2>
+<ol class="steps">
+<li>On a phone: Family → <b>+ Add Alexa</b>. Copy the link it shows. It's shown once; treat it like a password.</li>
+<li>On the computer, in the <code>openbaya</code> folder: <code>npm run setup:alexa</code> and paste the link. Sign in to Amazon with the account your Echos use, and answer <b>No</b> to linking AWS. It creates your private "Family board" skill, uploads the voice model, allows notifications, turns on testing and stores the skill's keys on your hub.</li>
+<li>Alexa app: More → Skills &amp; Games → Your Skills → <b>Dev</b> → Family board → <b>Enable to use</b>, and allow <b>Alexa Notifications</b>.</li>
+<li>Every Echo: Settings → Language → <b>English (UK)</b>.</li>
+<li>Say: "Alexa, ask family board what's on today."</li>
+</ol>
+<p>Doing it by hand in the Alexa developer console: <a href="https://github.com/usualylabs/openbaya-home/blob/main/alexa/README.md">alexa/README.md</a>. The skill stays private to your Amazon account.</p>
+
+<h2 id="voice">6 · Echos saying alerts out loud (optional)</h2>
+<ol class="steps">
+<li>Sign up at voicemonkey.io with your Amazon login and enable the <b>Voice Monkey</b> skill in the Alexa app.</li>
+<li>Voice Monkey → <b>Speakers → Add New Speaker</b> for each Echo; note each speaker's ID. Copy your API token (v3).</li>
+<li>In the <code>hub</code> folder: <code>npx wrangler secret put VOICEMONKEY_TOKEN</code>, then <code>npx wrangler secret put VOICEMONKEY_DEVICE</code> (IDs separated by commas).</li>
+<li>App → Family → under Devices: set <b>Echo announcements a day</b> (default 6, 0 = never) and tap <b>Test the Echos</b>.</li>
+</ol>
+<div class="note">Alerts are said twice, never between 9 pm and 7 am, and never more than your daily limit. The rest still wait for "Alexa, ask family board what did I miss".</div>
+
+<h2 id="calendars">7 · Calendars (2 minutes each)</h2>
+<p>Family → <b>+ Add a calendar link</b>: paste an .ics link (school, council bins, holidays, or a Google calendar's "secret address in iCal format"). Family → <b>+ Add iCloud calendars</b> uses an app-specific password from appleid.apple.com. Links are encrypted on your hub and synced every 15 minutes.</p>
+
+<h2 id="running">Keeping it running</h2>
+<div class="table-scroll"><table><tbody>
+<tr><td>Update</td><td><code>npm run update</code> in the <code>openbaya</code> folder, then tap ↻ in the app (0 on the TV). Your data stays as it is.</td></tr>
+<tr><td>Back up</td><td><code>cd hub</code> then <code>npx wrangler d1 export openbaya --remote --output backup.sql</code>. Keep it with your calendar key.</td></tr>
+<tr><td>Cost</td><td>A family fits well inside Cloudflare's free tier.</td></tr>
+<tr><td>Start again</td><td>Primary phone: Family → Factory reset. Deletes everything; your setup key works again.</td></tr>
+<tr><td>Remove</td><td>Cloudflare dashboard: delete the <code>openbaya-hub</code> Worker and <code>openbaya</code> database. Alexa console: delete the skill.</td></tr>
+</tbody></table></div>
+
+<h2 id="trouble">Troubleshooting</h2>
+<div class="table-scroll"><table><thead><tr><th>You see</th><th>Try</th></tr></thead><tbody>
+<tr><td>"Not signed in to Cloudflare"</td><td><code>npx wrangler login</code> in <code>hub</code>, then <code>npm run setup</code> again.</td></tr>
+<tr><td>No workers.dev address</td><td>Cloudflare → Workers → openbaya-hub → Settings → Domains → enable workers.dev.</td></tr>
+<tr><td><code>/health</code> says <code>"db":"error"</code></td><td>Run <code>npm run setup</code> again (database id or tables missing).</td></tr>
+<tr><td>"Already set up"</td><td>Your family exists: join with a code from Family → + Add a device.</td></tr>
+<tr><td>No notifications on iPhone</td><td>Open OpenBaya from the Home Screen icon, turn them on there. Check Focus modes.</td></tr>
+<tr><td>App looks old after an update</td><td>Tap ↻ at the top right.</td></tr>
+<tr><td>A calendar says "Problem"</td><td>Copy a fresh .ics link.</td></tr>
+<tr><td>Alexa: "I don't know that"</td><td>Every Echo must be English (UK); enable the skill under Dev skills.</td></tr>
+<tr><td>Echo has notifications but no light</td><td>Some Echo models show no ring. Ask "Alexa, what are my notifications?", or use Voice Monkey.</td></tr>
+<tr><td>Echo doesn't speak</td><td>Quiet 9 pm–7 am and after the daily limit; Family → Test the Echos says which.</td></tr>
+</tbody></table></div>
+
+<h2 id="ai">Installing with an AI assistant</h2>
+<p>Claude Code or a similar coding assistant can do the computer part with you. Give it this prompt:</p>
+<pre>Clone https://github.com/usualylabs/openbaya-home, read docs/AI-GUIDE.md,
+and help me set up OpenBaya for my family.</pre>
+<p>You still sign in to Cloudflare and Amazon yourself, and keep your keys private. The <a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/AI-GUIDE.md">AI guide</a> also explains the code, for anyone building their own version.</p>
+
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>🪺 OpenBaya · a <a href="../">Usualy Labs</a> project</span>
+  <a href="./">Home</a><a href="guide.html">Guide</a><a href="privacy.html">Privacy &amp; disclaimer</a><a href="https://github.com/usualylabs/openbaya-home">GitHub</a>
+  <span class="spacer">MIT licence</span>
+</div></footer>
+</body>
+</html>
