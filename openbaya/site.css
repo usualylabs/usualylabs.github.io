@@ -514,3 +514,5 @@ footer.site a {
 footer.site .spacer {
   margin-left: auto;
 }
+.logo img.mark { height: 34px; width: auto; display: block; }
+img.inl { display: inline-block; height: 1.35em; width: auto; vertical-align: -0.3em; }
