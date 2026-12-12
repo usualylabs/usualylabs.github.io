@@ -3,6 +3,8 @@
   color-scheme: light;
   --bg: #fff8f0;
   --bg2: #fdf1e6;
+  --glow-a: #ffe2d1;
+  --glow-b: #e2ecff;
   --surface: #ffffff;
   --ink: #1f2540;
   --muted: #5a6080;
@@ -24,6 +26,8 @@
     color-scheme: dark;
     --bg: #0f1424;
     --bg2: #141a2e;
+    --glow-a: #3a2430;
+    --glow-b: #1d2a4a;
     --surface: #1a2138;
     --ink: #eef0fa;
     --muted: #a9aecb;
@@ -295,14 +299,8 @@ h3 {
 /* Pages (install, guide, privacy) */
 .page-hero {
   padding: 70px 0 36px;
-  background: radial-gradient(900px 400px at 15% -10%, #ffe2d1 0%, transparent 60%),
-    radial-gradient(800px 380px at 95% 0%, #e2ecff 0%, transparent 60%);
-}
-@media (prefers-color-scheme: dark) {
-  .page-hero {
-    background: radial-gradient(900px 400px at 15% -10%, #3a2430 0%, transparent 60%),
-      radial-gradient(800px 380px at 95% 0%, #1d2a4a 0%, transparent 60%);
-  }
+  background: radial-gradient(900px 400px at 15% -10%, var(--glow-a) 0%, transparent 60%),
+    radial-gradient(800px 380px at 95% 0%, var(--glow-b) 0%, transparent 60%);
 }
 .page-hero h1 {
   font-size: clamp(38px, 6vw, 62px);
