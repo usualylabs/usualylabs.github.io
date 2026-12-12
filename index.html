@@ -130,7 +130,11 @@ if (tools.length) {
   const themes = [...new Set(tools.map(t => t.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en-GB"));
   document.getElementById('htmlStat').textContent = `${tools.length} tools in ${themes.length} themes`;
   document.getElementById('htmlThemes').innerHTML = themes.map(c => `<span class="chip">${esc(c)}</span>`).join('');
-  const pick = tools.slice().sort((a, b) => a.title.localeCompare(b.title, "en-GB")).slice(0, 5).map(t => esc(t.title));
+  // Newest tools first (add new slugs to the front), then the rest alphabetically.
+  const NEW = ['moving-home-checklist', 'uk-standard-visitor-visa'];
+  const rank = t => { const i = NEW.indexOf(t.slug); return i < 0 ? NEW.length : i; };
+  const link = t => `<a href="/interactive-htmls/tools/${esc(t.slug)}/">${esc(t.title)}</a>${NEW.includes(t.slug) ? ' <span class="soon">New</span>' : ''}`;
+  const pick = tools.slice().sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, "en-GB")).slice(0, 5).map(link);
   document.getElementById('htmlList').innerHTML = pick.join(' · ') + (tools.length > 5 ? ` and ${tools.length - 5} more` : '');
 }
 const apps = (window.APPS || []).filter(a => a && a.slug).sort((a, b) => a.title.localeCompare(b.title, "en-GB"));
