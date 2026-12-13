@@ -1,12 +1,12 @@
 # Usualy Labs
 
-Home page for https://vivekmanivel.github.io/ - little helpers for a usual day.
+Home page for https://usualylabs.github.io/ - little helpers for a usual day.
 
-- [Interactive HTMLs](https://vivekmanivel.github.io/interactive-htmls/): single-file tools that run in your browser. Newest:
-  - [ILR Documents and Letters](https://vivekmanivel.github.io/interactive-htmls/tools/uk-ilr-documents/) and the [ILR Eligibility Calculator](https://vivekmanivel.github.io/interactive-htmls/tools/uk-indefinite-leave-to-remain/): your UK settlement date, checklist and letters.
-  - [Moving Home Checklist](https://vivekmanivel.github.io/interactive-htmls/tools/moving-home-checklist/): every place to update your address, grouped by area and ranked from do-now to can-wait.
-  - [Standard Visitor Visa](https://vivekmanivel.github.io/interactive-htmls/tools/uk-standard-visitor-visa/): documents, sponsor advice and letters for bringing family or friends to the UK.
-- [Android apps](https://vivekmanivel.github.io/android-apps/): apps for your phone.
+- [Interactive HTMLs](https://usualylabs.github.io/interactive-htmls/): single-file tools that run in your browser. Newest:
+  - [ILR Documents and Letters](https://usualylabs.github.io/interactive-htmls/tools/uk-ilr-documents/) and the [ILR Eligibility Calculator](https://usualylabs.github.io/interactive-htmls/tools/uk-indefinite-leave-to-remain/): your UK settlement date, checklist and letters.
+  - [Moving Home Checklist](https://usualylabs.github.io/interactive-htmls/tools/moving-home-checklist/): every place to update your address, grouped by area and ranked from do-now to can-wait.
+  - [Standard Visitor Visa](https://usualylabs.github.io/interactive-htmls/tools/uk-standard-visitor-visa/): documents, sponsor advice and letters for bringing family or friends to the UK.
+- [Android apps](https://usualylabs.github.io/android-apps/): apps for your phone.
 
 The page collects nothing, sets no cookies and loads nothing from other sites. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
