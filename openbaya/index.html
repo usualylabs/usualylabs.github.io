@@ -286,6 +286,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 .tile.slim .txt{padding-bottom:24px}
 .smalls{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;color:var(--muted);font-size:15.5px}
 .smalls b{color:var(--ink)}
+.tests{display:grid;gap:6px;font-size:13.5px}
+.t-row{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:#ffffff0a}
+.t-row small{color:#9fb0a6;margin-left:6px}
+.t-row em{font-style:normal;font-weight:600}.t-row .ok{color:#4fd1a5}.t-row .bad{color:#ff8a8a}
+.reveal.in .t-row{animation:trow .5s both}.reveal.in .t-row:nth-child(2){animation-delay:.2s}.reveal.in .t-row:nth-child(3){animation-delay:.4s}.reveal.in .t-row:nth-child(4){animation-delay:.6s}.reveal.in .t-row:nth-child(5){animation-delay:.8s}.reveal.in .t-row:nth-child(6){animation-delay:1s}
+@keyframes trow{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.reveal.in .t-row{animation:none}}
 @media (max-width:900px){.alarm{grid-template-columns:1fr;justify-items:center;gap:40px}.lock{justify-self:center}.smalls{grid-template-columns:1fr}.term{grid-template-columns:1fr;justify-items:center}.term .orb{transform:rotate(90deg)}}
 @media (max-width:760px){.tile.w6{grid-column:auto}.lock{width:280px}.tt{grid-template-columns:22px repeat(5,1fr);gap:0 3px}.tt .ev small{display:none}}
 @media (prefers-reduced-motion:reduce){.lock.ringing .buzz i,.note.ring,.tt .tap,.tt .now{animation:none}.tt .tap{opacity:1}.closures li{opacity:1;transform:none}}
@@ -486,6 +493,18 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
     </div>
 
+    <div class="tile w6 reveal testing-tile">
+      <div class="txt"><span class="tag">Family → Testing</span><h3>Check it all works, no expert needed</h3><p>One button per check, and a plain ✅ or ❌ sentence back. Send a test to any phone or any person, start a practice critical alert, hear the Echos speak, and see when the TV last checked in. Nothing is added to your calendar.</p></div>
+      <div class="mock tests" aria-label="The Testing section with results">
+        <div class="t-row"><span>🌐 The hub</span><em class="ok">✅ The hub and its database are working</em></div>
+        <div class="t-row"><span>📱 Mum's phone <small>🔔 on · used just now</small></span><em class="ok">✅ Sent. Check Mum's phone</em></div>
+        <div class="t-row"><span>📱 Dad's tablet <small>🔕 off</small></span><em class="bad">❌ Notifications are off on that device</em></div>
+        <div class="t-row"><span>‼️ Test critical alert</span><em class="ok">✅ Alerting Dad. Tap Got it to stop</em></div>
+        <div class="t-row"><span>🔊 The Echos</span><em class="ok">✅ Yellow light sent, spoken out loud</em></div>
+        <div class="t-row"><span>📺 Living-room TV</span><em class="ok">✅ Checked in 2 min ago</em></div>
+      </div>
+    </div>
+
     <div class="tile w6 reveal slim">
       <div class="txt"><span class="tag">And the small things</span>
         <ul class="smalls">
@@ -493,6 +512,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <li><b>⏰ 2 hours and 4 hours before</b> join the reminder choices, next to "Morning of".</li>
           <li><b>📱 Add a phone with a QR code</b>, and a lost main phone can be recovered with the family's setup key.</li>
           <li><b>🧹 Clear family data</b> without losing your paired phones, TV and calendars.</li>
+          <li><b>👤 Tap a person to give them their phones</b>, and choose which phones ring for critical alerts.</li>
         </ul>
       </div>
     </div>

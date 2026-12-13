@@ -76,22 +76,25 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <h2 id="today">Today</h2>
 <ul>
 <li><b>Person cards</b>: each person's events and chores, and what they're doing now.</li>
-<li><b>Calendar</b>: today's events in each person's colour; tap to edit. "Show or hide kinds" filters birthdays, bins, school and more.</li>
+<li><b>Calendar</b>: today's events in each person's colour; tap to edit. Finished ones fade, what's on now is green and what's next is orange, with a coloured dot for each person. "Show or hide kinds" filters birthdays, bins, school and more.</li>
 <li><b>Meals</b> planned for today, and <b>Chores</b> due or overdue: tap the circle to tick.</li>
-<li><b>Coming up</b>: birthdays with ages, renewals, festivals and school dates, with prep.</li>
+<li><b>Coming up</b>: birthdays with ages, renewals, festivals and school dates, with prep, the time and the place.</li>
+<li><b>Red banner</b>: a critical alert nobody has answered yet. Tap <b>Got it</b> to stop it on every phone.</li>
 </ul>
 
 <h2 id="week">Week</h2>
-<p>The next seven days, or a month view. Tap a day or an event.</p>
+<p>Three ways to see it: <b>Week</b> (the next seven days as a list), <b>Times</b> (a timetable from Monday to Sunday with the hours down the side; tap an empty slot to add an event then; ‹ › for other weeks) and <b>Month</b>. Tap a day or an event.</p>
 <div class="shot-row"><figure><img src="media/phone-week.jpg" alt="Week" loading="lazy"><figcaption>Week</figcaption></figure><figure><img src="media/blossom-week.jpg" alt="Week in Blossom" loading="lazy"><figcaption>Week in Blossom</figcaption></figure></div>
 
 <h2 id="events">Events</h2>
 <div class="table-scroll"><table><tbody>
 <tr><td>What, when, all day</td><td>The basics; the weekday shows as you pick a date.</td></tr>
 <tr><td>Repeats</td><td>Daily to yearly, until a date if you like. Changing or deleting one asks: this one, a few weeks (holidays), or this and later ones.</td></tr>
-<tr><td>Remind me</td><td>When it starts, 15 or 30 minutes, 1 or 2 hours, a day or a week before, the evening before, or that morning. Pick several.</td></tr>
+<tr><td>Remind me</td><td>When it starts, 15 or 30 minutes, 1, 2 or 4 hours, a day or a week before, the evening before, or that morning. Pick several.</td></tr>
 <tr><td>Who's it for</td><td>Tap one or more people; each sees it and gets its reminders.</td></tr>
-<tr><td>Where, kind</td><td>Birthday, appointment, school, social, bins, festival, renewal, other.</td></tr>
+<tr><td>Where, kind</td><td>Birthday, appointment, school, social, bins, festival, renewal, kids clubs / classes, vacation plan, other.</td></tr>
+<tr><td>‼️ Critical</td><td>Keeps alerting the phones of whoever it's for, every 30 seconds up to 10 times (change both in Family → Reminders), until someone taps <b>Got it</b>. The sheet says whose phone will ring. To-dos have the same box.</td></tr>
+<tr><td>Source</td><td>Events made from a pasted message, photo or PDF keep the original at the bottom: the picture and the text.</td></tr>
 <tr><td>Born in</td><td>Birthdays show the age they turn; they repeat yearly with reminders the evening before and that morning.</td></tr>
 <tr><td>Prep</td><td>Things to do before, shown in the Car park and Coming up.</td></tr>
 </tbody></table></div>
@@ -125,13 +128,15 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <h2 id="family">Family</h2>
 <div class="table-scroll"><table><tbody>
 <tr><td>Clock, TV theme</td><td>12 or 24 hours; the TV's theme.</td></tr>
-<tr><td>People</td><td>Add, rename, recolour; adult or child.</td></tr>
+<tr><td>People</td><td>Add, rename, recolour; adult or child. Tap a person to tick <b>their phones</b> (their reminders and critical alerts go to these) and choose which ones <b>ring for critical alerts</b>.</td></tr>
 <tr><td>Devices</td><td>Every phone, TV and Alexa. Tap to rename, make primary or remove.</td></tr>
 <tr><td>Echo settings</td><td>Under the Alexa device: <b>Echo announcements a day</b> (default 6, 0 = never) and <b>Test the Echos</b>.</td></tr>
 <tr><td>Add a device / TV / Alexa</td><td>Pairing codes and the Alexa link.</td></tr>
 <tr><td>Calendars</td><td>Links and iCloud, with their last sync.</td></tr>
 <tr><td>Home</td><td>Equipment like a second washing machine, for routines.</td></tr>
 <tr><td>This device</td><td>Notifications, the iPhone share Shortcut, unpair.</td></tr>
+<tr><td>Testing</td><td>Plain ✅ / ❌ checks: the hub, a test to each phone, to each person's phones, a practice critical alert, the Echos, and when the TV last checked in. Nothing is added to the calendar.</td></tr>
+<tr><td>Clear family data</td><td>Primary phone only: deletes events, lists and meals, but keeps people, paired devices and calendar links.</td></tr>
 <tr><td>Factory reset</td><td>Primary phone only: deletes everything and starts again.</td></tr>
 </tbody></table></div>
 <p><b>Themes:</b> Forest, Ocean, Sunset, Midnight, Blossom (light) and Meadow (light), chosen per phone at the top. <b>↻</b> loads the newest version straight away.</p>
