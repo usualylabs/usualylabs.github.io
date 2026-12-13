@@ -202,6 +202,93 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 .cta{background:radial-gradient(800px 400px at 50% 0%,var(--glow-a),transparent 70%),var(--bg2);text-align:center}
 
 .cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+/* New: critical alerts */
+.fresh{position:relative;overflow:hidden}
+.fresh::before{content:"";position:absolute;inset:-20% -10% auto;height:70%;background:radial-gradient(closest-side,#ff5a5a26,transparent),radial-gradient(closest-side at 70% 40%,#8c90be22,transparent);pointer-events:none}
+.alarm{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;margin-top:56px;position:relative}
+.lock{position:relative;width:320px;aspect-ratio:390/760;border-radius:46px;border:8px solid #05070c;background:radial-gradient(120% 70% at 30% 0%,#3d2a52,#12182b 55%,#0a0e19);box-shadow:0 40px 100px #000a,0 0 0 1px #ffffff1a;padding:56px 14px 0;color:#fff;justify-self:end}
+.lock-time{text-align:center;margin-bottom:26px}
+.lock-time b{display:block;font:250 64px/1 system-ui;letter-spacing:-.02em}
+.lock-time small{opacity:.75;font-size:14px}
+.note{background:#ffffffe0;color:#111;border-radius:20px;padding:12px 14px 12px;backdrop-filter:blur(12px);box-shadow:0 10px 30px #0006;font-size:14px;transform-origin:50% 0}
+.note.ring{animation:ring .9s cubic-bezier(.3,1.6,.5,1)}
+.note-head{display:flex;align-items:center;gap:6px;font-size:12px;color:#555;margin-bottom:4px}
+.note-head img{width:18px;height:18px;border-radius:5px}
+.note-head small{margin-left:auto}
+.note b{display:block;line-height:1.3}
+.note p{margin:3px 0 0;color:#444;font-size:13px}
+.note-acts{border-top:1px solid #0001;margin:10px -14px 0;padding-top:8px;text-align:center}
+.note-acts button{all:unset;cursor:pointer;color:#0a6cff;font-weight:700;font-size:15px;padding:4px 30px;border-radius:10px}
+.note-acts button:focus-visible{outline:3px solid #0a6cff}
+.note.done{background:#e8fff5e8}
+.buzz{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none}
+.buzz i{position:absolute;left:-150px;top:-150px;width:300px;height:300px;border-radius:50%;border:2px solid #ff6b6b;opacity:0}
+.lock.ringing .buzz i{animation:wave 2s ease-out infinite}
+.lock.ringing .buzz i:nth-child(2){animation-delay:.35s}.lock.ringing .buzz i:nth-child(3){animation-delay:.7s}
+@keyframes wave{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes ring{0%{transform:translateY(-14px) scale(.96)}30%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}70%{transform:rotate(-1deg)}100%{transform:none}}
+.alarm-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:22px;max-width:520px}
+.alarm-steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 16px}
+.alarm-steps li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#ff6b6b,#e2557a);color:#fff;box-shadow:0 8px 24px #e2557a55}
+.alarm-steps b{font-size:19px}
+.alarm-steps span{color:#b9c8bd;font-size:15.5px}
+/* New: mock-ups in tiles */
+.tile.w6{grid-column:span 6}
+.tile .mock{margin:22px 24px 24px;border-radius:18px;background:#13201b;color:#eef3ec;padding:14px;font-size:13px;box-shadow:inset 0 0 0 1px #ffffff14}
+.tt{display:grid;grid-template-columns:28px repeat(5,1fr);grid-template-rows:auto 264px;gap:0 6px}
+.tt-h{text-align:center;font-weight:700;padding-bottom:6px;color:#b9c8bd}.tt-h.is-today{color:#ffb38a}
+.tt-hrs{display:flex;flex-direction:column;justify-content:space-between;color:#7f9388;font-size:11px;padding:2px 0 10px}
+.tt-col{position:relative;border-radius:10px;background:repeating-linear-gradient(180deg,#ffffff10 0 1px,transparent 1px 22px)}
+.tt .ev{position:absolute;left:2px;right:2px;top:calc(var(--t)*11px);height:calc(var(--h)*11px - 2px);background:color-mix(in srgb,var(--c) 28%,#13201b);border-left:3px solid var(--c);border-radius:6px;padding:2px 5px;font:600 11px/1.25 system-ui;font-style:normal;overflow:hidden}
+.tt .ev small{display:block;font-weight:400;opacity:.75;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt .ev.half{left:auto;right:2px;width:45%}
+.tt .ev:not(.half){transition:transform .3s}
+.tt .tap{position:absolute;left:2px;right:2px;top:calc(var(--t)*11px);height:22px;border:1.5px dashed #ffb38a;border-radius:6px;color:#ffb38a;font:600 10px/20px system-ui;text-align:center;font-style:normal;animation:tap 3s ease-in-out infinite}
+@keyframes tap{0%,35%{opacity:0;transform:scale(.9)}45%,90%{opacity:1;transform:none}100%{opacity:0}}
+.tt .now{position:absolute;left:-4px;right:0;top:calc(var(--t)*11px);height:2px;background:#ff6b6b;animation:nowline 12s linear infinite}
+.tt .now::before{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#ff6b6b}
+@keyframes nowline{to{transform:translateY(60px)}}
+.today .row{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;margin-bottom:6px}
+.today .when{color:#b9c8bd;font-variant-numeric:tabular-nums;font-size:12px}
+.today .when em{display:block;font:800 9.5px system-ui;letter-spacing:.08em;text-transform:uppercase}
+.today b small{display:block;font-weight:400;color:#9fb0a6;font-size:11.5px}
+.today .past{opacity:.45}.today .past b{text-decoration:line-through}
+.today .now{background:#4fd1a51f;box-shadow:inset 0 0 0 1px #4fd1a599}.today .now em{color:#4fd1a5}
+.today .next{background:#ff6a2b1c;box-shadow:inset 0 0 0 1px #ff6a2b88}.today .next em{color:#ff8a55}
+.dots{display:flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.term{display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:center}
+.term .cal{background:#fff;color:#222;border-radius:12px;padding:10px;width:200px}
+.term .cal>b{display:block;text-align:center;font-size:12px;margin-bottom:6px}
+.term .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.term .g i{font:600 10px/22px system-ui;text-align:center;font-style:normal;border-radius:4px;background:#f3f5f9}
+.term .g i:empty{background:none}
+.term .g .we{color:#aaa}
+.term .g .hol{background:#ffc000}.term .g .tr{background:#b1a0c7}
+.term .key{display:flex;gap:6px;margin-top:8px;font-size:9.5px;justify-content:center}
+.k{display:inline-block;padding:1px 5px;border-radius:4px}
+.k.hol{background:#ffc000}.k.bank{background:#ff0000;color:#fff}.k.tr{background:#b1a0c7}.k.early{background:#fff;border:1.5px dashed #ff8a55}
+.term .orb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--coral),#e2557a);color:#fff;font-weight:800}
+.closures{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.closures li{display:flex;align-items:center;gap:8px;background:#ffffff0d;border-radius:9px;padding:6px 9px;opacity:0;transform:translateX(-8px);transition:.5s}
+.closures i.k{width:12px;height:12px;padding:0;border-radius:3px;flex:none}
+.closures .pick{background:#4fd1a51f;color:#bff3df}
+.reveal.in .closures li{opacity:1;transform:none}
+.reveal.in .closures li:nth-child(2){transition-delay:.15s}.reveal.in .closures li:nth-child(3){transition-delay:.3s}.reveal.in .closures li:nth-child(4){transition-delay:.45s}.reveal.in .closures li:nth-child(5){transition-delay:.6s}.reveal.in .closures li:nth-child(6){transition-delay:.8s}
+.source .ev-card{background:#1d3027;border-radius:14px;padding:14px;display:grid;gap:4px}
+.source .ev-card>span{color:#b9c8bd}
+.source .chip{justify-self:start;color:#13201b!important;background:#ffb38a;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+.source .src{margin-top:10px;border-top:1px solid #ffffff1a;padding-top:10px;display:grid;grid-template-columns:110px 1fr;gap:6px 12px}
+.source .src small{grid-column:1/-1;color:#9fb0a6}
+.source .paper{background:#fffdf6;border-radius:6px;padding:8px;transform:rotate(-2deg);box-shadow:0 6px 16px #0006;display:grid;gap:4px}
+.source .paper b{color:#1e3a8a;font-size:8.5px}
+.source .paper i{height:4px;background:#d8d4c8;border-radius:2px}.source .paper i.s{width:60%}
+.source q{color:#d9e4dc;font-style:italic;font-size:12.5px;quotes:"“" "”"}
+.tile.slim .txt{padding-bottom:24px}
+.smalls{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;color:var(--muted);font-size:15.5px}
+.smalls b{color:var(--ink)}
+@media (max-width:900px){.alarm{grid-template-columns:1fr;justify-items:center;gap:40px}.lock{justify-self:center}.smalls{grid-template-columns:1fr}.term{grid-template-columns:1fr;justify-items:center}.term .orb{transform:rotate(90deg)}}
+@media (max-width:760px){.tile.w6{grid-column:auto}.lock{width:280px}.tt{grid-template-columns:22px repeat(5,1fr);gap:0 3px}.tt .ev small{display:none}}
+@media (prefers-reduced-motion:reduce){.lock.ringing .buzz i,.note.ring,.tt .tap,.tt .now{animation:none}.tt .tap{opacity:1}.closures li{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -297,7 +384,119 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="phone"><img src="media/phone-draft.jpg" alt="OpenBaya's Check and add screen: Maya's nativity play, Wednesday 16 December, 14:30, with reminder options" loading="lazy"></div>
   </div>
   <div class="wrap capture-notes reveal">
-    <span>📋 WhatsApp, email, texts</span><span>📷 Letters and appointment cards</span><span>📄 PDFs</span><span>🗑️ Council bin timetables</span><span>🪔 Festival calendars</span><span>🥗 Weekly meal plans</span><span>🎤 Just say it</span>
+    <span>📋 WhatsApp, email, texts</span><span>📷 Letters and appointment cards</span><span>📄 PDFs</span><span>🗑️ Council bin timetables</span><span>🪔 Festival calendars</span><span>🥗 Weekly meal plans</span><span>🏫 School term dates</span><span>🎤 Just say it</span>
+  </div>
+</section>
+
+<section class="dark fresh" id="new">
+  <div class="wrap center reveal">
+    <span class="eyebrow">New in OpenBaya</span>
+    <h2>When it really matters,<br><span class="grad">it won't let go.</span></h2>
+    <p class="lead">Tick ‼️ Critical on any event or to-do. The right phones keep buzzing, every 30 seconds, until someone taps <b>Got it</b>. Then it stops for everyone, so nobody is left wondering who picked up the kids.</p>
+  </div>
+
+  <div class="wrap alarm reveal">
+    <div class="lock" aria-label="A phone lock screen with a critical OpenBaya alert">
+      <div class="lock-time"><b id="lockclock">15:02</b><small>Tuesday 15 December</small></div>
+      <div class="note" id="note" role="status">
+        <div class="note-head"><img src="logo.svg" alt=""><span>OpenBaya</span><small>now</small></div>
+        <b>‼️ Pick up Maya, school's closing early</b>
+        <p>Starts now · <span id="left">9</span> more if nobody answers</p>
+        <div class="note-acts"><button type="button" id="gotit">Got it</button></div>
+      </div>
+      <div class="note done" id="done" hidden>
+        <div class="note-head"><img src="logo.svg" alt=""><span>OpenBaya</span><small>now</small></div>
+        <b>✓ Sam's on it</b>
+        <p>The alert stopped on every phone.</p>
+      </div>
+      <div class="buzz" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <ol class="alarm-steps">
+      <li><b>Tick ‼️ Critical</b><span>On any event or to-do: an emergency pick-up, a medicine, the boiler engineer at the door.</span></li>
+      <li><b>It goes to the right people</b><span>Whoever it's for. Anyone without notifications turned on is covered by the grown-ups.</span></li>
+      <li><b>It repeats, then stops</b><span>Up to 10 times, every 30 seconds to 5 minutes, chosen once for the family. The Echo says it once, out loud.</span></li>
+      <li><b>One tap ends it for everyone</b><span>On the notification or on Today's red banner. Done, deleted or unticked? It stops by itself.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fresh-bento">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Also new</span>
+    <h2>Your week at a glance.<br><span class="grad">Your day at a look.</span></h2>
+  </div>
+  <div class="wrap bento">
+
+    <div class="tile w4 reveal">
+      <div class="txt"><span class="tag">Week · Times</span><h3>A real timetable, like your work calendar</h3><p>Every day in a column and every hour down the side, with clashes shown side by side and a line for now. Tap an empty half hour and a new event is ready for that day and time.</p></div>
+      <div class="mock tt" aria-label="A week timetable with coloured events">
+        <div class="tt-h"></div><div class="tt-h">Mon</div><div class="tt-h">Tue</div><div class="tt-h is-today">Wed</div><div class="tt-h">Thu</div><div class="tt-h">Fri</div>
+        <div class="tt-hrs"><span>8</span><span>10</span><span>12</span><span>2</span><span>4</span><span>6</span></div>
+        <div class="tt-col"><i class="ev" style="--t:2;--h:1;--c:#f2775a">School run<small>8:15</small></i><i class="ev" style="--t:16;--h:3;--c:#4f8df0">Swimming<small>4:30 · Leisure centre</small></i></div>
+        <div class="tt-col"><i class="ev" style="--t:7;--h:2;--c:#a678e0">Dentist<small>10:30 · Leo</small></i></div>
+        <div class="tt-col"><i class="ev" style="--t:2;--h:1;--c:#f2775a">School run<small>8:15</small></i><i class="ev" style="--t:13;--h:3;--c:#3fb487">Nativity<small>2:30 · School hall</small></i><i class="ev half" style="--t:13;--h:2;--c:#f2775a;--l:1">Leave work<small>2:00</small></i><i class="tap" style="--t:20">+ New event, 6:00 pm</i><b class="now" style="--t:11"></b></div>
+        <div class="tt-col"><i class="ev" style="--t:17;--h:3;--c:#e2557a">Brownies<small>5:00 · Kids club</small></i></div>
+        <div class="tt-col"><i class="ev" style="--t:2;--h:1;--c:#f2775a">School run<small>8:15</small></i><i class="ev" style="--t:19;--h:4;--c:#ffc94a">Pizza & film<small>6:30</small></i></div>
+      </div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">Today</span><h3>Done. Now. Next.</h3><p>Finished things fade, what's on now glows green, and what's next is orange. A coloured dot for each person, and where it is.</p></div>
+      <div class="mock today">
+        <div class="row past"><span class="when">8:15<em>Done</em></span><b>School run</b><span class="dots"><i style="--c:#f2775a"></i></span></div>
+        <div class="row now"><span class="when">10:30<em>Now</em></span><b>Dentist<small>📍 Smile Clinic</small></b><span class="dots"><i style="--c:#a678e0"></i><i style="--c:#4f8df0"></i></span></div>
+        <div class="row next"><span class="when">2:30<em>Next</em></span><b>Nativity play<small>📍 School hall</small></b><span class="dots"><i style="--c:#3fb487"></i><i style="--c:#f2775a"></i><i style="--c:#4f8df0"></i></span></div>
+        <div class="row"><span class="when">5:00</span><b>Brownies<small>📍 Scout hut</small></b><span class="dots"><i style="--c:#e2557a"></i></span></div>
+      </div>
+    </div>
+
+    <div class="tile w3 reveal">
+      <div class="txt"><span class="tag">School term dates</span><h3>The school's PDF, read by its colours</h3><p>Most term-date sheets say nothing in words; the holidays are just coloured squares. OpenBaya reads the colours: half terms, Christmas, Easter and summer, bank holidays and training days, plus the 1:30 pm early finishes. All read on your phone.</p></div>
+      <div class="mock term">
+        <div class="cal" aria-label="A colour-coded October grid">
+          <b>October 2026</b>
+          <div class="g"><i></i><i></i><i></i><i>1</i><i>2</i><i class="we">3</i><i class="we">4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="we">10</i><i class="we">11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i class="we">17</i><i class="we">18</i><i>19</i><i>20</i><i>21</i><i>22</i><i class="tr">23</i><i class="we">24</i><i class="we">25</i><i class="hol">26</i><i class="hol">27</i><i class="hol">28</i><i class="hol">29</i><i class="hol">30</i><i class="we">31</i></div>
+          <div class="key"><span class="k hol">Holiday</span><span class="k bank">Bank hol.</span><span class="k tr">Training</span></div>
+        </div>
+        <div class="orb">→</div>
+        <ul class="closures">
+          <li><i class="k hol"></i>Half term · 26–30 Oct</li>
+          <li><i class="k hol"></i>Christmas · 21 Dec – 1 Jan</li>
+          <li><i class="k tr"></i>Training day · 4 Jan</li>
+          <li><i class="k bank"></i>Bank holiday · 3 May</li>
+          <li><i class="k early"></i>Early finish · 18 Dec, 1:30 pm</li>
+          <li class="pick">🔔 Pick-up reminder skips every closed day</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tile w3 reveal">
+      <div class="txt"><span class="tag">Source</span><h3>Every event remembers where it came from</h3><p>Captured from a letter, a PDF or a pasted message? The original picture and text stay with the event, at the bottom of its page, so "what did the letter actually say?" is always one tap away.</p></div>
+      <div class="mock source">
+        <div class="ev-card">
+          <b>Swimming club starts</b>
+          <span>Wed 16 Dec · 5:00 pm · 📍 Leisure Centre</span>
+          <span class="chip">Kids clubs / classes</span>
+          <div class="src">
+            <small>▾ Source: what this was read from</small>
+            <div class="paper"><b>Riverside Swim Academy</b><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
+            <q>Swimming club starts Wednesday 16 December at 5pm at the Leisure Centre…</q>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tile w6 reveal slim">
+      <div class="txt"><span class="tag">And the small things</span>
+        <ul class="smalls">
+          <li><b>🧒 Kids clubs and classes</b> and <b>✈️ Vacation plans</b> are new kinds of event, each with its own filter.</li>
+          <li><b>⏰ 2 hours and 4 hours before</b> join the reminder choices, next to "Morning of".</li>
+          <li><b>📱 Add a phone with a QR code</b>, and a lost main phone can be recovered with the family's setup key.</li>
+          <li><b>🧹 Clear family data</b> without losing your paired phones, TV and calendars.</li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -548,6 +747,25 @@ document.querySelectorAll(".swatches button").forEach((b) => b.addEventListener(
   themeimg.src = t === "forest" ? "media/phone-today.jpg" : `media/theme-${t}.jpg`;
   themeimg.alt = `The Today screen in the ${b.textContent} theme`;
 }));
+// Critical alert demo: re-buzzes every few seconds until "Got it", then shows it stopped, then starts again.
+(() => {
+  const lock = document.querySelector(".lock"), note = document.getElementById("note"), done = document.getElementById("done");
+  const left = document.getElementById("left"), got = document.getElementById("gotit");
+  if (!lock) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let n = 9, timer = null;
+  const ring = () => { note.classList.remove("ring"); void note.offsetWidth; note.classList.add("ring"); };
+  const start = () => {
+    n = 9; left.textContent = n; note.hidden = false; done.hidden = true; lock.classList.add("ringing"); ring();
+    clearInterval(timer);
+    if (!still) timer = setInterval(() => { n = n > 1 ? n - 1 : 9; left.textContent = n; ring(); }, 3000);
+  };
+  got.addEventListener("click", () => {
+    clearInterval(timer); lock.classList.remove("ringing"); note.hidden = true; done.hidden = false;
+    setTimeout(start, 6000);
+  });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { start(); o.disconnect(); } }).observe(lock);
+})();
 // Copy the AI prompt
 document.getElementById("copy").addEventListener("click", async (e) => {
   try { await navigator.clipboard.writeText(document.getElementById("prompt").textContent); e.target.textContent = "Copied ✓"; } catch { e.target.textContent = "Select and copy the text above"; }
