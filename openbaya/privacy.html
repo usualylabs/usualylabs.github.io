@@ -60,11 +60,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <ul>
 <li><b>Your hub</b>: a Cloudflare Worker and D1 database in <b>your own</b> Cloudflare account. It holds your household's names and colours, events, lists, meals, gifts, routines, reminders and device records. Cloudflare's privacy policy applies to your account.</li>
 <li><b>Calendar links and iCloud passwords</b> are encrypted on the hub with your own key.</li>
-<li><b>Devices</b> join with one-time codes; their tokens are stored only as hashes. Remove any device at any time; the primary phone can factory-reset everything.</li>
+<li><b>Devices</b> join with one-time codes that last 3 minutes; their keys are stored only as hashes. Remove any device at any time and its key stops working at once; the primary phone can clear the family's data or factory-reset everything.</li>
 </ul>
 
 <h2>What stays on the phone</h2>
-<p>Pasted messages, photos, PDFs and speech are read <b>on the phone</b> with open-source readers (Tesseract, pdf.js, chrono). They are never uploaded. Only the event you check and tap <b>Add</b> on is saved. Speech uses the phone's own speech recognition, which on some phones is done by Apple or Google.</p>
+<p>Pasted messages, photos, PDFs and speech are read <b>on the phone</b> with open-source readers (Tesseract, pdf.js, chrono). Nothing is uploaded while it's read. Only the event you check and tap Add on is saved, together with its <b>source</b> (the text and picture it was read from) so you can look back at it; deleting the event deletes its source. Speech uses the phone's own speech recognition, which on some phones is done by Apple or Google. Things you send with the <b>iPhone Share menu</b> go to your own hub, wait there for your phone to pick them up (at most an hour), and are then deleted.</p>
 
 <h2>What passes through other companies</h2>
 <div class="table-scroll"><table><thead><tr><th>Service</th><th>When</th><th>What it sees</th></tr></thead><tbody>
@@ -87,7 +87,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <h2 id="disclaimer">Disclaimer</h2>
 <div class="note warn">OpenBaya is a free hobby project provided <b>as is</b>, without warranty of any kind. It is <b>not</b> a medical, safety or emergency system.</div>
 <ul>
-<li><b>Don't rely on it alone</b> for anything that matters if missed: medication, appointments you can't miss, renewals with penalties, school deadlines. Notifications can be delayed or dropped by phones, push services, Amazon or Voice Monkey.</li>
+<li><b>Don't rely on it alone</b> for anything that matters if missed: medication, appointments you can't miss, renewals with penalties, school deadlines. Notifications, including critical alerts that repeat until Got it, can be delayed or dropped by phones, push services, Amazon or Voice Monkey, or silenced by Focus and Do Not Disturb.</li>
 <li>Calendar feeds, text recognition and date reading can be wrong. Check what it fills in before saving.</li>
 <li>You are responsible for your own Cloudflare, Amazon and Voice Monkey accounts, their terms and any costs (their free tiers cover a normal family).</li>
 <li>Keep your setup key, calendar key, Alexa link and backups private.</li>
@@ -96,7 +96,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </ul>
 
 <h2>Security</h2>
-<p>Found a security problem? Please report it privately through GitHub's "Report a vulnerability" on the <a href="https://github.com/usualylabs/openbaya-home/security">repository</a>, not in a public issue.</p>
+<p>The app only runs its own code: every page is sent with strict security rules (no outside scripts, it can't be shown inside another site, HTTPS only, no referrer), and the hub's answers carry the same. Text from messages, feeds and shares is always shown as text, never run. Alexa requests must carry Amazon's signature. The full review is in the <a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/THREAT-MODEL.md">threat model</a>, and every change is listed in the <a href="https://github.com/usualylabs/openbaya-home/blob/main/CHANGELOG.md">changelog</a>.</p>
+  <p>Found a security problem? Please report it privately through GitHub's "Report a vulnerability" on the <a href="https://github.com/usualylabs/openbaya-home/security">repository</a>, not in a public issue.</p>
 
 </div></main>
 
