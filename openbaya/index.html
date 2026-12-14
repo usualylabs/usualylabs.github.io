@@ -293,6 +293,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 .reveal.in .t-row{animation:trow .5s both}.reveal.in .t-row:nth-child(2){animation-delay:.2s}.reveal.in .t-row:nth-child(3){animation-delay:.4s}.reveal.in .t-row:nth-child(4){animation-delay:.6s}.reveal.in .t-row:nth-child(5){animation-delay:.8s}.reveal.in .t-row:nth-child(6){animation-delay:1s}
 @keyframes trow{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.reveal.in .t-row{animation:none}}
+.secure{margin-top:34px;padding:26px 28px;border-radius:22px;background:#ffffff08;border:1px solid #ffffff14}
+.secure h3{margin:0 0 6px}.secure .sub{opacity:.8;margin:0 0 14px}
+.secure-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 22px;padding:0;margin:0;list-style:none}
+.secure-list li{padding:10px 0;border-top:1px solid #ffffff12;line-height:1.45}
 @media (max-width:900px){.alarm{grid-template-columns:1fr;justify-items:center;gap:40px}.lock{justify-self:center}.smalls{grid-template-columns:1fr}.term{grid-template-columns:1fr;justify-items:center}.term .orb{transform:rotate(90deg)}}
 @media (max-width:760px){.tile.w6{grid-column:auto}.lock{width:280px}.tt{grid-template-columns:22px repeat(5,1fr);gap:0 3px}.tt .ev small{display:none}}
 @media (prefers-reduced-motion:reduce){.lock.ringing .buzz i,.note.ring,.tt .tap,.tt .now{animation:none}.tt .tap{opacity:1}.closures li{opacity:1;transform:none}}
@@ -627,7 +631,23 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="reveal"><span class="em">🔎</span><b>Open source</b><p>Every line is on GitHub. Read it, change it, or ask your AI to.</p></div>
     <div class="reveal"><span class="em">🧹</span><b>Yours to keep or wipe</b><p>Export everything any time. Factory reset or delete it in a minute.</p></div>
   </div>
-  <p class="wrap center" style="margin-top:26px"><a href="privacy.html">Read the privacy notice and disclaimer →</a></p>
+  <div class="wrap secure reveal">
+    <h3>🛡️ Security, checked line by line</h3>
+    <p class="sub">A full security and data-protection review, with every finding fixed or written down in the open threat model.</p>
+    <ul class="secure-list">
+      <li><b>Nothing without a key.</b> Every request needs a device key: 32 random bytes, stored only as a fingerprint (hash).</li>
+      <li><b>Codes that can't be guessed.</b> One-time 6-digit codes last 10 minutes, and every wrong guess uses up a try on all of them.</li>
+      <li><b>Strict page rules.</b> The app only runs its own code: no outside scripts, no ads, no trackers, it can't be framed by another site, and it's HTTPS only.</li>
+      <li><b>Text stays text.</b> Messages, feeds and shared files are always shown as plain text, never run as code.</li>
+      <li><b>Encrypted where it matters.</b> Calendar links and the iCloud app password are sealed with AES-GCM in your own account.</li>
+      <li><b>Real Alexa only.</b> Each Alexa request is checked against Amazon's signature and certificate, and must be under 150 seconds old.</li>
+      <li><b>Private means private.</b> "Just me" items are filtered on the hub, so other phones never even receive them.</li>
+      <li><b>Lost phone?</b> Remove it in Family and its key stops working at once. Wiping everything takes the primary phone and the family's name.</li>
+      <li><b>Short memory.</b> Things shared from an iPhone wait at most an hour, then they're gone.</li>
+      <li><b>Zero known vulnerable packages.</b> Dependencies are audited, and the readers run on the phone, served by your own hub.</li>
+    </ul>
+  </div>
+  <p class="wrap center" style="margin-top:26px"><a href="privacy.html">Read the privacy notice and disclaimer →</a> · <a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/THREAT-MODEL.md">Threat model</a> · <a href="https://github.com/usualylabs/openbaya-home/blob/main/CHANGELOG.md">Changelog</a></p>
 </section>
 
 <section>
