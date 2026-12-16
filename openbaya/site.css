@@ -62,6 +62,7 @@ button:focus-visible {
 img,
 video {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 .wrap {
