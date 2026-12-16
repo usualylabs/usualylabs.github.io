@@ -33,179 +33,146 @@ if (INTO && !document.querySelector('.ul-tp')) { var h = document.querySelector(
 }
 function boot() { mount(); if (CTRL && window.MutationObserver) new MutationObserver(function () { var n = document.querySelector(CTRL + ':not([data-ul-done])'); if (n) mount(); }).observe(document.body, { childList: true, subtree: true }); }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
-})({"forest":{"good":"#8fd18a","goodSoft":"#1f3a26","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#13231d","bg2":"#0e1a16","surface":"#1a2e26","surface2":"#15241e","ink":"#eef1e8","muted":"#a7b5a8","line":"#2c4238","accent":"#f0a45c","accentStrong":"#f5b77a","onAccent":"#1b130a","accentSoft":"#3a2e1f","sky1":"#1a2f27","sky2":"#16281f","sky3":"#1d3329","hill1":"#24382f","hill2":"#1d3027"},"ocean":{"good":"#7fe0c4","goodSoft":"#153d3a","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#10263a","bg2":"#0a1622","surface":"#15304a","surface2":"#12283d","ink":"#e9f1f7","muted":"#9fb3c4","line":"#26435e","accent":"#5cc8e6","accentStrong":"#86d8ee","onAccent":"#04202a","accentSoft":"#173d52","sky1":"#142f47","sky2":"#112a40","sky3":"#1a3652","hill1":"#1d4566","hill2":"#173a57"},"sunset":{"good":"#9be0b0","goodSoft":"#1f3a26","warn":"#ffd27a","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#3a1d35","bg2":"#1a1020","surface":"#45243f","surface2":"#2c1a2a","ink":"#f8ece6","muted":"#c4a9b4","line":"#5c3854","accent":"#ff9a76","accentStrong":"#ffb498","onAccent":"#2a0f08","accentSoft":"#5a2e3a","sky1":"#40203a","sky2":"#331a2e","sky3":"#4a2541","hill1":"#7a3550","hill2":"#5e2a44"},"blossom":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#fdf6f3","bg2":"#fbeff0","surface":"#ffffff","surface2":"#fff4f3","ink":"#2d2530","muted":"#7d6f78","line":"#eedde1","accent":"#c2416a","accentStrong":"#a83558","onAccent":"#ffffff","accentSoft":"#fbe3ea","sky1":"#fbeff0","sky2":"#fff4ef","sky3":"#f6e6ef","hill1":"#f6d3dc","hill2":"#eebccb","good":"#2f7d55","goodSoft":"#e4f3ea"},"meadow":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#f8f6ec","bg2":"#eef4e4","surface":"#ffffff","surface2":"#f4f7ec","ink":"#223127","muted":"#5d7061","line":"#dde5d0","accent":"#457a34","accentStrong":"#386a29","onAccent":"#ffffff","accentSoft":"#e3eed8","sky1":"#eef4e4","sky2":"#f6f3e2","sky3":"#e6efe0","hill1":"#d8e8c6","hill2":"#bfd9a8","good":"#2f7d55","goodSoft":"#e3f2e6"},"midnight":{"good":"#4fd1a5","goodSoft":"#143a33","warn":"#f2b544","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#121e36","bg2":"#0b1426","surface":"#18284a","surface2":"#121e36","ink":"#f3ede1","muted":"#9aa6bd","line":"#28385c","accent":"#ff6a2b","accentStrong":"#ff8a57","onAccent":"#1a0a03","accentSoft":"#3d2622","sky1":"#16233f","sky2":"#121e36","sky3":"#1a2a4a","hill1":"#1a2a4a","hill2":"#152341"}},{"--bg":"bg","--ink":"ink","--mute":"muted","--plane":"surface2","--card":"surface","--line":"ink"},"","header.band");</script>
+})({"forest":{"good":"#8fd18a","goodSoft":"#1f3a26","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#13231d","bg2":"#0e1a16","surface":"#1a2e26","surface2":"#15241e","ink":"#eef1e8","muted":"#a7b5a8","line":"#2c4238","accent":"#f0a45c","accentStrong":"#f5b77a","onAccent":"#1b130a","accentSoft":"#3a2e1f","sky1":"#1a2f27","sky2":"#16281f","sky3":"#1d3329","hill1":"#24382f","hill2":"#1d3027"},"ocean":{"good":"#7fe0c4","goodSoft":"#153d3a","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#10263a","bg2":"#0a1622","surface":"#15304a","surface2":"#12283d","ink":"#e9f1f7","muted":"#9fb3c4","line":"#26435e","accent":"#5cc8e6","accentStrong":"#86d8ee","onAccent":"#04202a","accentSoft":"#173d52","sky1":"#142f47","sky2":"#112a40","sky3":"#1a3652","hill1":"#1d4566","hill2":"#173a57"},"sunset":{"good":"#9be0b0","goodSoft":"#1f3a26","warn":"#ffd27a","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#3a1d35","bg2":"#1a1020","surface":"#45243f","surface2":"#2c1a2a","ink":"#f8ece6","muted":"#c4a9b4","line":"#5c3854","accent":"#ff9a76","accentStrong":"#ffb498","onAccent":"#2a0f08","accentSoft":"#5a2e3a","sky1":"#40203a","sky2":"#331a2e","sky3":"#4a2541","hill1":"#7a3550","hill2":"#5e2a44"},"blossom":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#fdf6f3","bg2":"#fbeff0","surface":"#ffffff","surface2":"#fff4f3","ink":"#2d2530","muted":"#7d6f78","line":"#eedde1","accent":"#c2416a","accentStrong":"#a83558","onAccent":"#ffffff","accentSoft":"#fbe3ea","sky1":"#fbeff0","sky2":"#fff4ef","sky3":"#f6e6ef","hill1":"#f6d3dc","hill2":"#eebccb","good":"#2f7d55","goodSoft":"#e4f3ea"},"meadow":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#f8f6ec","bg2":"#eef4e4","surface":"#ffffff","surface2":"#f4f7ec","ink":"#223127","muted":"#5d7061","line":"#dde5d0","accent":"#457a34","accentStrong":"#386a29","onAccent":"#ffffff","accentSoft":"#e3eed8","sky1":"#eef4e4","sky2":"#f6f3e2","sky3":"#e6efe0","hill1":"#d8e8c6","hill2":"#bfd9a8","good":"#2f7d55","goodSoft":"#e3f2e6"},"midnight":{"good":"#4fd1a5","goodSoft":"#143a33","warn":"#f2b544","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#121e36","bg2":"#0b1426","surface":"#18284a","surface2":"#121e36","ink":"#f3ede1","muted":"#9aa6bd","line":"#28385c","accent":"#ff6a2b","accentStrong":"#ff8a57","onAccent":"#1a0a03","accentSoft":"#3d2622","sky1":"#16233f","sky2":"#121e36","sky3":"#1a2a4a","hill1":"#1a2a4a","hill2":"#152341"}},{"--bg":"bg","--bg2":"bg2","--surface":"surface","--ink":"ink","--muted":"muted","--line":"line","--mint":"mint","--lilac":"lilac","--sun":"sun","--shadow":"shadow","--glow-a":"accentSoft","--glow-b":"infoSoft"},"","header.nav nav.links");</script>
 <!-- /usualy-themes -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenBaya architecture</title>
-<meta name="claude:search" content="An interactive architecture map of a family assistant: phones, TV and smart speakers talking to one small cloud hub and database. Click a part to read what it does, play a data flow to see the path it takes, or pick a milestone to see which parts it builds. Black-and-white technical drawing with one yellow highlight, like an architect's plan.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<title>OpenBaya · How it works</title>
+<meta name="description" content="How OpenBaya fits together: phones, the TV and Echo speakers talking to one small Cloudflare Worker and its database. Pick a flow to watch it move.">
+<link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css?v=2">
 <style>
-/* VOICE: calm engineer's plan, exact and quiet.
-   IDEA: an architect's site plan of the household system, one drawing, callouts beside it.
-   PICTURE: the system drawing itself: home devices, the hub, outside services, paths that light up.
-   COLOUR and TYPE: white, black, concrete planes, safety yellow for the one thing in focus; Hanken Grotesk.
-   LAYOUT: modest title, big drawing, detail panel to its right (below on narrow screens), milestones band. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5d5d58,#a3a39d);--plane:light-dark(#d8d8d4,#2b2b29);--card:light-dark(#fff,#1f1f1e);--hi:#ffe600;--line:light-dark(#111,#ececea)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:700;text-wrap:balance}
-h2{font-size:22px;margin:0 0 12px;line-height:1.2}
-p.lede{max-width:68ch;color:var(--mute);margin:0}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 12px}
-.bar span{color:var(--mute);font-size:14px;margin-right:4px}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:0;cursor:pointer}
-button[aria-pressed=true]{background:var(--hi);color:#111;border-color:#111}
-button:focus-visible,g.node:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;align-items:start}
-.plan{background:var(--plane);padding:8px}
-.plan svg{display:block;width:100%;height:auto;color:var(--ink)}
-g.node{cursor:pointer}
-g.node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-g.node.future rect{stroke-dasharray:5 4}
-g.node.on rect{fill:var(--hi);stroke:#111}
-g.node.on text{fill:#111}
-g.node text{fill:currentColor;font-size:14px}
-g.node text.s{font-size:11.5px;fill:var(--mute)}
-g.node.on text.s{fill:#333}
-.edge path{fill:none;stroke:var(--line);stroke-width:1.4;transition:opacity .25s}
-.edge text{font-size:11px;fill:var(--mute);paint-order:stroke;stroke:var(--plane);stroke-width:4px}
-.dim .edge:not(.lit){opacity:.15}.dim g.node:not(.on){opacity:.45}
-.edge.lit path{stroke-width:3}.edge.lit text{fill:var(--ink);font-weight:700}
-.panel{border:1.5px solid var(--ink);padding:20px;background:var(--card)}
-.panel .k{font-size:13px;color:var(--mute);margin:14px 0 2px}
-.panel ul,.panel ol{margin:6px 0 0;padding-left:20px}.panel li{margin:3px 0}
-.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--ink);margin:0 6px 6px 0}
-.tag.live{background:var(--ink);color:var(--bg)}
-.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.ms button{text-align:left;padding:14px;min-height:0;display:block;width:100%}
-.ms b{display:block;font-size:16px}.ms small{color:var(--mute);font-size:13px}
-.ms button[aria-pressed=true] small{color:#333}
-.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-top:10px}
-.legend i{display:inline-block;width:26px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
-.legend i.d{border-style:dashed}.legend i.y{background:var(--hi);border-color:#111}
-a{color:inherit}
-.note{font-size:13px;color:var(--mute);margin-top:24px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.edge path{transition:none}}
+.ar-flows{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.ar-flows button{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,background .2s,color .2s}
+.ar-flows button:hover{transform:translateY(-2px)}
+.ar-flows button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.ar-stage{position:relative;margin:34px auto 0;max-width:1160px}
+.ar-map{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;position:relative;z-index:1}
+.ar-zone{border-radius:var(--r);padding:18px;background:color-mix(in srgb,var(--surface) 55%,transparent);border:1px solid var(--line)}
+.ar-zone.hub{background:linear-gradient(160deg,color-mix(in srgb,var(--coral) 10%,var(--surface)),var(--surface));border-color:color-mix(in srgb,var(--coral) 35%,var(--line))}
+.ar-zone h3{margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ar-zone .sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.ar-cards{display:grid;gap:12px}
+.ar-zone.hub .ar-cards{grid-template-columns:1fr 1fr}
+.ar-card{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(31,37,64,.06);transition:opacity .3s,transform .2s,box-shadow .3s,border-color .3s}
+.ar-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.ar-card .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--bg2)}
+.ar-card b{display:block;font-size:15px;line-height:1.25}
+.ar-card small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.ar-card.wide{grid-column:1/-1}
+.ar-card .n{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:13px;font-weight:700;display:none;place-items:center;box-shadow:0 4px 10px rgba(242,119,90,.45)}
+.ar-stage.flowing .ar-card{opacity:.38}
+.ar-stage.flowing .ar-card.on{opacity:1;border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 25%,transparent),var(--shadow)}
+.ar-stage.flowing .ar-card.on .n{display:grid}
+.ar-card.sel{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 25%,transparent)}
+.ar-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.ar-lines path{fill:none;stroke:color-mix(in srgb,var(--muted) 35%,transparent);stroke-width:2;transition:stroke .3s,opacity .3s}
+.ar-stage.flowing .ar-lines path{opacity:.25}
+.ar-stage.flowing .ar-lines path.on{opacity:1;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:7 7;animation:ar-dash 1s linear infinite}
+@keyframes ar-dash{to{stroke-dashoffset:-14}}
+.ar-panel{margin:30px auto 0;max-width:760px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;box-shadow:var(--shadow)}
+.ar-panel .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin-bottom:4px}
+.ar-panel h2{margin:0 0 8px;font-size:24px}
+.ar-panel p{margin:0 0 8px;color:var(--muted)}
+.ar-panel ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+.ar-panel li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-top:1px solid var(--line);opacity:0;transform:translateY(6px);animation:ar-in .35s forwards}
+.ar-panel li:first-child{border-top:0}
+.ar-panel li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+@keyframes ar-in{to{opacity:1;transform:none}}
+.ar-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.ar-fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.ar-fact .big{font-size:28px;font-weight:800;color:var(--coral);line-height:1.1}
+.ar-fact p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.ar-sec{padding:56px 0 10px}
+.ar-sec h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+@media (max-width:860px){.ar-map{grid-template-columns:1fr}.ar-lines{display:none}}
+@media (prefers-reduced-motion:reduce){.ar-stage.flowing .ar-lines path.on{animation:none}.ar-panel li{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="band wrap" style="padding-bottom:0">
-  <h1>OpenBaya: one hub, every screen in the house</h1>
-  <p class="lede">Phones, the TV and both Echos talk to one small Cloudflare Worker and its database. Reading letters, PDFs and photos happens on the phone with free packages, so nothing is paid per use. Click a part, play a flow, or pick a milestone.</p>
-  <div class="bar" id="flows"><span>Play a flow</span></div>
-</header>
-<main class="band wrap" style="padding-top:0">
-  <div class="grid">
-    <div>
-      <div class="plan"><svg id="svg" viewBox="0 0 1000 612" role="img" aria-label="System drawing: home devices on the left, the OpenBaya hub with its API, crons, push sender and database in the middle, outside services on the right."></svg></div>
-      <div class="legend"><span><i></i>Live or in review</span><span><i class="d"></i>Planned</span><span><i class="y"></i>In focus</span></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./"><img class="mark" src="logo.svg" alt="" aria-hidden="true"><span class="name">Open<em>Baya</em></span></a>
+  <nav class="links" aria-label="Site"><a class="hide-sm" href="./">Home</a><a class="hide-sm" href="install.html">Install</a><a class="hide-sm" href="guide.html">Guide</a><a href="architecture.html" aria-current="page" style="white-space:nowrap">How it works</a></nav>
+</div></header>
+
+<div class="page-hero"><div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h1>One small hub, every screen in the house.</h1>
+  <p class="lead">Phones, the TV and the Echo speakers all talk to one tiny Cloudflare Worker and its database, on the free tier. Letters, PDFs and photos are read on the phone with free open-source packages, so nothing is paid per use. Pick a flow to watch it move, or tap any part.</p>
+  <div class="ar-flows" role="group" aria-label="Play a flow" id="flows"></div>
+</div></div>
+
+<main><div class="wrap">
+  <div class="ar-stage" id="stage">
+    <svg class="ar-lines" id="lines" aria-hidden="true"></svg>
+    <div class="ar-map">
+      <section class="ar-zone"><h3>At home</h3><p class="sub">The devices you already own</p><div class="ar-cards" data-z="home"></div></section>
+      <section class="ar-zone hub"><h3>The hub</h3><p class="sub">One Cloudflare Worker · free tier</p><div class="ar-cards" data-z="hub"></div></section>
+      <section class="ar-zone"><h3>Outside services</h3><p class="sub">Free, standard services it talks to</p><div class="ar-cards" data-z="out"></div></section>
     </div>
-    <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
-  <section style="margin-top:40px">
-    <h2>Milestones: which parts each one builds</h2>
-    <div class="ms" id="ms"></div>
-    <p class="note">Dates are targets and may move. <a href="./" target="_top">Back to OpenBaya</a>.</p>
+  <div class="ar-panel" id="panel" aria-live="polite"></div>
+
+  <section class="ar-sec">
+    <h2>Built to be cheap, private and boring to run</h2>
+    <div class="ar-facts">
+      <div class="ar-fact"><div class="big">£0</div><p>Runs on Cloudflare's free tier. No AI bills: reading and date-finding use free packages.</p></div>
+      <div class="ar-fact"><div class="big">1 hub</div><p>Each family runs its own copy with its own database. Nothing is shared between families.</p></div>
+      <div class="ar-fact"><div class="big">0 trackers</div><p>No ads, analytics or cookies in the app. Devices sign in with their own revocable keys.</p></div>
+      <div class="ar-fact"><div class="big">2 clocks</div><p>A rules check every minute for reminders, and a calendar sync every 15 minutes.</p></div>
+    </div>
   </section>
-</main>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span><img class="inl" src="logo.svg" alt=""> OpenBaya · a <a href="../">Usualy Labs</a> project</span>
+  <a href="./">Home</a><a href="install.html">Install</a><a href="guide.html">Guide</a><a href="privacy.html">Privacy &amp; disclaimer</a><a href="https://github.com/usualylabs/openbaya-home">GitHub</a>
+</div></footer>
 <script>
-{
-const N=[
- {id:"echo",x:40,y:60,t:"Echo speakers",s:"Kitchen and lounge",st:"future",by:["M8"],d:"Two Echos with the \"family board\" skill. Today: routine announcements only. M8 adds voice capture, lists and read-outs.",tech:["Alexa custom skill, English (UK)","Invocation: family board"]},
- {id:"phone",x:40,y:220,t:"Phones",s:"Installed web app",st:"live",by:["M2","M2.5","M3","M4","M5","M6"],d:"iPhone and Android run the installable app: Today, Week, Lists, Family. Reads PDFs and photos on the phone itself, so letters never leave it.",tech:["PWA with service worker (offline shell)","pdfjs-dist, tesseract.js, chrono-node (M3, lazy-loaded)","Web Share to WhatsApp; share target on Android (M3)"]},
- {id:"tv",x:40,y:400,t:"LG TV",s:"32-inch webOS",st:"live",by:["M7"],d:"Large-type family agenda in the TV browser, driven by the remote's D-pad. Spike passed: all sizes readable, page runs 20 minutes.",tech:["Same web app in TV mode","Shared device: no person, never sees private items"]},
- {id:"net",x:40,y:530,t:"Home network",s:"Optional add-on",st:"future",by:["Add-on"],d:"Per-device view of Wi-Fi traffic (services and volume, not content). The hub can't see the home network, so this needs the router, NextDNS or a Pi-hole. Spike and consent first.",tech:["Router report, NextDNS or Pi-hole","Children's and unknown devices by default"]},
- {id:"pwa",x:345,y:70,t:"Web app files",s:"Static assets",st:"live",by:["M2","M2.5","M3"],d:"The Worker serves the app shell: HTML, CSS, JS, icons, manifest and service worker.",tech:["hub/public, served by Workers static assets"]},
- {id:"api",x:345,y:170,t:"API /api/v0",s:"Device tokens",st:"live",by:["M1","M2","M2.5","M3","M5","M6"],d:"One contract for every screen: setup, pairing, people, events, agenda, lists, rules, notifications. Privacy is enforced here: private items only reach their owner's devices.",tech:["api/openapi.yaml is the contract","Per-device bearer tokens, hashed at rest"]},
- {id:"alexa",x:530,y:70,t:"Alexa endpoint",s:"Planned in M8",st:"future",by:["M8"],d:"Checks Amazon's signature and timestamp, parses the spoken sentence with the same capture parser, reads it back, and saves on \"yes\".",tech:["Same handlers as the API","Capture parser shared with phones"]},
- {id:"push",x:530,y:180,t:"Push sender",s:"VAPID + aes128gcm",st:"live",by:["M2","M4"],d:"Signs and encrypts notifications with WebCrypto and sends them to each phone's push service. Dead subscriptions (404/410) are removed.",tech:["RFC 8291 payload encryption","RFC 8292 VAPID, keys as Worker secrets"]},
- {id:"rules",x:530,y:290,t:"Rules engine",s:"Cron every minute",st:"live",by:["M2","M4","M6"],d:"Event reminders and the 07:30 morning summary today. M4 adds weekend look-ahead, prep-due, renewals at 60/30/7 days and bin night-before. Each send is claimed once per person.",tech:["notification_log dedupe","Up to 5 minutes late still sends"]},
- {id:"sync",x:530,y:400,t:"Calendar sync",s:"Cron every 15 min",st:"live",by:["M1","M3"],d:"Pulls ICS feeds (school, council bins, Google) and merges them into events without duplicates.",tech:["ICS today; ical.js parsing","Google write-back waits on its spike"]},
- {id:"d1",x:345,y:400,t:"D1 database",s:"SQLite at the edge",st:"live",by:["M1","M2.5","M3","M5","M6"],d:"Household, people, devices, events, lists, rules, notification log. Later: event kinds, meals, purchases, stock, routines.",tech:["Migrations 0001 to 0005","Free tier"]},
- {id:"alexasvc",x:800,y:60,t:"Amazon Alexa",s:"Voice service",st:"future",by:["M8"],d:"Turns speech into a skill request and speaks our reply.",tech:["Signed HTTPS requests"]},
- {id:"pushsvc",x:800,y:180,t:"Push services",s:"Apple, Google",st:"live",by:["M2"],d:"Deliver encrypted notifications to the phones. They can't read the content.",tech:["Web Push standard"]},
- {id:"feeds",x:800,y:400,t:"Calendar feeds",s:"School, council, Google",st:"live",by:["M1","M3"],d:"Public or secret ICS links the family already has.",tech:["Read-only, polled"]}
+(function(){
+var N={
+ phone:{z:'home',ic:'📱',t:'Phones',s:'Installed web app',d:'Every grown-up and child gets the app on their phone. It adds events, lists, gifts and reminders, reads letters and PDFs, and works as a remote for the TV.'},
+ tv:{z:'home',ic:'📺',t:'Smart TV',s:'webOS app',d:'Shows Today, Tomorrow, the week, what is coming up and the Library. It checks the hub for changes and follows the phone remote.'},
+ echo:{z:'home',ic:'🔊',t:'Echo speakers',s:'Ask and hear',d:'Ask what is on, add to lists by voice, and hear reminders announced. Do not disturb keeps them quiet at night except for critical alerts.'},
+ app:{z:'hub',ic:'🧩',t:'Web app',s:'Static files',d:'The phone app, TV screens and service worker, served from the hub so every device always has the latest version.'},
+ api:{z:'hub',ic:'🔐',t:'API',s:'/api/v0 · device keys',d:'One door for every device. Each phone, TV and speaker has its own key, which can be removed from Family settings at any time.'},
+ capture:{z:'hub',ic:'🗓️',t:'Smart capture',s:'chrono-node + rules',d:'Turns the text of a letter, menu or message into a draft: dates, times, places, kinds and prep items. You check it before anything is saved.'},
+ rules:{z:'hub',ic:'⏰',t:'Rules engine',s:'Every minute',d:'Works out what is due: reminders, prep nudges, chores, thank-you nudges and critical alerts, respecting do not disturb.'},
+ sync:{z:'hub',ic:'🔄',t:'Calendar sync',s:'Every 15 minutes',d:'Pulls in school, council and personal calendar feeds, and keeps repeating events in step.'},
+ library:{z:'hub',ic:'📚',t:'Library',s:'Pictures, PDFs, pages, YouTube',d:'Cards the family saves once and shows on the TV: workouts, practice sheets, recipes and videos, with daily items ticked off on Today.'},
+ db:{z:'hub',ic:'🗄️',t:'D1 database',s:'SQLite at the edge',d:'Everything lives here: events, lists, gifts, reminders, Library files and settings. One database per family.',w:1},
+ alexa:{z:'out',ic:'🎙️',t:'Amazon Alexa',s:'Private skill',d:'A private skill for your own household: it passes what you said to the hub and speaks back the answer.'},
+ push:{z:'out',ic:'🔔',t:'Push services',s:'Apple, Google',d:'Deliver notifications to phones. The hub sends them encrypted (VAPID with aes128gcm), so the push service cannot read them.'},
+ feeds:{z:'out',ic:'🌐',t:'Calendar feeds',s:'School, council, Google',d:'Standard iCal and CalDAV links that the hub reads. Nothing is written back to them.'},
+ yt:{z:'out',ic:'▶️',t:'YouTube',s:'Saved links only',d:'Only links you save. The hub fetches the title once; the TV plays the video in YouTube\'s own player.'}
+};
+var L=[['phone','app'],['phone','api'],['tv','app'],['tv','api'],['echo','alexa'],['alexa','api'],['api','capture'],['api','db'],['api','library'],['library','db'],['capture','db'],['rules','db'],['sync','db'],['sync','feeds'],['rules','push'],['rules','alexa'],['push','phone'],['library','yt'],['tv','yt']];
+var F=[
+ {t:'Capture a letter',p:['phone','api','capture','db'],s:['Pick a PDF or photo on the phone, or paste a message.','The phone reads the text itself with pdf.js or Tesseract OCR: nothing is uploaded to an AI.','The hub\'s smart capture finds dates, times, places and prep items and returns a draft.','You check the confirm card and save. The event and its prep items land in the database.']},
+ {t:'Send a reminder',p:['rules','db','push','phone','alexa','echo'],s:['Every minute, the rules engine checks what is due.','It reads the event and the family\'s settings from the database.','An encrypted push goes to the right phones.','If it is the Echos\' turn and not quiet hours, the speakers announce it. Critical alerts always get through.']},
+ {t:'Add to a list',p:['echo','alexa','api','db','phone','tv'],s:['Say "add milk to shopping" to an Echo, or type it on a phone.','The private skill passes it to the hub\'s API with the speaker\'s key.','The item is saved, sorted by aisle.','Phones and the TV pick it up on their next refresh.']},
+ {t:'Sync calendars',p:['sync','feeds','db','tv'],s:['Every 15 minutes the calendar sync wakes up.','It reads each school, council and personal feed you added.','New and changed events are merged into the database, without duplicates.','The TV shows them on Today, Tomorrow and the week.']},
+ {t:'Show from the Library',p:['phone','api','library','db','tv','yt'],s:['On the phone, open the Library and tap a card to show it on the TV.','The API records what is on screen.','Pictures, PDFs and pages come from the database; YouTube links play in YouTube\'s own player.','The phone becomes the remote: page turns, start, stop, close.']},
+ {t:'Ask Alexa',p:['echo','alexa','api','db'],s:['"Alexa, ask OpenBaya what is on tomorrow."','Amazon passes the request to the hub; the hub checks it really came from Amazon.','The hub reads tomorrow from the database.','Alexa speaks the answer back.']}
 ];
-const E=[
- {a:"phone",b:"pwa",l:"loads app",f:["capture","lists"]},
- {a:"phone",b:"api",l:"reads, writes",f:["capture","lists"]},
- {a:"tv",b:"api",l:"agenda",f:["tv"]},
- {a:"api",b:"d1",l:"SQL",f:["capture","lists","tv","voice"]},
- {a:"echo",b:"alexasvc",l:"speech",f:["voice"],via:[[115,26],[875,26]]},
- {a:"alexasvc",b:"alexa",l:"signed request",f:["voice"]},
- {a:"alexa",b:"api",l:"same handlers",f:["voice"]},
- {a:"rules",b:"d1",l:"what's due",f:["remind"]},
- {a:"rules",b:"push",l:"send",f:["remind"]},
- {a:"push",b:"pushsvc",l:"encrypted",f:["remind"]},
- {a:"pushsvc",b:"phone",l:"notification",f:["remind"],via:[[970,208],[970,596],[20,596],[20,248]]},
- {a:"sync",b:"feeds",l:"fetch ICS",f:["sync"]},
- {a:"sync",b:"d1",l:"merge",f:["sync"]}
-];
-const F=[
- {id:"capture",t:"Capture a letter",steps:["Pick a PDF or photo on the phone, or paste a message","pdfjs-dist or tesseract.js reads it on the phone","chrono-node and keyword rules fill a draft: date, time, place, kind, prep items","You check the confirm card, then the app sends only the fields to the API","Saved as an event plus prep items in D1"]},
- {id:"remind",t:"Send a reminder",steps:["Every minute the rules engine looks for what's due","It claims each send once per person in the notification log","The push sender encrypts and signs the message","Apple or Google push delivers it to the phone"]},
- {id:"lists",t:"Add to a list",steps:["Quick-add on the Lists tab (car park, shopping, thinking leaf)","API stores it with list, visibility and creator","Private items are only returned to the creator's devices","Share the shopping list to WhatsApp from the phone"]},
- {id:"sync",t:"Sync calendars",steps:["Every 15 minutes the sync cron fetches each ICS feed","Events are matched and merged without duplicates","Phones and TV see them on next refresh"]},
- {id:"tv",t:"Show on the TV",steps:["The TV opens the app in TV mode with its own device token","It reads the agenda through the API","Private items never reach a shared device"]},
- {id:"voice",t:"Speak an event (M8)",steps:["\"Alexa, tell family board GP for Sam Tuesday at 10\"","Amazon sends a signed request to the hub's Alexa endpoint","The capture parser reads the sentence; Alexa reads it back with the day","\"Yes\" saves it through the same handlers as the API"]}
-];
-const M=[
- {id:"M1",t:"M0–M1 Foundations and shared brain",d:"Done",g:"Hub, database, setup and pairing, ICS sync, chores."},
- {id:"M2",t:"M2 Phones",d:"Live, closing ~13 Dec",g:"Installable app, push notifications, reminder rules, morning summary."},
- {id:"M2.5",t:"M2.5 Car park and lists",d:"21 Dec 2026",g:"Private and family car park, shopping, thinking leaf, prep items. PR #38."},
- {id:"M3",t:"M3 Smart capture",d:"11 Jan 2027",g:"Paste, photo or PDF to a checked event, using free packages on the phone."},
- {id:"M4",t:"M4 Plan ahead",d:"25 Jan 2027",g:"Weekend look-ahead, prep reminders, renewals, bin night-before, layers."},
- {id:"M5",t:"M5 Meals and shopping",d:"15 Feb 2027",g:"Diet plan to shopping list, shop view, purchase history, stock."},
- {id:"M6",t:"M6 Routine planner",d:"1 Mar 2027",g:"Laundry and uniforms planned backwards around busy days."},
- {id:"M7",t:"M7 TV display",d:"15 Mar 2027",g:"Large-type agenda, layers and Coming up on the LG TV."},
- {id:"M8",t:"M8 Alexa",d:"5 Apr 2027",g:"Voice capture, voice lists and read-outs on both Echos."},
- {id:"M9",t:"M9 Go public",d:"19 Apr 2027",g:"Guide, threat model, licence, ready for other families."},
- {id:"Add-on",t:"Add-on: Home network",d:"After M9, optional",g:"Spike and consent model for per-device traffic."}
-];
-const svg=document.getElementById("svg"),panel=document.getElementById("panel"),W=150,H=56;
-const byId=Object.fromEntries(N.map(n=>[n.id,n]));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ctr=n=>[n.x+W/2,n.y+H/2];
-function clip(n,[px,py]){const[cx,cy]=ctr(n),dx=px-cx,dy=py-cy,k=Math.min(Math.abs((W/2)/(dx||1e-9)),Math.abs((H/2)/(dy||1e-9)));return[cx+dx*k,cy+dy*k]}
-function edgeSvg(e,i){const A=byId[e.a],B=byId[e.b],via=e.via||[];const first=via[0]||ctr(B),last=via[via.length-1]||ctr(A);
- const pts=[clip(A,first),...via,clip(B,last)];const d="M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" L");
- const mid=via.length?[(pts[1][0]+pts[2][0])/2,(pts[1][1]+pts[2][1])/2]:[(pts[0][0]+pts[1][0])/2,(pts[0][1]+pts[1][1])/2];
- return `<g class="edge" data-i="${i}"><path d="${d}" marker-end="url(#ah)"/><text x="${mid[0]}" y="${mid[1]-5}" text-anchor="middle">${esc(e.l)}</text></g>`}
-svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-<rect x="320" y="44" width="390" height="430" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
-<text x="330" y="62" font-size="12" fill="currentColor" font-weight="700">openbaya-hub · Cloudflare Worker, free tier</text>
-<text x="40" y="48" font-size="12" fill="currentColor" font-weight="700">At home</text>
-<text x="800" y="48" font-size="12" fill="currentColor" font-weight="700">Outside services</text>
-${E.map(edgeSvg).join("")}
-${N.map(n=>`<g class="node ${n.st==="future"?"future":""}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x}" y="${n.y}" width="${W}" height="${H}"/><text x="${n.x+12}" y="${n.y+24}" font-weight="700">${esc(n.t)}</text><text class="s" x="${n.x+12}" y="${n.y+42}">${esc(n.s)}</text></g>`).join("")}`;
-const nodes=[...svg.querySelectorAll("g.node")],edges=[...svg.querySelectorAll(".edge")];
-const fBar=document.getElementById("flows"),msBox=document.getElementById("ms");
-fBar.insertAdjacentHTML("beforeend",F.map(f=>`<button data-f="${f.id}" aria-pressed="false">${esc(f.t)}</button>`).join(""));
-msBox.innerHTML=M.map(m=>`<button data-m="${esc(m.id)}" aria-pressed="false"><b>${esc(m.t)}</b><small>${esc(m.d)}</small><br>${esc(m.g)}</button>`).join("");
-function reset(){svg.classList.remove("dim");nodes.forEach(g=>g.classList.remove("on"));edges.forEach(g=>g.classList.remove("lit"));document.querySelectorAll("[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed","false"))}
-function light(ids,edgeIdx){svg.classList.add("dim");nodes.forEach(g=>g.classList.toggle("on",ids.includes(g.dataset.id)));edges.forEach(g=>g.classList.toggle("lit",edgeIdx.includes(+g.dataset.i)))}
-function showNode(id){reset();const n=byId[id];const ei=E.map((e,i)=>e.a===id||e.b===id?i:-1).filter(i=>i>=0);light([id],ei);
- panel.innerHTML=`<span class="tag ${n.st==="live"?"live":""}">${n.st==="live"?"Live":"Planned"}</span><h2>${esc(n.t)}</h2><p>${esc(n.d)}</p><p class="k">How</p><ul>${n.tech.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="k">Built or extended in</p>${n.by.map(b=>`<span class="tag">${esc(b)}</span>`).join("")}<p class="k">Talks to</p><ul>${ei.map(i=>{const e=E[i];const o=e.a===id?e.b:e.a;return`<li>${esc(byId[o].t)}: ${esc(e.l)}</li>`}).join("")}</ul>`;
- save("n:"+id)}
-function showFlow(id){reset();const f=F.find(x=>x.id===id);const ei=E.map((e,i)=>e.f.includes(id)?i:-1).filter(i=>i>=0);const ids=[...new Set(ei.flatMap(i=>[E[i].a,E[i].b]))];light(ids,ei);
- fBar.querySelector(`[data-f="${id}"]`).setAttribute("aria-pressed","true");
- panel.innerHTML=`<span class="tag">Flow</span><h2>${esc(f.t)}</h2><ol>${f.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`;save("f:"+id)}
-function showMs(id){reset();const m=M.find(x=>x.id===id);const ids=N.filter(n=>n.by.includes(id)||(id==="M1"&&n.by.includes("M1"))).map(n=>n.id);light(ids,[]);
- msBox.querySelector(`[data-m="${CSS.escape(id)}"]`).setAttribute("aria-pressed","true");
- panel.innerHTML=`<span class="tag">Milestone</span><h2>${esc(m.t)}</h2><p class="k">Target</p><p style="margin:0">${esc(m.d)}</p><p class="k">Goal</p><p style="margin:0">${esc(m.g)}</p><p class="k">Parts it touches (yellow)</p><ul>${ids.map(i=>`<li>${esc(byId[i].t)}</li>`).join("")||"<li>None</li>"}</ul>`;save("m:"+id)}
-function save(v){try{localStorage.setItem("ob-arch",v)}catch(e){}}
-svg.addEventListener("click",e=>{const g=e.target.closest("g.node");if(g)showNode(g.dataset.id)});
-svg.addEventListener("keydown",e=>{const g=e.target.closest("g.node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showNode(g.dataset.id)}});
-fBar.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)showFlow(b.dataset.f)});
-msBox.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)showMs(b.dataset.m)});
-let start="f:capture";try{start=localStorage.getItem("ob-arch")||start}catch(e){}
-const[k,v]=start.split(/:(.*)/);try{({n:showNode,f:showFlow,m:showMs})[k](v)}catch(e){showFlow("capture")}
-}
+var stage=document.getElementById('stage'),svg=document.getElementById('lines'),panel=document.getElementById('panel'),flows=document.getElementById('flows');
+var el={};
+Object.keys(N).forEach(function(k){var n=N[k],b=document.createElement('button');b.type='button';b.className='ar-card'+(n.w?' wide':'');b.innerHTML='<span class="ic" aria-hidden="true">'+n.ic+'</span><span><b>'+n.t+'</b><small>'+n.s+'</small></span><span class="n"></span>';b.onclick=function(){part(k)};document.querySelector('[data-z='+n.z+']').appendChild(b);el[k]=b});
+var paths=L.map(function(l){var p=document.createElementNS('http://www.w3.org/2000/svg','path');svg.appendChild(p);return {a:l[0],b:l[1],p:p}});
+function draw(){var r=stage.getBoundingClientRect();paths.forEach(function(x){var a=el[x.a].getBoundingClientRect(),b=el[x.b].getBoundingClientRect();
+ var ax=a.left+a.width/2-r.left,ay=a.top+a.height/2-r.top,bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
+ if(Math.abs(ax-bx)>40){var s=ax<bx?1:-1;ax+=s*a.width/2;bx-=s*b.width/2}else{var t=ay<by?1:-1;ay+=t*a.height/2;by-=t*b.height/2}
+ var mx=(ax+bx)/2;x.p.setAttribute('d','M'+ax+','+ay+' C'+mx+','+ay+' '+mx+','+by+' '+bx+','+by)})}
+function clear(){Object.keys(el).forEach(function(k){el[k].classList.remove('on','sel');el[k].querySelector('.n').textContent=''});paths.forEach(function(x){x.p.classList.remove('on')});[].forEach.call(flows.children,function(b){b.setAttribute('aria-pressed','false')})}
+function flow(i){clear();var f=F[i];stage.classList.add('flowing');flows.children[i].setAttribute('aria-pressed','true');
+ f.p.forEach(function(k,j){el[k].classList.add('on');var n=el[k].querySelector('.n');n.textContent=n.textContent?n.textContent+','+(j+1):(j+1)});
+ paths.forEach(function(x){var ia=f.p.indexOf(x.a),ib=f.p.indexOf(x.b);if(ia>-1&&ib>-1&&Math.abs(ia-ib)<=3)x.p.classList.add('on')});
+ panel.innerHTML='<span class="tag">Flow</span><h2>'+f.t+'</h2><ol>'+f.s.map(function(s,j){return '<li style="animation-delay:'+(j*.12)+'s">'+s+'</li>'}).join('')+'</ol>'}
+function part(k){clear();stage.classList.remove('flowing');el[k].classList.add('sel');var n=N[k];
+ var links=L.filter(function(l){return l[0]===k||l[1]===k}).map(function(l){return N[l[0]===k?l[1]:l[0]].t});
+ panel.innerHTML='<span class="tag">Part</span><h2>'+n.ic+' '+n.t+'</h2><p>'+n.d+'</p><p><b>Talks to:</b> '+links.join(', ')+'</p>'}
+F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.textContent=f.t;b.onclick=function(){flow(i)};flows.appendChild(b)});
+addEventListener('resize',draw);if(window.ResizeObserver)new ResizeObserver(draw).observe(stage);draw();flow(0);
+})();
 </script>
 <!-- Cloudflare Web Analytics: anonymous visit counts, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8d0ed6864a9345b99be82d6d0a6d77e7"}'></script>
 </body>
