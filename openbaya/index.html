@@ -675,7 +675,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="reveal"><span class="em">🏠</span><b>Your cloud, not ours</b><p>The hub runs in your own free Cloudflare account. There is no OpenBaya server, company or login.</p></div>
     <div class="reveal"><span class="em">📱</span><b>Read on the phone</b><p>Messages, photos and PDFs are read on your phone with open-source readers. Nothing is uploaded.</p></div>
     <div class="reveal"><span class="em">🔐</span><b>Locked down</b><p>Devices join with one-time codes, tokens are stored hashed, calendar links are encrypted.</p></div>
-    <div class="reveal"><span class="em">🚫</span><b>No tracking, ever</b><p>No analytics, no ads, no AI services, no selling. This website sets no cookies.</p></div>
+    <div class="reveal"><span class="em">🚫</span><b>No tracking, ever</b><p>No analytics in the app, no ads, no AI services, no selling. This website sets no cookies and only counts visits anonymously.</p></div>
     <div class="reveal"><span class="em">🔎</span><b>Open source</b><p>Every line is on GitHub. Read it, change it, or ask your AI to.</p></div>
     <div class="reveal"><span class="em">🧹</span><b>Yours to keep or wipe</b><p>Export everything any time. Factory reset or delete it in a minute.</p></div>
   </div>
@@ -862,5 +862,6 @@ document.getElementById("copy").addEventListener("click", async (e) => {
   try { await navigator.clipboard.writeText(document.getElementById("prompt").textContent); e.target.textContent = "Copied ✓"; } catch { e.target.textContent = "Select and copy the text above"; }
 });
 </script>
+<!-- Cloudflare Web Analytics: anonymous visit counts, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8d0ed6864a9345b99be82d6d0a6d77e7"}'></script>
 </body>
 </html>

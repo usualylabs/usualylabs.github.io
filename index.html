@@ -37,7 +37,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <!-- /usualy-themes -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Usualy Labs</title>
-<meta name="description" content="Usualy Labs: little helpers for a usual day. Interactive HTML tools that run in your browser, and Android apps. No accounts, nothing collected.">
+<meta name="description" content="Usualy Labs: little helpers for a usual day. Interactive HTML tools that run in your browser, and Android apps. No accounts, no cookies, no personal data.">
 <meta name="author" content="Usualy Labs">
 <link rel="icon" href="usualy-labs-icon.png">
 <script>try{var t=localStorage.getItem('tools-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -104,7 +104,7 @@ footer p{margin:6px 0}
 <div class="brand">
 <div class="lockup"><img src="usualy-labs-icon.png" alt="" width="76" height="76"><h1>Usualy <span>Labs</span></h1></div>
 <p class="tag">Little helpers for a usual day</p>
-<p class="sub">Free, private tools. No accounts, no ads, nothing collected.</p>
+<p class="sub">Free, private tools. No accounts, no ads, no cookies, no personal data.</p>
 </div>
 </header>
 
@@ -148,7 +148,7 @@ footer p{margin:6px 0}
 
 <footer>
 <p><b>Usualy Labs</b> · Everything here is free general information and software, not professional advice of any kind (financial, tax, legal, medical or other). Provided as is, without warranty; to the fullest extent permitted by law, no liability is accepted for any loss arising from its use. Each tool and app has its own data sources, credits, privacy note and disclaimer.</p>
-<p>Privacy: this page collects nothing and sets no cookies. It reads the two catalogues on this same site to show what's available; your theme choice is remembered only in your browser. Report problems on each project's GitHub Issues page; never post personal or company information there.</p>
+<p>Privacy: this page sets no cookies and collects nothing about you; like every page on this site it counts visits anonymously with Cloudflare Web Analytics (no cookies, nothing that identifies you). It reads the two catalogues on this same site to show what's available; your theme choice is remembered only in your browser. Report problems on each project's GitHub Issues page; never post personal or company information there.</p>
 <p>© 2026 Usualy Labs. The source code of this page and of OpenBaya is MIT licensed. The interactive HTML tools and the Android apps, and the Usualy Labs name, logo and artwork, are not open source and all rights are reserved; bundled libraries and fonts keep their own licences, listed in each project. Data and reference material come from public sources, credited in each tool, and remain the property of their owners under their own terms. Google Play is a trademark of Google LLC.</p>
 </footer>
 </div>
@@ -186,4 +186,5 @@ function getTheme() { try { return localStorage.getItem('tools-theme') || 'auto'
 document.getElementById('themeBtn').onclick = () => { const o = ['auto', 'light', 'dark'], n = o[(o.indexOf(getTheme()) + 1) % 3]; try { localStorage.setItem('tools-theme', n); } catch (e) {} applyTheme(n); };
 applyTheme(getTheme());
 </script>
+<!-- Cloudflare Web Analytics: anonymous visit counts, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8d0ed6864a9345b99be82d6d0a6d77e7"}'></script>
 </body></html>

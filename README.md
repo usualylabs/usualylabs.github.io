@@ -8,7 +8,7 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
   - [Standard Visitor Visa](https://usualylabs.github.io/interactive-htmls/tools/uk-standard-visitor-visa/): documents, sponsor advice and letters for bringing family or friends to the UK.
 - [Android apps](https://usualylabs.github.io/android-apps/): apps for your phone.
 
-The page collects nothing, sets no cookies and loads nothing from other sites. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
+The page collects nothing about you and sets no cookies; it loads one script from Cloudflare Web Analytics to count visits anonymously. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
 - 1.2.0 (2026-12-12): Theme menu with six colour themes (Forest, Ocean, Sunset, Blossom, Meadow, Midnight) plus Auto, shared with every Usualy Labs page. ILR tools added to the New list.
