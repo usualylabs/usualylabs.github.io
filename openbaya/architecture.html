@@ -37,7 +37,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <!-- /usualy-themes -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenBaya · How it works</title>
-<meta name="description" content="How OpenBaya fits together: phones, the TV and Echo speakers talking to one small Cloudflare Worker and its database. Pick a flow to watch it move.">
+<meta name="description" content="How OpenBaya fits together: phones, the TV and Echo speakers talking to one small hub. Pick a flow to watch it move.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=2">
 <style>
@@ -97,7 +97,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <div class="page-hero"><div class="wrap">
   <span class="eyebrow">How it works</span>
   <h1>One small hub, every screen in the house.</h1>
-  <p class="lead">Phones, the TV and the Echo speakers all talk to one tiny Cloudflare Worker and its database, on the free tier. Letters, PDFs and photos are read on the phone with free open-source packages, so nothing is paid per use. Pick a flow to watch it move, or tap any part.</p>
+  <p class="lead">Phones, the TV and the Echo speakers all talk to one small hub that your family runs for free on Cloudflare. Letters, PDFs and photos are read on the phone itself, so nothing is paid per use. Pick a flow to watch it move, or tap any part.</p>
   <div class="ar-flows" role="group" aria-label="Play a flow" id="flows"></div>
 </div></div>
 
@@ -106,7 +106,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <svg class="ar-lines" id="lines" aria-hidden="true"></svg>
     <div class="ar-map">
       <section class="ar-zone"><h3>At home</h3><p class="sub">The devices you already own</p><div class="ar-cards" data-z="home"></div></section>
-      <section class="ar-zone hub"><h3>The hub</h3><p class="sub">One Cloudflare Worker · free tier</p><div class="ar-cards" data-z="hub"></div></section>
+      <section class="ar-zone hub"><h3>The hub</h3><p class="sub">Runs free on Cloudflare</p><div class="ar-cards" data-z="hub"></div></section>
       <section class="ar-zone"><h3>Outside services</h3><p class="sub">Free, standard services it talks to</p><div class="ar-cards" data-z="out"></div></section>
     </div>
   </div>
@@ -115,10 +115,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <section class="ar-sec">
     <h2>Built to be cheap, private and boring to run</h2>
     <div class="ar-facts">
-      <div class="ar-fact"><div class="big">£0</div><p>Runs on Cloudflare's free tier. No AI bills: reading and date-finding use free packages.</p></div>
-      <div class="ar-fact"><div class="big">1 hub</div><p>Each family runs its own copy with its own database. Nothing is shared between families.</p></div>
+      <div class="ar-fact"><div class="big">£0</div><p>Runs on Cloudflare's free tier. No AI bills: reading letters uses free tools.</p></div>
+      <div class="ar-fact"><div class="big">1 hub</div><p>Each family runs its own copy with its own data. Nothing is shared between families.</p></div>
       <div class="ar-fact"><div class="big">0 trackers</div><p>No ads, analytics or cookies in the app. Devices sign in with their own revocable keys.</p></div>
-      <div class="ar-fact"><div class="big">2 clocks</div><p>A rules check every minute for reminders, and a calendar sync every 15 minutes.</p></div>
+      <div class="ar-fact"><div class="big">2 clocks</div><p>Reminders are checked every minute, and calendars refreshed every 15 minutes.</p></div>
     </div>
   </section>
 </div></main>
@@ -131,27 +131,27 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 (function(){
 var N={
  phone:{z:'home',ic:'📱',t:'Phones',s:'Installed web app',d:'Every grown-up and child gets the app on their phone. It adds events, lists, gifts and reminders, reads letters and PDFs, and works as a remote for the TV.'},
- tv:{z:'home',ic:'📺',t:'Smart TV',s:'webOS app',d:'Shows Today, Tomorrow, the week, what is coming up and the Library. It checks the hub for changes and follows the phone remote.'},
+ tv:{z:'home',ic:'📺',t:'Smart TV',s:'TV app',d:'Shows Today, Tomorrow, the week, what is coming up and the Library. It checks the hub for changes and follows the phone remote.'},
  echo:{z:'home',ic:'🔊',t:'Echo speakers',s:'Ask and hear',d:'Ask what is on, add to lists by voice, and hear reminders announced. Do not disturb keeps them quiet at night except for critical alerts.'},
- app:{z:'hub',ic:'🧩',t:'Web app',s:'Static files',d:'The phone app, TV screens and service worker, served from the hub so every device always has the latest version.'},
- api:{z:'hub',ic:'🔐',t:'API',s:'/api/v0 · device keys',d:'One door for every device. Each phone, TV and speaker has its own key, which can be removed from Family settings at any time.'},
- capture:{z:'hub',ic:'🗓️',t:'Smart capture',s:'chrono-node + rules',d:'Turns the text of a letter, menu or message into a draft: dates, times, places, kinds and prep items. You check it before anything is saved.'},
- rules:{z:'hub',ic:'⏰',t:'Rules engine',s:'Every minute',d:'Works out what is due: reminders, prep nudges, chores, thank-you nudges and critical alerts, respecting do not disturb.'},
+ app:{z:'hub',ic:'🧩',t:'The app',s:'Always the latest version',d:'The phone app and the TV screens come from the hub, so every device always has the latest version.'},
+ api:{z:'hub',ic:'🔐',t:'Front door',s:'Every device has its own key',d:'One door for every device. Each phone, TV and speaker has its own key, which can be removed from Family settings at any time.'},
+ capture:{z:'hub',ic:'🗓️',t:'Smart capture',s:'Finds dates in letters',d:'Turns the text of a letter, menu or message into a draft: dates, times, places, kinds and prep items. You check it before anything is saved.'},
+ rules:{z:'hub',ic:'⏰',t:'Reminders',s:'Checks every minute',d:'Works out what is due: reminders, prep nudges, chores, thank-you nudges and critical alerts, respecting do not disturb.'},
  sync:{z:'hub',ic:'🔄',t:'Calendar sync',s:'Every 15 minutes',d:'Pulls in school, council and personal calendar feeds, and keeps repeating events in step.'},
  library:{z:'hub',ic:'📚',t:'Library',s:'Pictures, PDFs, pages, YouTube',d:'Cards the family saves once and shows on the TV: workouts, practice sheets, recipes and videos, with daily items ticked off on Today.'},
- db:{z:'hub',ic:'🗄️',t:'D1 database',s:'SQLite at the edge',d:'Everything lives here: events, lists, gifts, reminders, Library files and settings. One database per family.',w:1},
+ db:{z:'hub',ic:'🗄️',t:'Family database',s:'One per family, yours alone',d:'Everything lives here: events, lists, gifts, reminders, Library files and settings. One database per family.',w:1},
  alexa:{z:'out',ic:'🎙️',t:'Amazon Alexa',s:'Private skill',d:'A private skill for your own household: it passes what you said to the hub and speaks back the answer.'},
- push:{z:'out',ic:'🔔',t:'Push services',s:'Apple, Google',d:'Deliver notifications to phones. The hub sends them encrypted (VAPID with aes128gcm), so the push service cannot read them.'},
- feeds:{z:'out',ic:'🌐',t:'Calendar feeds',s:'School, council, Google',d:'Standard iCal and CalDAV links that the hub reads. Nothing is written back to them.'},
+ push:{z:'out',ic:'🔔',t:'Push services',s:'Apple, Google',d:'Deliver notifications to phones. The hub sends them encrypted, so the push service cannot read them.'},
+ feeds:{z:'out',ic:'🌐',t:'Calendar feeds',s:'School, council, Google',d:'Standard calendar links that the hub reads. Nothing is written back to them.'},
  yt:{z:'out',ic:'▶️',t:'YouTube',s:'Saved links only',d:'Only links you save. The hub fetches the title once; the TV plays the video in YouTube\'s own player.'}
 };
 var L=[['phone','app'],['phone','api'],['tv','app'],['tv','api'],['echo','alexa'],['alexa','api'],['api','capture'],['api','db'],['api','library'],['library','db'],['capture','db'],['rules','db'],['sync','db'],['sync','feeds'],['rules','push'],['rules','alexa'],['push','phone'],['library','yt'],['tv','yt']];
 var F=[
- {t:'Capture a letter',p:['phone','api','capture','db'],s:['Pick a PDF or photo on the phone, or paste a message.','The phone reads the text itself with pdf.js or Tesseract OCR: nothing is uploaded to an AI.','The hub\'s smart capture finds dates, times, places and prep items and returns a draft.','You check the confirm card and save. The event and its prep items land in the database.']},
+ {t:'Capture a letter',p:['phone','api','capture','db'],s:['Pick a PDF or photo on the phone, or paste a message.','The phone reads the text itself with free open-source tools: nothing is uploaded to an AI.','The hub\'s smart capture finds dates, times, places and prep items and returns a draft.','You check the confirm card and save. The event and its prep items land in the database.']},
  {t:'Send a reminder',p:['rules','db','push','phone','alexa','echo'],s:['Every minute, the rules engine checks what is due.','It reads the event and the family\'s settings from the database.','An encrypted push goes to the right phones.','If it is the Echos\' turn and not quiet hours, the speakers announce it. Critical alerts always get through.']},
- {t:'Add to a list',p:['echo','alexa','api','db','phone','tv'],s:['Say "add milk to shopping" to an Echo, or type it on a phone.','The private skill passes it to the hub\'s API with the speaker\'s key.','The item is saved, sorted by aisle.','Phones and the TV pick it up on their next refresh.']},
+ {t:'Add to a list',p:['echo','alexa','api','db','phone','tv'],s:['Say "add milk to shopping" to an Echo, or type it on a phone.','The private skill passes it to the hub.','The item is saved, sorted by aisle.','Phones and the TV pick it up on their next refresh.']},
  {t:'Sync calendars',p:['sync','feeds','db','tv'],s:['Every 15 minutes the calendar sync wakes up.','It reads each school, council and personal feed you added.','New and changed events are merged into the database, without duplicates.','The TV shows them on Today, Tomorrow and the week.']},
- {t:'Show from the Library',p:['phone','api','library','db','tv','yt'],s:['On the phone, open the Library and tap a card to show it on the TV.','The API records what is on screen.','Pictures, PDFs and pages come from the database; YouTube links play in YouTube\'s own player.','The phone becomes the remote: page turns, start, stop, close.']},
+ {t:'Show from the Library',p:['phone','api','library','db','tv','yt'],s:['On the phone, open the Library and tap a card to show it on the TV.','The hub notes what is on screen.','Pictures, PDFs and pages come from the database; YouTube links play in YouTube\'s own player.','The phone becomes the remote: page turns, start, stop, close.']},
  {t:'Ask Alexa',p:['echo','alexa','api','db'],s:['"Alexa, ask OpenBaya what is on tomorrow."','Amazon passes the request to the hub; the hub checks it really came from Amazon.','The hub reads tomorrow from the database.','Alexa speaks the answer back.']}
 ];
 var stage=document.getElementById('stage'),svg=document.getElementById('lines'),panel=document.getElementById('panel'),flows=document.getElementById('flows');
