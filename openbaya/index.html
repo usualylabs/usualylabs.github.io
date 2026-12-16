@@ -375,7 +375,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   </div>
   <div class="wrap trio">
     <article class="reveal"><div class="ico">📱</div><h3>Every phone</h3><p>An app you add from the browser: iPhone and Android, no app store, notifications included.</p><ul><li>Today at a glance, per person</li><li>Paste, snap or speak to add</li><li>Reminders that actually reach you</li></ul></article>
-    <article class="reveal"><div class="ico">📺</div><h3>The living-room TV</h3><p>A calm, big-type board on the TV you already have, driven by the remote. Pairs with a 6-digit code.</p><ul><li>Today, tomorrow, the week</li><li>Coming up: birthdays, renewals</li><li>Themes to match the room</li></ul></article>
+    <article class="reveal"><div class="ico">📺</div><h3>The living-room TV</h3><p>A calm, big-type board on the TV you already have, driven by the remote. Pairs with a 6-digit code.</p><ul><li>Today, tomorrow, the week</li><li>Coming up: birthdays, renewals</li><li>Themes to match the room</li><li>A library to show from your phone</li></ul></article>
     <article class="reveal"><div class="ico">🗣️</div><h3>Alexa and Echo</h3><p>Ask, add and tick off by voice. The Echos chime and can read new notifications out loud.</p><ul><li>"What's on this weekend?"</li><li>"Add milk to the shopping"</li><li>"What did I miss?"</li></ul></article>
   </div>
 </section>
@@ -559,7 +559,49 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <button data-v="today" aria-pressed="true">1 Today</button><button data-v="tomorrow" aria-pressed="false">2 Tomorrow</button><button data-v="week" aria-pressed="false">3 Week</button><button data-v="coming" aria-pressed="false">4 Coming up</button><span class="sep"></span><button data-t="forest" aria-pressed="true">Forest</button><button data-t="midnight" aria-pressed="false">Midnight</button>
     </div>
     <div class="tvbig tv reveal"><img id="tvimg" src="media/tv-forest-today.jpg" alt="OpenBaya on a TV: today's events, meals and chores" width="1280" height="720"></div>
-    <div class="remote"><span><kbd>1</kbd>–<kbd>4</kbd> switch view</span><span><kbd>◀</kbd><kbd>▶</kbd> next and back</span><span><kbd>0</kbd> refresh</span><span>LG webOS app or any TV browser</span></div>
+    <div class="remote"><span><kbd>1</kbd>–<kbd>5</kbd> switch view (<kbd>5</kbd> Library)</span><span><kbd>◀</kbd><kbd>▶</kbd> next and back</span><span><kbd>0</kbd> refresh</span><span>LG webOS app or any TV browser</span></div>
+  </div>
+</section>
+
+<section id="library" style="background:var(--bg2)">
+  <div class="wrap center reveal">
+    <span class="eyebrow">New · Library</span>
+    <h2>Learning on the big screen.<br><span class="grad">Without the rabbit hole.</span></h2>
+    <p class="lead">A family library of cards: maths, science, geography, quizzes and stories for the children, practice for the grown-ups, and the plans you keep. Pictures, GIFs, PDFs, videos, interactive pages and the YouTube videos you chose. Show one on the TV, steer it from your phone, and the TV goes back to the calendar by itself.</p>
+  </div>
+  <div class="wrap bento">
+
+    <div class="tile w4 reveal">
+      <div class="txt"><span class="tag">Show on TV</span><h3>Your phone is the remote</h3><p>Pick something, choose 15 minutes, 30, an hour or no limit, and tap Show on TV. Turn the pages, play and pause, or press Space for a page's own start button, all from the sofa. When the time's up, or the video ends, the TV is the family calendar again.</p></div>
+      <div class="pic" style="padding:0 22px 22px"><img src="media/tv-library-show.jpg" alt="A solar system picture shown full screen on the TV" loading="lazy" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;object-position:center"></div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">Cards</span><h3>A shelf for every subject</h3><p>Ready-made cards to fill, or make your own with an emoji. Children see the children's cards; only adults add or change things.</p></div>
+      <div class="pic"><img src="media/phone-library.jpg" alt="Library tab with cards for Maths, Science, Geography, Quizzes, Stories, Practice and Plans" loading="lazy"><img src="media/phone-library-item.jpg" alt="A picture in the Library with Open full screen and Show on TV" loading="lazy"></div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">YouTube, tamed</span><h3>Only the videos you saved</h3><p>Paste a link and it's checked and titled. It plays in YouTube's privacy-enhanced player with no suggestions to wander into, and ends where it ends.</p></div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">Practice</span><h3>Every day, ticked on Today</h3><p>An articulation workout, physio exercises, spelling words: set the days and who it's for, and it waits on Today with a tick and a 🔥 streak. Interactive pages keep their progress on your hub, so it carries on from any phone or the TV.</p></div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">Plans</span><h3>Keep the original</h3><p>Captured a lunch menu, a diet plan or the school's term calendar? Tick <b>Keep the original in Plans</b> and the whole document is there to open later, page by page.</p></div>
+    </div>
+
+    <div class="tile w3 reveal">
+      <div class="txt"><span class="tag">On the TV too</span><h3>Browse it with the TV remote</h3><p>Press <b>5</b> for the Library on the TV itself: arrows and OK to open a card and an item, Back to close. PDFs turn with left and right.</p></div>
+      <div class="pic" style="padding:0 22px 22px"><img src="media/tv-library.jpg" alt="The Library on the TV: a row of cards" loading="lazy" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;object-position:center"></div>
+    </div>
+
+    <div class="tile w3 reveal">
+      <div class="txt"><span class="tag">Yours, and safe</span><h3>Stored in your nest</h3><p>Files live on your own hub (up to 10 MB each, 150 MB in all), behind links only your devices know. Interactive pages run sealed off: they can't reach the internet or the rest of OpenBaya. Only YouTube sees the videos you play.</p></div>
+    </div>
+
   </div>
 </section>
 
@@ -568,7 +610,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="reveal">
       <span class="eyebrow">Voice</span>
       <h2>Just ask the kitchen.</h2>
-      <p class="lead">Your family's own private Alexa skill, set up with one command. When something's due, the Echos chime and glow, and can say it out loud (never at night, never more than you allow).</p>
+      <p class="lead">Your family's own private Alexa skill, set up with one command. When something's due, the Echos chime and glow, and can say it out loud (never in your do-not-disturb hours unless it's critical, never more than you allow).</p>
       <div class="chat" style="margin-top:28px">
         <div class="say">Alexa, ask family board what's on this weekend</div>
         <div class="ans">Saturday: swimming at 9 for Leo, Priya's party at 2. Sunday: bins out in the evening.</div>
@@ -725,6 +767,7 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
       <details class="faq"><summary>Do I need to be technical?</summary><p>You need to run four commands on a computer once, or ask a friend or an AI assistant to. After that, everything happens on phones.</p></details>
       <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo for voice. A spare tablet works as a wall display too.</p></details>
       <details class="faq"><summary>Can other people see my family's data?</summary><p>No. Your hub lives in your own Cloudflare account and devices must be paired with a code. There's no central OpenBaya service. See the <a href="privacy.html">privacy notice</a>.</p></details>
+      <details class="faq"><summary>Is the Library safe for the children?</summary><p>Children's phones and the TV show only the children's and everyone's cards, and only adults can add or change things. YouTube plays only the links you saved, without suggestions. Interactive pages can't reach the internet. You can still keep an eye on what you add, as with any screen time.</p></details>
       <details class="faq"><summary>How do updates work?</summary><p>Run <code>npm run update</code> on the computer, then tap ↻ in the app. Your data stays as it is.</p></details>
       <details class="faq"><summary>Can I change it or build my own version?</summary><p>Please do. It's open source, plain TypeScript and JavaScript with ~190 tests, and <code>docs/AI-GUIDE.md</code> explains the whole thing to an AI coding assistant.</p></details>
       <details class="faq"><summary>Is it a substitute for medical or safety reminders?</summary><p>No. It's a hobby project provided as is; notifications can be delayed. Don't rely on it alone for anything critical. See the <a href="privacy.html#disclaimer">disclaimer</a>.</p></details>

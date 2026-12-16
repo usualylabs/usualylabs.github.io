@@ -58,7 +58,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
 <h2>Where your data lives</h2>
 <ul>
-<li><b>Your hub</b>: a Cloudflare Worker and D1 database in <b>your own</b> Cloudflare account. It holds your household's names and colours, events, lists, meals, gifts, routines, reminders and device records, school lunch menus you import, plus a short history on each event and to-do (which device and person added or changed it, and when), deleted with the item. Cloudflare's privacy policy applies to your account.</li>
+<li><b>Your hub</b>: a Cloudflare Worker and D1 database in <b>your own</b> Cloudflare account. It holds your household's names and colours, events, lists, meals, gifts, routines, reminders and device records, school lunch menus you import, the files you add to the Library (pictures, PDFs, videos and pages, served through links only your devices know, and the progress interactive pages save), plus a short history on each event and to-do (which device and person added or changed it, and when), deleted with the item. Cloudflare's privacy policy applies to your account.</li>
 <li><b>Calendar links and iCloud passwords</b> are encrypted on the hub with your own key.</li>
 <li><b>Devices</b> join with one-time codes that last 3 minutes; their keys are stored only as hashes. Remove any device at any time and its key stops working at once; the primary phone can clear the family's data or factory-reset everything.</li>
 </ul>
@@ -71,6 +71,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <tr><td>Apple / Google push</td><td>Notifications on phones</td><td>The notification, encrypted end to end to the phone (Web Push).</td></tr>
 <tr><td>Calendar providers</td><td>Links you add</td><td>Requests for your feeds, from your hub.</td></tr>
 <tr><td>Amazon</td><td>Only if you set up Alexa</td><td>What you say to the skill and the hub's answers. Alexa notifications carry no text.</td></tr>
+<tr><td>YouTube (Google)</td><td>Only when you save or play a YouTube link in the Library</td><td>The video's address when you add it (to check and title it), and the plays, through YouTube's privacy-enhanced player. Thumbnails load from YouTube.</td></tr>
 <tr><td>Voice Monkey</td><td>Only if you set it up</td><td>The text of each alert spoken aloud (up to your daily limit). A small third-party service: read its terms first.</td></tr>
 </tbody></table></div>
 <p>Nothing else: <b>no analytics, no ads, no tracking, no AI services, nothing sold.</b></p>
