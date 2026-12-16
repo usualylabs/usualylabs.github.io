@@ -100,6 +100,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 .wa .head{display:flex;gap:10px;align-items:center;color:#e9edef;font-weight:700;padding-bottom:14px;border-bottom:1px solid #ffffff14;margin-bottom:14px}
 .wa .head i{width:38px;height:38px;border-radius:50%;background:#25d36633;display:grid;place-items:center;font-style:normal}
 .wa .head small{display:block;font-weight:500;color:#8696a0;font-size:12.5px}
+/* The whole message takes its space from the start, so typing never moves the page. */
+.typebox{display:grid}.typebox>span{grid-area:1/1}.typebox .ghost{visibility:hidden}
+img{height:auto}
 .bubble{background:#1f2c34;color:#e9edef;border-radius:4px 16px 16px 16px;padding:10px 12px 18px;position:relative;line-height:1.45;min-height:110px}
 .bubble .who{color:#53bdeb;font-weight:700;font-size:13.5px;display:block;margin-bottom:2px}
 .bubble .t{position:absolute;right:10px;bottom:4px;font-size:11px;color:#8696a0}
@@ -305,7 +308,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="./"><img class="mark" src="logo.svg" alt="" aria-hidden="true">Open<span>Baya</span></a>
+    <a class="logo" href="./"><img class="mark" src="logo.svg" alt="" aria-hidden="true"><span class="name">Open<em>Baya</em></span></a>
     <nav class="links" aria-label="Site">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#tour">Tour</a>
@@ -331,8 +334,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     </div>
     <div class="stage">
       <div class="glow"></div>
-      <div class="tv"><video src="media/tv-tour.mp4" poster="media/tv-forest-today.jpg" autoplay muted loop playsinline aria-label="The OpenBaya TV view cycling through Today, Tomorrow, Week and Coming up"></video></div>
-      <div class="phone"><video src="media/phone-tour.mp4" poster="media/phone-today.jpg" autoplay muted loop playsinline aria-label="The OpenBaya phone app: Today, smart capture, lists and themes"></video></div>
+      <div class="tv"><video data-src="media/tv-tour.mp4" poster="media/tv-forest-today.jpg" preload="none" muted loop playsinline width="1280" height="720" aria-label="The OpenBaya TV view cycling through Today, Tomorrow, Week and Coming up"></video></div>
+      <div class="phone"><video data-src="media/phone-tour.mp4" poster="media/phone-today.jpg" preload="none" muted loop playsinline width="585" height="1266" aria-label="The OpenBaya phone app: Today, smart capture, lists and themes"></video></div>
       <div class="float-tag t1">🔔 <span>Bins out tonight<small>Blue and green · 7 pm</small></span></div>
       <div class="float-tag t3">🎂 <span>Priya turns 9 tomorrow<small>Lego set to give back</small></span></div>
       <div class="float-tag t2">🗣️ <span>"Alexa, eggs are running low"<small>Added to the shopping</small></span></div>
@@ -389,10 +392,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <div class="wrap capture reveal">
     <div class="wa" aria-label="A WhatsApp message from the class group">
       <div class="head"><i>🏫</i><span>Year 4 parents<small>Ms Patel, Sam, Ade, you</small></span></div>
-      <div class="bubble"><span class="who">Ms Patel</span><span id="typed"></span><span class="caret"></span><span class="t">08:14</span></div>
+      <div class="bubble"><span class="who">Ms Patel</span><span class="typebox"><span class="ghost" aria-hidden="true">Hi all! Maya's nativity play is on Wednesday 16th December at 2.30pm in the school hall. Costumes by Monday please 🎄</span><span class="live"><span id="typed"></span><span class="caret"></span></span></span><span class="t">08:14</span></div>
     </div>
     <div class="arrow"><div class="orb">→</div>Read on<br>your phone</div>
-    <div class="phone"><img src="media/phone-draft.jpg" alt="OpenBaya's Check and add screen: Maya's nativity play, Wednesday 16 December, 14:30, with reminder options" loading="lazy"></div>
+    <div class="phone"><img src="media/phone-draft.jpg" width="585" height="1266" alt="OpenBaya's Check and add screen: Maya's nativity play, Wednesday 16 December, 14:30, with reminder options" loading="lazy"></div>
   </div>
   <div class="wrap capture-notes reveal">
     <span>📋 WhatsApp, email, texts</span><span>📷 Letters and appointment cards</span><span>📄 PDFs</span><span>🗑️ Council bin timetables</span><span>🪔 Festival calendars</span><span>🥗 Weekly meal plans</span><span>🏫 School term dates</span><span>🎤 Just say it</span>
@@ -538,13 +541,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <h2>Thoughtful down to<br>the last pint of milk.</h2>
   </div>
   <div class="wrap bento">
-    <div class="tile w4 reveal"><div class="txt"><span class="tag">Today</span><h3>Who's doing what, right now</h3><p>A card per person with their events and chores, colour-coded. Birthdays show the age they turn. The morning summary arrives before the school run.</p></div><div class="pic"><img src="media/phone-today.jpg" alt="Today screen with a card for each family member" loading="lazy"><img src="media/phone-week.jpg" alt="Week view grouped by day" loading="lazy"></div></div>
-    <div class="tile w2 reveal"><div class="txt"><span class="tag">Events</span><h3>For one, some or all</h3><p>Tap everyone an event is for. Repeat it, prep for it, and pick exactly when to be reminded.</p></div><div class="pic"><img src="media/phone-event.jpg" alt="Edit event with reminder chips and several people chosen" loading="lazy" style="width:min(260px,86%)"></div></div>
-    <div class="tile w2 reveal"><div class="txt"><span class="tag">Shopping</span><h3>"I'm at M&S"</h3><p>By aisle, per shop, built from the meal plan. Add straight to a shop, tick as you go, share to WhatsApp.</p></div><div class="pic"><img src="media/phone-at-shop.jpg" alt="Shopping list filtered to one shop" loading="lazy" style="width:min(260px,86%)"></div></div>
-    <div class="tile w2 reveal"><div class="txt"><span class="tag">Fridge & cupboard</span><h3>Running low? One tap.</h3><p>What's in, what's low, when you last bought it. Low goes straight on the list.</p></div><div class="pic"><img src="media/phone-fridge.jpg" alt="Fridge and cupboard list with running low" loading="lazy" style="width:min(260px,86%)"></div></div>
-    <div class="tile w2 reveal"><div class="txt"><span class="tag">Gifts</span><h3>Never forget a thank-you</h3><p>Who gave what, what to give back, gift ideas per person, and a budget that warns you.</p></div><div class="pic"><img src="media/phone-gifts.jpg" alt="Gifts with ideas and a budget warning" loading="lazy" style="width:min(260px,86%)"></div></div>
-    <div class="tile w3 reveal"><div class="txt"><span class="tag">Car park & thinking leaf</span><h3>Park it. Think about it later.</h3><p>To-dos that aren't urgent, some private to just you. Ideas to weigh up, moved to the car park when they're decided.</p></div><div class="pic"><img src="media/phone-carpark.jpg" alt="Car park list" loading="lazy"><img src="media/phone-plus.jpg" alt="The plus menu: event, to-do, speak it, photo or PDF, paste a message" loading="lazy"></div></div>
-    <div class="tile w3 reveal"><div class="txt"><span class="tag">And quietly behind the scenes</span><h3>Routines, reminders, calendars</h3><p>"Uniforms clean by Sunday 6 pm", planned backwards on quieter days. School, bin, holiday, Google and iCloud calendars merged without duplicates. Bins the night before, renewals in good time, a week-ahead on Sundays.</p></div><div class="pic"><img src="media/phone-family.jpg" alt="Family screen with people, devices and settings" loading="lazy"><img src="media/blossom-week.jpg" alt="Week view in the Blossom light theme" loading="lazy"></div></div>
+    <div class="tile w4 reveal"><div class="txt"><span class="tag">Today</span><h3>Who's doing what, right now</h3><p>A card per person with their events and chores, colour-coded. Birthdays show the age they turn. The morning summary arrives before the school run.</p></div><div class="pic"><img src="media/phone-today.jpg" width="585" height="1266" alt="Today screen with a card for each family member" loading="lazy"><img src="media/phone-week.jpg" width="585" height="1266" alt="Week view grouped by day" loading="lazy"></div></div>
+    <div class="tile w2 reveal"><div class="txt"><span class="tag">Events</span><h3>For one, some or all</h3><p>Tap everyone an event is for. Repeat it, prep for it, and pick exactly when to be reminded.</p></div><div class="pic"><img src="media/phone-event.jpg" width="585" height="1266" alt="Edit event with reminder chips and several people chosen" loading="lazy" style="width:min(260px,86%)"></div></div>
+    <div class="tile w2 reveal"><div class="txt"><span class="tag">Shopping</span><h3>"I'm at M&S"</h3><p>By aisle, per shop, built from the meal plan. Add straight to a shop, tick as you go, share to WhatsApp.</p></div><div class="pic"><img src="media/phone-at-shop.jpg" width="585" height="1266" alt="Shopping list filtered to one shop" loading="lazy" style="width:min(260px,86%)"></div></div>
+    <div class="tile w2 reveal"><div class="txt"><span class="tag">Fridge & cupboard</span><h3>Running low? One tap.</h3><p>What's in, what's low, when you last bought it. Low goes straight on the list.</p></div><div class="pic"><img src="media/phone-fridge.jpg" width="585" height="1266" alt="Fridge and cupboard list with running low" loading="lazy" style="width:min(260px,86%)"></div></div>
+    <div class="tile w2 reveal"><div class="txt"><span class="tag">Gifts</span><h3>Never forget a thank-you</h3><p>Who gave what, what to give back, gift ideas per person, and a budget that warns you.</p></div><div class="pic"><img src="media/phone-gifts.jpg" width="585" height="1266" alt="Gifts with ideas and a budget warning" loading="lazy" style="width:min(260px,86%)"></div></div>
+    <div class="tile w3 reveal"><div class="txt"><span class="tag">Car park & thinking leaf</span><h3>Park it. Think about it later.</h3><p>To-dos that aren't urgent, some private to just you. Ideas to weigh up, moved to the car park when they're decided.</p></div><div class="pic"><img src="media/phone-carpark.jpg" width="585" height="1266" alt="Car park list" loading="lazy"><img src="media/phone-plus.jpg" width="585" height="1266" alt="The plus menu: event, to-do, speak it, photo or PDF, paste a message" loading="lazy"></div></div>
+    <div class="tile w3 reveal"><div class="txt"><span class="tag">And quietly behind the scenes</span><h3>Routines, reminders, calendars</h3><p>"Uniforms clean by Sunday 6 pm", planned backwards on quieter days. School, bin, holiday, Google and iCloud calendars merged without duplicates. Bins the night before, renewals in good time, a week-ahead on Sundays.</p></div><div class="pic"><img src="media/phone-family.jpg" width="585" height="1266" alt="Family screen with people, devices and settings" loading="lazy"><img src="media/blossom-week.jpg" width="585" height="1266" alt="Week view in the Blossom light theme" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -573,12 +576,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <div class="tile w4 reveal">
       <div class="txt"><span class="tag">Show on TV</span><h3>Your phone is the remote</h3><p>Pick something, choose 15 minutes, 30, an hour or no limit, and tap Show on TV. Turn the pages, play and pause, or press Space for a page's own start button, all from the sofa. When the time's up, or the video ends, the TV is the family calendar again.</p></div>
-      <div class="pic" style="padding:0 22px 22px"><img src="media/tv-library-show.jpg" alt="A solar system picture shown full screen on the TV" loading="lazy" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;object-position:center"></div>
+      <div class="pic" style="padding:0 22px 22px"><img src="media/tv-library-show.jpg" width="800" height="450" alt="A solar system picture shown full screen on the TV" loading="lazy" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;object-position:center"></div>
     </div>
 
     <div class="tile w2 reveal">
       <div class="txt"><span class="tag">Cards</span><h3>A shelf for every subject</h3><p>Ready-made cards to fill, or make your own with an emoji. Children see the children's cards; only adults add or change things.</p></div>
-      <div class="pic"><img src="media/phone-library.jpg" alt="Library tab with cards for Maths, Science, Geography, Quizzes, Stories, Practice and Plans" loading="lazy"><img src="media/phone-library-item.jpg" alt="A picture in the Library with Open full screen and Show on TV" loading="lazy"></div>
+      <div class="pic"><img src="media/phone-library.jpg" width="390" height="844" alt="Library tab with cards for Maths, Science, Geography, Quizzes, Stories, Practice and Plans" loading="lazy"><img src="media/phone-library-item.jpg" width="390" height="844" alt="A picture in the Library with Open full screen and Show on TV" loading="lazy"></div>
     </div>
 
     <div class="tile w2 reveal">
@@ -595,7 +598,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <div class="tile w3 reveal">
       <div class="txt"><span class="tag">On the TV too</span><h3>Browse it with the TV remote</h3><p>Press <b>5</b> for the Library on the TV itself: arrows and OK to open a card and an item, Back to close. PDFs turn with left and right.</p></div>
-      <div class="pic" style="padding:0 22px 22px"><img src="media/tv-library.jpg" alt="The Library on the TV: a row of cards" loading="lazy" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;object-position:center"></div>
+      <div class="pic" style="padding:0 22px 22px"><img src="media/tv-library.jpg" width="800" height="450" alt="The Library on the TV: a row of cards" loading="lazy" style="width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;object-position:center"></div>
     </div>
 
     <div class="tile w3 reveal">
@@ -639,7 +642,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <button data-th="blossom" aria-pressed="false" style="--c:linear-gradient(135deg,#fbeff0,#d9577a)"><i></i>Blossom</button>
       <button data-th="meadow" aria-pressed="false" style="--c:linear-gradient(135deg,#eef4e4,#4f8a3c)"><i></i>Meadow</button>
     </div>
-    <div class="phone reveal"><img id="themeimg" src="media/phone-today.jpg" alt="The Today screen in the Forest theme"></div>
+    <div class="phone reveal"><img id="themeimg" src="media/phone-today.jpg" width="585" height="1266" alt="The Today screen in the Forest theme"></div>
   </div>
 </section>
 
@@ -810,6 +813,17 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
 // Reveal on scroll
 const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+// Hero videos: the still picture shows first; the videos load once the page has, and not at all
+// on data saver or a slow connection.
+addEventListener("load", () => {
+  const c = navigator.connection || {};
+  if (c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || "")) return;
+  setTimeout(() => document.querySelectorAll("video[data-src]").forEach((v) => {
+    v.src = v.dataset.src;
+    v.autoplay = true;
+    v.play().catch(() => {});
+  }), 300);
+});
 // Typing WhatsApp message, on a loop
 const msg = "Hi all! Maya's nativity play is on Wednesday 16th December at 2.30pm in the school hall. Costumes by Monday please 🎄";
 const typed = document.getElementById("typed");
