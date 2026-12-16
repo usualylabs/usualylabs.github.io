@@ -237,6 +237,14 @@ img{height:auto}
 .alarm-steps span{color:#b9c8bd;font-size:15.5px}
 /* New: mock-ups in tiles */
 .tile.w6{grid-column:span 6}
+.pl-mock{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%}
+.pl-mock li{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:600 14px system-ui;color:var(--ink)}
+.pl-mock .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#0d1117;font-size:12px;flex:none}
+.pl-mock small{margin-left:auto;color:var(--muted);font-weight:500}
+.guest-tv-mock{width:100%;aspect-ratio:16/9;border-radius:14px;border:5px solid #1b1f2c;background:radial-gradient(120% 90% at 50% 0%,#5a2f55,#241629);color:#f2f4f7;display:grid;place-items:center;text-align:center;padding:18px}
+.guest-tv-mock b{display:block;font:750 clamp(18px,2.4vw,26px) system-ui;margin:6px 0}
+.guest-tv-mock span{font:500 13px system-ui;opacity:.85}
+
 .tile .mock{margin:22px 24px 24px;border-radius:18px;background:#13201b;color:#eef3ec;padding:14px;font-size:13px;box-shadow:inset 0 0 0 1px #ffffff14}
 .tt{display:grid;grid-template-columns:28px repeat(5,1fr);grid-template-rows:auto 264px;gap:0 6px}
 .tt-h{text-align:center;font-weight:700;padding-bottom:6px;color:#b9c8bd}.tt-h.is-today{color:#ffb38a}
@@ -609,6 +617,48 @@ img{height:auto}
   </div>
 </section>
 
+<section id="travel">
+  <div class="wrap center reveal">
+    <span class="eyebrow">New · Playlists and guest TVs</span>
+    <h2>Line it up once.<br><span class="grad">Take it on holiday.</span></h2>
+    <p class="lead">Put videos, pictures, worksheets and pages in the order you want and let the TV run through them. Away from home, borrow the rental's TV for the week without letting it into your family's board.</p>
+  </div>
+  <div class="wrap bento">
+
+    <div class="tile w3 reveal">
+      <div class="txt"><span class="tag">Playlists</span><h3>Press play, then leave it alone</h3><p>One YouTube link per box, plus anything already in your Library. Videos move on by themselves when they end; pictures, PDFs and pages stay until you tap Next. A Sunday morning set, a bedtime wind-down, a physio routine: nobody has to reach for the remote in between, and after the last one the TV goes back to the calendar.</p></div>
+      <div class="pic" style="padding:22px 24px 24px">
+        <ol class="pl-mock" aria-label="An example playlist">
+          <li><span class="n">1</span>▶️ Morning stretch<small>video</small></li>
+          <li><span class="n">2</span>🖼️ Our solar system<small>waits for Next</small></li>
+          <li><span class="n">3</span>📄 Spelling sheet<small>turn pages</small></li>
+          <li><span class="n">4</span>▶️ Story time<small>video</small></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="tile w3 reveal">
+      <div class="txt"><span class="tag">Guest TVs</span><h3>The holiday TV, for the week</h3><p>In a rental or at the grandparents', open the TV's browser, type its code into Family → Add a TV and tick Guest TV with an end date. It shows nothing of your family: no calendar, names or lists. It waits, and plays only what you send it from your phone. At the end time its key stops working and it's gone.</p></div>
+      <div class="pic" style="padding:22px 24px 24px">
+        <div class="guest-tv-mock" role="img" aria-label="A guest TV waiting: Ready to show, guest until Saturday 11:00"><div>📺<b>Ready to show</b><span>Send something from the Library on your phone.<br>This TV is a guest until Sat 11:00. Then it forgets this family.</span></div></div>
+      </div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">Pick the screen</span><h3>Which TV?</h3><p>With more than one TV, Show on TV asks: all the home TVs, one of them, or the guest TV. Home and guest never show each other's things by accident.</p></div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">Kept apart</span><h3>Nothing to leave behind</h3><p>A guest TV never joins your home network or sees your board. Its key can only show what you send it, it can't be used for Alexa, and it expires on its own, even if you forget to remove it.</p></div>
+    </div>
+
+    <div class="tile w2 reveal">
+      <div class="txt"><span class="tag">From the sofa</span><h3>The phone is the remote</h3><p>Next and Back move through the playlist; the TV's own right and left keys do too. Pause videos, turn PDF pages and press Space on a page, step by step.</p></div>
+    </div>
+
+  </div>
+</section>
+
 <section id="alexa">
   <div class="wrap alexa">
     <div class="reveal">
@@ -769,6 +819,7 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
     <div style="margin-top:34px" class="reveal">
       <details class="faq"><summary>Is it really free?</summary><p>Yes. The code is free and open source, and a family's hub fits comfortably in Cloudflare's free plan. Alexa skills for your own account are free. Voice Monkey, for spoken alerts, has a free plan of 200 a month.</p></details>
       <details class="faq"><summary>Do I need to be technical?</summary><p>You need to run four commands on a computer once, or ask a friend or an AI assistant to. After that, everything happens on phones.</p></details>
+      <details class="faq"><summary>Can we use it on holiday?</summary><p>Yes. Open the holiday TV's browser at your hub's address plus /tv, then Family → Add a TV on your phone, tick Guest TV and pick when it ends. It shows only what you send it, never your calendar or names, and stops working at that time. Your phones work as usual wherever you are.</p></details>
       <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo for voice. A spare tablet works as a wall display too.</p></details>
       <details class="faq"><summary>Can other people see my family's data?</summary><p>No. Your hub lives in your own Cloudflare account and devices must be paired with a code. There's no central OpenBaya service. See the <a href="privacy.html">privacy notice</a>.</p></details>
       <details class="faq"><summary>Is the Library safe for the children?</summary><p>Children's phones and the TV show only the children's and everyone's cards, and only adults can add or change things. YouTube plays only the links you saved, in YouTube's own player in privacy mode, with no YouTube app needed on the TV and nothing else suggested around it: no autoplay rabbit hole and no recommended videos beside the one you chose. Interactive pages can't reach the internet. You can still keep an eye on what you add, as with any screen time.</p></details>
