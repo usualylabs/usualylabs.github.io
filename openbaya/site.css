@@ -99,7 +99,12 @@ video {
   text-decoration: none;
   letter-spacing: -0.01em;
 }
-.logo span {
+/* One word: the row gap sits between the nest and the name, not inside OpenBaya. */
+.logo .name {
+  white-space: nowrap;
+}
+.logo em {
+  font-style: normal;
   color: var(--coral);
 }
 .logo i {
@@ -158,6 +163,21 @@ video {
 @media (max-width: 760px) {
   .nav .links a.hide-sm {
     display: none;
+  }
+}
+.nav .btn {
+  white-space: nowrap;
+}
+/* Small phones: room for the name, the button and the theme box on one line. */
+@media (max-width: 480px) {
+  .nav .wrap {
+    gap: 10px;
+  }
+  .nav .ul-tp > span {
+    display: none;
+  }
+  .nav .btn {
+    padding: 8px 12px;
   }
 }
 
