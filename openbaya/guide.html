@@ -178,7 +178,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <tr><td>mark next Friday as Eid</td><td>Festivals, once or yearly</td></tr>
 <tr><td>what did I miss</td><td>Every notification since anyone last asked</td></tr>
 </tbody></table></div>
-<p>When OpenBaya sends a notification, the Echos also get an Alexa notification and, with Voice Monkey, say it out loud twice between 7 am and 9 pm, up to your daily limit.</p>
+<p>When OpenBaya sends a notification, the Echos also get an Alexa notification and, with Voice Monkey, say it out loud twice, up to your daily limit and outside your Do not disturb time.</p>
+<p><b>The yellow light</b> says <i>"you have N unread messages from Family board"</i>. That wording is fixed by Amazon, so it can't read the message itself. Say <b>"Alexa, ask family board what did I miss"</b> to hear them; the count then starts again from one. <b>"Alexa, delete my notifications"</b> turns the light off at once, and each one expires by itself after a day.</p>
+<p><b>If an Echo says Voice Monkey is having trouble</b>, try <b>Family → Testing → Test the Echos</b>. If that announces, it was a passing hiccup on Voice Monkey's side. If not, the test shows Voice Monkey's reply, and your hub's logs in Cloudflare (Workers &amp; Pages → openbaya-hub → Logs) keep the last three days.</p>
 
 </div></main>
 
