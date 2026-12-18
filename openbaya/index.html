@@ -400,6 +400,103 @@ img{height:auto}
   .reveal.in .bs-tap,.reveal.in .bs-cast,.reveal.in .bs-hud,.reveal.in .bs-hud .bar i,.reveal.in .bs-screen .show,.reveal.in .bs-screen .cal,.reveal.in .bs-back,.reveal.in .bs-chips li{animation:none}
   .bs-hud .bar i{transform:scaleX(.6)}
 }
+/* Big screen 2: playlists and guest TVs */
+.bigscreen.holiday{background:radial-gradient(1100px 600px at 50% 12%,#123a3f 0%,transparent 60%),radial-gradient(900px 500px at 10% 95%,#3b2a12 0%,transparent 65%),linear-gradient(180deg,#0b0f17,#0b1719 55%,#0b0f17)}
+.holiday .bs-head .eyebrow{color:#7fe0c4}
+.hs-act{max-width:1180px;margin:80px auto 0;padding:0 24px}
+.hs-act-h{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.hs-act-h b{font:900 13px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#7fe0c4}
+.hs-act-h span{font:800 clamp(22px,2.4vw,30px) system-ui;color:#fff}
+.hs-pl{display:grid;grid-template-columns:1fr 320px;gap:26px;align-items:center}
+.hs-scene{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;color:#fff}
+.hs-scene .em{font-size:clamp(54px,8vw,110px);line-height:1}
+.hs-scene .t{font:800 clamp(18px,2.6vw,34px) system-ui;margin-top:10px}
+.hs-scene .s{font:600 clamp(12px,1.2vw,16px) system-ui;opacity:.75;margin-top:6px}
+.hs-scene.a{background:radial-gradient(80% 90% at 50% 30%,#2f7d6a,#0f2a2a)}
+.hs-scene.b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-scene.c{background:linear-gradient(160deg,#f6f1e6,#e9e1cf);color:#2b2a26}
+.hs-scene.c .sheet{background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:18px 26px;text-align:left;font:600 clamp(12px,1.4vw,18px)/1.9 system-ui;min-width:46%}
+.hs-scene.c .sheet b{display:block;font-size:clamp(14px,1.8vw,22px);margin-bottom:4px}
+.hs-scene.d{background:radial-gradient(80% 90% at 50% 30%,#4a3a7a,#151229)}
+.hs-scene.e{background:linear-gradient(180deg,#0f1d17,#13241d)}
+.hs-scene.e img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-step{position:absolute;bottom:14px;left:14px;font:800 13px system-ui;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:7px 12px;opacity:0}
+.hs-rail{list-style:none;margin:0;padding:18px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:grid;gap:10px}
+.hs-rail .cap{font:800 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#9fb3ae;padding:0 4px 4px}
+.hs-rail li.it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;font:700 15px system-ui;color:#dfe8e5;background:rgba(255,255,255,.04);border:1px solid transparent;position:relative}
+.hs-rail li.it .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#24343a;font-size:13px}
+.hs-rail li.it small{margin-left:auto;font-weight:600;color:#8aa29c;font-size:12px}
+.hs-rail li.it .now{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:900 11px system-ui;letter-spacing:.08em;color:#0b1719;background:#7fe0c4;border-radius:999px;padding:4px 8px;opacity:0}
+.hs-rail .end{font:700 13px system-ui;color:#bff0c0;padding:6px 4px 0}
+/* 20 s loop: 4 items, then back to the calendar */
+.reveal.in .hs-scene.a,.reveal.in .hs-step.a{animation:hsS1 20s infinite}
+.reveal.in .hs-scene.b,.reveal.in .hs-step.b{animation:hsS2 20s infinite}
+.reveal.in .hs-scene.c,.reveal.in .hs-step.c{animation:hsS3 20s infinite}
+.reveal.in .hs-scene.d,.reveal.in .hs-step.d{animation:hsS4 20s infinite}
+.reveal.in .hs-scene.e{animation:hsS5 20s infinite}
+.reveal.in .hs-rail li.i1{animation:hsR1 20s infinite}.reveal.in .hs-rail li.i1 .now{animation:hsS1 20s infinite}
+.reveal.in .hs-rail li.i2{animation:hsR2 20s infinite}.reveal.in .hs-rail li.i2 .now{animation:hsS2 20s infinite}
+.reveal.in .hs-rail li.i3{animation:hsR3 20s infinite}.reveal.in .hs-rail li.i3 .now{animation:hsS3 20s infinite}
+.reveal.in .hs-rail li.i4{animation:hsR4 20s infinite}.reveal.in .hs-rail li.i4 .now{animation:hsS4 20s infinite}
+.reveal.in .hs-rail .end{animation:hsS5 20s infinite}
+@keyframes hsS1{0%{opacity:0}2%,19%{opacity:1}21%,100%{opacity:0}}
+@keyframes hsS2{0%,19%{opacity:0}21%,39%{opacity:1}41%,100%{opacity:0}}
+@keyframes hsS3{0%,39%{opacity:0}41%,59%{opacity:1}61%,100%{opacity:0}}
+@keyframes hsS4{0%,59%{opacity:0}61%,79%{opacity:1}81%,100%{opacity:0}}
+@keyframes hsS5{0%,79%{opacity:0}82%,97%{opacity:1}100%{opacity:0}}
+@keyframes hsR1{0%,20%{background:rgba(127,224,196,.14);border-color:rgba(127,224,196,.5)}21%,100%{background:rgba(255,255,255,.04);border-color:transparent}}
+@keyframes hsR2{0%,20%{background:rgba(255,255,255,.04);border-color:transparent}21%,40%{background:rgba(127,224,196,.14);border-color:rgba(127,224,196,.5)}41%,100%{background:rgba(255,255,255,.04);border-color:transparent}}
+@keyframes hsR3{0%,40%{background:rgba(255,255,255,.04);border-color:transparent}41%,60%{background:rgba(127,224,196,.14);border-color:rgba(127,224,196,.5)}61%,100%{background:rgba(255,255,255,.04);border-color:transparent}}
+@keyframes hsR4{0%,60%{background:rgba(255,255,255,.04);border-color:transparent}61%,80%{background:rgba(127,224,196,.14);border-color:rgba(127,224,196,.5)}81%,100%{background:rgba(255,255,255,.04);border-color:transparent}}
+
+/* guest TV act */
+.hs-guest{display:grid;grid-template-columns:1fr 230px 1fr;gap:30px;align-items:center}
+.hs-tvbox{text-align:center}
+.hs-tvbox .lbl{display:inline-block;margin-top:56px;font:800 14px system-ui;color:#e8e3ef;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 14px}
+.hs-tvbox.away .lbl{color:#ffd9a0;border-color:rgba(255,200,120,.35)}
+.hs-guest .bs-tv{padding:10px;border-radius:20px}
+.hs-guest .bs-tv::after{bottom:-38px;height:38px}
+.hs-wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#5a2f55,#241629);color:#f2f4f7;padding:16px}
+.hs-wait b{display:block;font:800 clamp(16px,2vw,24px) system-ui;margin:6px 0}
+.hs-wait span{font:500 clamp(11px,1vw,13px) system-ui;opacity:.85}
+.hs-wait .key{display:inline-block;margin-top:10px;font:800 12px system-ui;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 10px}
+.hs-guestshow{position:absolute;inset:0;opacity:0}
+.hs-guestshow img{width:100%;height:100%;object-fit:cover}
+.hs-gone{position:absolute;inset:0;display:grid;place-items:center;background:#07080b;color:#9aa3b5;font:800 clamp(13px,1.5vw,18px) system-ui;opacity:0;text-align:center;padding:12px}
+.hs-picker{border-radius:30px;padding:9px;background:#0c0d10;box-shadow:0 40px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1)}
+.hs-picker .scr{border-radius:22px;background:#14241e;padding:18px 14px 20px;color:#eef1e8}
+.hs-picker .q{font:800 16px system-ui;margin-bottom:12px}
+.hs-picker .opt{display:flex;align-items:center;gap:10px;font:700 13px system-ui;padding:11px 12px;border-radius:14px;background:#1a2e26;border:1px solid #2c4238;margin-top:8px}
+.hs-picker .opt i{font-style:normal}
+.hs-picker .opt.g{position:relative}
+.hs-picker .opt.g::after{content:"";position:absolute;inset:-2px;border-radius:15px;border:2px solid #ffb38a;opacity:0}
+.hs-picker .hs-note{font:600 11px/1.4 system-ui;color:#a7b5a8;margin-top:12px}
+.hs-beam{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffb38a);transform-origin:left;transform:scaleX(0);margin-top:14px}
+/* 14 s loop: pick guest, guest TV shows it, home TV untouched, then key expires */
+.reveal.in .hs-picker .opt.g::after{animation:hsPick 14s infinite}
+.reveal.in .hs-beam{animation:hsBeam 14s infinite}
+.reveal.in .hs-guestshow{animation:hsGShow 14s infinite}
+.reveal.in .hs-gone{animation:hsGone 14s infinite}
+@keyframes hsPick{0%,8%{opacity:0}12%,40%{opacity:1}46%,100%{opacity:0}}
+@keyframes hsBeam{0%,14%{transform:scaleX(0);opacity:1}24%{transform:scaleX(1);opacity:1}32%,100%{transform:scaleX(1);opacity:0}}
+@keyframes hsGShow{0%,22%{opacity:0}28%,66%{opacity:1}72%,100%{opacity:0}}
+@keyframes hsGone{0%,70%{opacity:0}76%,96%{opacity:1}100%{opacity:0}}
+.hs-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:70px auto 0;max-width:980px}
+.hs-facts li{font:700 14px system-ui;color:#dfe8e5;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:9px 15px}
+@media (max-width:900px){
+  .hs-pl{grid-template-columns:1fr}
+  .hs-guest{grid-template-columns:1fr;gap:18px}
+  .hs-picker{max-width:260px;margin:0 auto;order:-1}
+  .hs-beam{display:none}
+  .hs-tvbox .lbl{margin-top:16px}
+  .hs-guest .bs-tv::after{display:none}
+  .hs-act{margin-top:56px;padding:0 16px}
+  .hs-act-h{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal.in .hs-scene,.reveal.in .hs-step,.reveal.in .hs-rail li,.reveal.in .hs-rail .now,.reveal.in .hs-rail .end,.reveal.in .hs-picker .opt.g::after,.reveal.in .hs-beam,.reveal.in .hs-guestshow,.reveal.in .hs-gone{animation:none}
+  .hs-scene.a,.hs-step.a,.hs-rail li.i1 .now{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -497,7 +594,7 @@ img{height:auto}
       <div class="bs-screen">
         <img class="show" src="media/tv-library-show.jpg" width="800" height="450" alt="A solar system picture shown full screen on the living-room TV" loading="lazy">
         <img class="cal" src="media/tv-forest-today.jpg" width="1280" height="720" alt="" aria-hidden="true" loading="lazy">
-        <div class="bs-hud" aria-hidden="true"><span class="pill">📺 Our solar system · 15 min</span><span class="bar"><i></i></span><span class="pill">⏸ ⏭</span></div>
+        <div class="bs-hud" aria-hidden="true"><span class="pill">📺 Our solar system · 30 min</span><span class="bar"><i></i></span><span class="pill">⏸ ⏭</span></div>
         <div class="bs-back" aria-hidden="true">✓ Time's up. Back to the calendar.</div>
       </div>
     </div>
@@ -531,6 +628,70 @@ img{height:auto}
     </div>
   </div>
   <div class="bs-foot reveal"><a class="btn primary" href="#library">See everything the Library does →</a></div>
+</section>
+
+<section class="bigscreen holiday" id="holiday" aria-labelledby="hs-h">
+  <div class="wrap bs-head reveal">
+    <span class="eyebrow">New · Playlists and guest TVs</span>
+    <h2 class="bs-title" id="hs-h">Line it up once. <span class="grad">Take it on holiday.</span></h2>
+    <p class="bs-lead">A Sunday morning set, a bedtime wind-down, a physio routine: videos, pictures, worksheets and pages, in your order, playing by themselves. And when you're away, the rental's TV becomes yours for the week, without ever seeing your family's board.</p>
+  </div>
+
+  <div class="hs-act reveal">
+    <div class="hs-act-h"><b>01 · Playlists</b><span>Press play. Then leave it alone.</span></div>
+    <div class="hs-pl">
+      <div class="bs-tv">
+        <div class="bs-screen">
+          <div class="hs-scene a"><div><div class="em">🧘</div><div class="t">Morning stretch</div><div class="s">▶ Video · moves on by itself</div></div></div>
+          <div class="hs-scene b"><img src="media/tv-library-show.jpg" width="800" height="450" alt="" loading="lazy"></div>
+          <div class="hs-scene c"><div class="sheet"><b>Spelling: week 4</b>1. because<br>2. friend<br>3. which<br>4. people</div></div>
+          <div class="hs-scene d"><div><div class="em">🌙</div><div class="t">Story time</div><div class="s">▶ Video · the last one</div></div></div>
+          <div class="hs-scene e"><img src="media/tv-forest-today.jpg" width="1280" height="720" alt="" loading="lazy"></div>
+          <span class="hs-step a">▶ 1 of 4</span><span class="hs-step b">🖼️ 2 of 4 · waits for Next</span><span class="hs-step c">📄 3 of 4 · turn the page</span><span class="hs-step d">▶ 4 of 4</span>
+        </div>
+      </div>
+      <ol class="hs-rail" aria-label="An example playlist: morning stretch, our solar system, spelling sheet, story time">
+        <li class="cap" aria-hidden="true">Sunday morning</li>
+        <li class="it i1"><span class="n">1</span>🧘 Morning stretch<span class="now">NOW</span></li>
+        <li class="it i2"><span class="n">2</span>🖼️ Our solar system<span class="now">NOW</span></li>
+        <li class="it i3"><span class="n">3</span>📄 Spelling sheet<span class="now">NOW</span></li>
+        <li class="it i4"><span class="n">4</span>🌙 Story time<span class="now">NOW</span></li>
+        <li class="end" aria-hidden="true">✓ All done. Back to the calendar.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="hs-act reveal">
+    <div class="hs-act-h"><b>02 · Guest TVs</b><span>Borrow the holiday TV. Leave nothing behind.</span></div>
+    <div class="hs-guest">
+      <div class="hs-tvbox">
+        <div class="bs-tv"><div class="bs-screen"><img src="media/tv-forest-today.jpg" width="1280" height="720" alt="The home TV keeps showing the family calendar" loading="lazy"></div></div>
+        <span class="lbl">🏠 Home TV · your family's board</span>
+      </div>
+      <div class="hs-picker" role="img" aria-label="Show on TV asks which TV: all home TVs, the living room, or the holiday TV as a guest">
+        <div class="scr">
+          <div class="q">Show on which TV?</div>
+          <div class="opt"><i>🏠</i>All home TVs</div>
+          <div class="opt"><i>🛋️</i>Living room</div>
+          <div class="opt g"><i>🏖️</i>Holiday TV · guest</div>
+          <div class="hs-note">🔑 Guest until Sat 11:00</div>
+        </div>
+        <div class="hs-beam" aria-hidden="true"></div>
+      </div>
+      <div class="hs-tvbox away">
+        <div class="bs-tv"><div class="bs-screen">
+          <div class="hs-wait"><div>📺<b>Ready to show</b><span>Send something from the Library on your phone.</span><br><span class="key">🔑 Guest until Sat 11:00</span></div></div>
+          <div class="hs-guestshow"><img src="media/tv-library-show.jpg" width="800" height="450" alt="" loading="lazy"></div>
+          <div class="hs-gone" aria-hidden="true">Sat 11:00 · key expired.<br>This TV has forgotten your family.</div>
+        </div></div>
+        <span class="lbl">🏖️ Holiday rental · only what you send</span>
+      </div>
+    </div>
+    <ul class="hs-facts" aria-label="What a guest TV can and can't do">
+      <li>🙈 No calendar, names or lists</li><li>🔑 Key ends on its own</li><li>🗣️ Can't be used for Alexa</li><li>🏠 Never joins your home</li><li>📱 Phone is the remote</li><li>▶️ Plays your playlists too</li>
+    </ul>
+  </div>
+  <div class="bs-foot reveal"><a class="btn primary" href="#travel">How playlists and guest TVs work →</a></div>
 </section>
 
 <section style="background:var(--bg2)">
@@ -760,8 +921,8 @@ img{height:auto}
 
 <section id="travel">
   <div class="wrap center reveal">
-    <span class="eyebrow">New · Playlists and guest TVs</span>
-    <h2>Line it up once.<br><span class="grad">Take it on holiday.</span></h2>
+    <span class="eyebrow">Playlists and guest TVs, in detail</span>
+    <h2>Every way to line it up.<br><span class="grad">At home and away.</span></h2>
     <p class="lead">Put videos, pictures, worksheets and pages in the order you want and let the TV run through them. Away from home, borrow the rental's TV for the week without letting it into your family's board.</p>
   </div>
   <div class="wrap bento">
