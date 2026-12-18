@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usualylabs.github.io/sitemap.xml
