@@ -11,6 +11,7 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
 The page collects nothing about you and sets no cookies; it loads one script from Cloudflare Web Analytics to count visits anonymously. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
+- 1.3.0 (2026-12-24): four more colour themes (Emerald, Graphite, Editorial, Editorial night), ten in all plus Auto, shared with every Usualy Labs page.
 - 1.2.0 (2026-12-12): Theme menu with six colour themes (Forest, Ocean, Sunset, Blossom, Meadow, Midnight) plus Auto, shared with every Usualy Labs page. ILR tools added to the New list.
 - 1.1.3 (2026-12-12): the Interactive HTMLs tile lists the newest tools first, with links and a New badge.
 - 1.1.2 (2026-11-30): Google Play links on the Android apps tile; fixed a script error that hid the live counts.
