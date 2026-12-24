@@ -6,7 +6,7 @@
 <style>label.ul-tp.ul-tp{display:inline-flex;flex-direction:row;align-items:center;gap:6px;font:inherit;font-size:13px;line-height:1.2;color:inherit;margin:0;padding:0;white-space:nowrap;width:auto;text-transform:none;letter-spacing:normal}.ul-tp.ul-tp span{opacity:.8;font-weight:inherit}.ul-tp.ul-tp select.ul-theme-sel{font:inherit;font-size:13px;width:auto!important;max-width:none;min-height:32px;height:auto;margin:0;padding:4px 10px;border-radius:999px;border:1px solid var(--ul-line);background-color:var(--ul-surface);color:var(--ul-ink);cursor:pointer;box-shadow:none}.ul-tp.ul-float{position:fixed;top:10px;right:12px;z-index:9999}@media print{.ul-tp{display:none!important}}</style>
 <script>(function runtime(P, MAP, CTRL, INTO) {
 var K = 'tools-theme', d = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-var NAMES = [['auto', 'Auto'], ['forest', 'Forest'], ['ocean', 'Ocean'], ['sunset', 'Sunset'], ['blossom', 'Blossom (light)'], ['meadow', 'Meadow (light)'], ['midnight', 'Midnight']];
+var NAMES = [['auto', 'Auto'], ['forest', 'Forest'], ['ocean', 'Ocean'], ['sunset', 'Sunset'], ['blossom', 'Blossom (light)'], ['meadow', 'Meadow (light)'], ['midnight', 'Midnight'], ['emerald', 'Emerald (light)'], ['graphite', 'Graphite'], ['editorial', 'Editorial (light)'], ['editorial-night', 'Editorial night']];
 var css = '';
 for (var k in P) { var s = 'color-scheme:' + (P[k].light ? 'light' : 'dark') + ';--ul-ink:' + P[k].ink + ';--ul-surface:' + P[k].surface + ';--ul-line:' + P[k].line + ';';
 for (var v in MAP) if (P[k][MAP[v]] != null) s += v + ':' + P[k][MAP[v]] + ';';
@@ -33,7 +33,7 @@ if (INTO && !document.querySelector('.ul-tp')) { var h = document.querySelector(
 }
 function boot() { mount(); if (CTRL && window.MutationObserver) new MutationObserver(function () { var n = document.querySelector(CTRL + ':not([data-ul-done])'); if (n) mount(); }).observe(document.body, { childList: true, subtree: true }); }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
-})({"forest":{"good":"#8fd18a","goodSoft":"#1f3a26","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#13231d","bg2":"#0e1a16","surface":"#1a2e26","surface2":"#15241e","ink":"#eef1e8","muted":"#a7b5a8","line":"#2c4238","accent":"#f0a45c","accentStrong":"#f5b77a","onAccent":"#1b130a","accentSoft":"#3a2e1f","sky1":"#1a2f27","sky2":"#16281f","sky3":"#1d3329","hill1":"#24382f","hill2":"#1d3027"},"ocean":{"good":"#7fe0c4","goodSoft":"#153d3a","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#10263a","bg2":"#0a1622","surface":"#15304a","surface2":"#12283d","ink":"#e9f1f7","muted":"#9fb3c4","line":"#26435e","accent":"#5cc8e6","accentStrong":"#86d8ee","onAccent":"#04202a","accentSoft":"#173d52","sky1":"#142f47","sky2":"#112a40","sky3":"#1a3652","hill1":"#1d4566","hill2":"#173a57"},"sunset":{"good":"#9be0b0","goodSoft":"#1f3a26","warn":"#ffd27a","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#3a1d35","bg2":"#1a1020","surface":"#45243f","surface2":"#2c1a2a","ink":"#f8ece6","muted":"#c4a9b4","line":"#5c3854","accent":"#ff9a76","accentStrong":"#ffb498","onAccent":"#2a0f08","accentSoft":"#5a2e3a","sky1":"#40203a","sky2":"#331a2e","sky3":"#4a2541","hill1":"#7a3550","hill2":"#5e2a44"},"blossom":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#fdf6f3","bg2":"#fbeff0","surface":"#ffffff","surface2":"#fff4f3","ink":"#2d2530","muted":"#7d6f78","line":"#eedde1","accent":"#c2416a","accentStrong":"#a83558","onAccent":"#ffffff","accentSoft":"#fbe3ea","sky1":"#fbeff0","sky2":"#fff4ef","sky3":"#f6e6ef","hill1":"#f6d3dc","hill2":"#eebccb","good":"#2f7d55","goodSoft":"#e4f3ea"},"meadow":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#f8f6ec","bg2":"#eef4e4","surface":"#ffffff","surface2":"#f4f7ec","ink":"#223127","muted":"#5d7061","line":"#dde5d0","accent":"#457a34","accentStrong":"#386a29","onAccent":"#ffffff","accentSoft":"#e3eed8","sky1":"#eef4e4","sky2":"#f6f3e2","sky3":"#e6efe0","hill1":"#d8e8c6","hill2":"#bfd9a8","good":"#2f7d55","goodSoft":"#e3f2e6"},"midnight":{"good":"#4fd1a5","goodSoft":"#143a33","warn":"#f2b544","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#121e36","bg2":"#0b1426","surface":"#18284a","surface2":"#121e36","ink":"#f3ede1","muted":"#9aa6bd","line":"#28385c","accent":"#ff6a2b","accentStrong":"#ff8a57","onAccent":"#1a0a03","accentSoft":"#3d2622","sky1":"#16233f","sky2":"#121e36","sky3":"#1a2a4a","hill1":"#1a2a4a","hill2":"#152341"}},{"--bg":"bg","--bg2":"bg2","--surface":"surface","--ink":"ink","--muted":"muted","--line":"line","--mint":"mint","--lilac":"lilac","--sun":"sun","--shadow":"shadow","--glow-a":"accentSoft","--glow-b":"infoSoft"},"","header.nav nav.links");</script>
+})({"forest":{"good":"#8fd18a","goodSoft":"#1f3a26","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#13231d","bg2":"#0e1a16","surface":"#1a2e26","surface2":"#15241e","ink":"#eef1e8","muted":"#a7b5a8","line":"#2c4238","accent":"#f0a45c","accentStrong":"#f5b77a","onAccent":"#1b130a","accentSoft":"#3a2e1f","sky1":"#1a2f27","sky2":"#16281f","sky3":"#1d3329","hill1":"#24382f","hill2":"#1d3027"},"ocean":{"good":"#7fe0c4","goodSoft":"#153d3a","warn":"#f2c46b","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#10263a","bg2":"#0a1622","surface":"#15304a","surface2":"#12283d","ink":"#e9f1f7","muted":"#9fb3c4","line":"#26435e","accent":"#5cc8e6","accentStrong":"#86d8ee","onAccent":"#04202a","accentSoft":"#173d52","sky1":"#142f47","sky2":"#112a40","sky3":"#1a3652","hill1":"#1d4566","hill2":"#173a57"},"sunset":{"good":"#9be0b0","goodSoft":"#1f3a26","warn":"#ffd27a","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#3a1d35","bg2":"#1a1020","surface":"#45243f","surface2":"#2c1a2a","ink":"#f8ece6","muted":"#c4a9b4","line":"#5c3854","accent":"#ff9a76","accentStrong":"#ffb498","onAccent":"#2a0f08","accentSoft":"#5a2e3a","sky1":"#40203a","sky2":"#331a2e","sky3":"#4a2541","hill1":"#7a3550","hill2":"#5e2a44"},"blossom":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#fdf6f3","bg2":"#fbeff0","surface":"#ffffff","surface2":"#fff4f3","ink":"#2d2530","muted":"#7d6f78","line":"#eedde1","accent":"#c2416a","accentStrong":"#a83558","onAccent":"#ffffff","accentSoft":"#fbe3ea","sky1":"#fbeff0","sky2":"#fff4ef","sky3":"#f6e6ef","hill1":"#f6d3dc","hill2":"#eebccb","good":"#2f7d55","goodSoft":"#e4f3ea"},"meadow":{"light":1,"warn":"#8a5a00","warnSoft":"#fff3d9","bad":"#b3261e","badSoft":"#fde8e7","info":"#2f5fa8","infoSoft":"#e6eefb","violet":"#6b4fb8","violetSoft":"#efe8ff","teal":"#0e7c86","tealSoft":"#ddf3f4","pink":"#b8327a","pinkSoft":"#fbe7f2","orange":"#b8420b","orangeSoft":"#fbe6da","ph":"#fff0a8","phInk":"#5a4a00","sun":"#f0c24a","mint":"#6cbf8e","lilac":"#a8a6cc","blush":"#f4b3b0","dot":"rgba(0,0,0,.05)","shadow":"0 6px 20px rgba(40,40,40,.08)","bg":"#f8f6ec","bg2":"#eef4e4","surface":"#ffffff","surface2":"#f4f7ec","ink":"#223127","muted":"#5d7061","line":"#dde5d0","accent":"#457a34","accentStrong":"#386a29","onAccent":"#ffffff","accentSoft":"#e3eed8","sky1":"#eef4e4","sky2":"#f6f3e2","sky3":"#e6efe0","hill1":"#d8e8c6","hill2":"#bfd9a8","good":"#2f7d55","goodSoft":"#e3f2e6"},"midnight":{"good":"#4fd1a5","goodSoft":"#143a33","warn":"#f2b544","warnSoft":"#3a3119","bad":"#ff8f80","badSoft":"#45231f","info":"#8cc4f0","infoSoft":"#1c3245","violet":"#c3a6f0","violetSoft":"#2e2547","teal":"#6fd6dc","tealSoft":"#14363a","pink":"#ff9ccb","pinkSoft":"#3d1a30","orange":"#ffa36e","orangeSoft":"#3d2417","ph":"#4a4115","phInk":"#ffe88a","sun":"#ffc94a","mint":"#8fd18a","lilac":"#a8acd8","blush":"#f7a3a0","dot":"rgba(255,255,255,.06)","shadow":"0 6px 20px rgba(0,0,0,.35)","bg":"#121e36","bg2":"#0b1426","surface":"#18284a","surface2":"#121e36","ink":"#f3ede1","muted":"#9aa6bd","line":"#28385c","accent":"#ff6a2b","accentStrong":"#ff8a57","onAccent":"#1a0a03","accentSoft":"#3d2622","sky1":"#16233f","sky2":"#121e36","sky3":"#1a2a4a","hill1":"#1a2a4a","hill2":"#152341"},"emerald":{"light":1,"warn":"#7f4f07","bad":"#b63c23","sun":"#f0c24a","dot":"rgba(0,0,0,.05)","bg":"#f3f6f4","bg2":"#e9efeb","surface":"#ffffff","ink":"#0d1a13","muted":"#55645a","line":"#dbe4df","mint":"#14804f","lilac":"#14583a","shadow":"0 6px 20px rgba(13,26,19,.07)","accentSoft":"#dcebe2","infoSoft":"#e9efeb"},"graphite":{"bg":"#0d0e10","bg2":"#121316","surface":"#151619","ink":"#ececee","muted":"#9b9ea6","line":"#2a2c30","mint":"#6fcf97","lilac":"#8ea2c6","sun":"#e5b567","shadow":"none","accentSoft":"#1b1d20","infoSoft":"#1b1d20"},"editorial":{"light":1,"warn":"#7f4f07","bad":"#b63c23","sun":"#f0c24a","dot":"rgba(0,0,0,.05)","bg":"#ffffff","bg2":"#f6f6f6","surface":"#ffffff","ink":"#0a0a0a","muted":"#555555","line":"#d2d2d2","mint":"#0b6b3a","lilac":"#1238c4","shadow":"none","accentSoft":"#ffffff","infoSoft":"#ffffff"},"editorial-night":{"bg":"#000000","bg2":"#0a0a0a","surface":"#000000","ink":"#ffffff","muted":"#b0b0b0","line":"#3d3d3d","mint":"#7fdca4","lilac":"#a9bcff","sun":"#f0c060","shadow":"none","accentSoft":"#000000","infoSoft":"#000000"}},{"--bg":"bg","--bg2":"bg2","--surface":"surface","--ink":"ink","--muted":"muted","--line":"line","--mint":"mint","--lilac":"lilac","--sun":"sun","--shadow":"shadow","--glow-a":"accentSoft","--glow-b":"infoSoft"},"","#menu");</script>
 <!-- /usualy-themes -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenBaya · The family display you already own</title>
@@ -44,7 +44,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=6"><link rel="stylesheet" href="try.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenBaya","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, LG webOS, any browser, Amazon Alexa","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"url":"https://usualylabs.github.io/openbaya/","codeRepository":"https://github.com/usualylabs/openbaya-home","description":"A free, open-source, self-hosted family display: one calendar, lists and reminders across phones, TV and Alexa."}
 </script>
@@ -497,6 +497,21 @@ img{height:auto}
   .reveal.in .hs-scene,.reveal.in .hs-step,.reveal.in .hs-rail li,.reveal.in .hs-rail .now,.reveal.in .hs-rail .end,.reveal.in .hs-picker .opt.g::after,.reveal.in .hs-beam,.reveal.in .hs-guestshow,.reveal.in .hs-gone{animation:none}
   .hs-scene.a,.hs-step.a,.hs-rail li.i1 .now{opacity:1}
 }
+/* ---------- Try it, Money, closing ---------- */
+.stats{position:relative;z-index:1}
+#try{margin-top:72px;padding:80px 0}
+#try .try{margin-top:44px}
+.fine{margin:26px auto 0;text-align:center;color:#b9c8bd;font-size:15px;max-width:72ch}
+.mny{background:#155c3c;color:#fff;margin-top:96px}
+.mny .eyebrow{color:#a9ecc9}
+.mny .head{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;align-items:end}
+.mny .lead{color:#d8eadf;margin:0}.mny .lead b{color:#fff}
+.mny .screens{position:relative;margin-top:48px;padding-right:176px}
+.mny .screens img:first-child{width:100%;border-radius:16px}
+.mny .screens img:last-child{position:absolute;right:0;bottom:-32px;width:250px;border-radius:26px;border:5px solid #0b1f16}
+@media(max-width:900px){.mny .head{grid-template-columns:1fr}}
+@media(max-width:600px){.mny{margin-top:64px}.mny .screens{padding:0;margin-top:32px}.mny .screens img:first-child{display:none}.mny .screens img:last-child{position:static;width:min(100%,300px);margin:0 auto}}
+section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
 </style>
 </head>
 <body>
@@ -504,13 +519,17 @@ img{height:auto}
   <div class="wrap">
     <a class="logo" href="./"><img class="mark" src="logo.svg" alt="" aria-hidden="true"><span class="name">Open<em>Baya</em></span></a>
     <nav class="links" aria-label="Site">
-      <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#tour">Tour</a>
-      <a class="hide-sm" href="guide.html">Guide</a>
-      <a class="hide-sm" href="architecture.html">How it works</a>
-      <a class="hide-sm" href="privacy.html">Privacy</a>
-      <a class="hide-sm" href="https://github.com/usualylabs/openbaya-home">GitHub</a>
+      <div class="menu" id="menu">
+        <a href="#try">Try it</a>
+        <a href="#features">Features</a>
+        <a href="#tour">Tour</a>
+        <a href="guide.html">Guide</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="architecture.html">How it works</a>
+        <a href="#questions">Questions</a>
+      </div>
       <a class="btn primary" href="install.html">Install free</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
   </div>
 </header>
@@ -549,6 +568,30 @@ img{height:auto}
   </div>
 </div>
 
+<section class="dark" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Try it here</span>
+      <h2 id="try-h">Type a plan. <span class="grad">Watch it reach the TV.</span></h2>
+    </div>
+    <div class="try" data-try>
+  <div class="try-phone" aria-label="A phone you can use">
+    <div class="try-screen" id="try-screen" role="tabpanel" aria-label="Phone screen"><p class="try-h">Hello, Alex</p><noscript>This preview needs JavaScript. The <a href="guide.html" style="color:inherit">guide</a> shows every screen.</noscript></div>
+    <div class="try-tabs" role="tablist" aria-label="Phone tabs">
+      <button type="button" role="tab" data-tab="today" aria-selected="true" aria-controls="try-screen">Today</button>
+      <button type="button" role="tab" data-tab="shopping" aria-selected="false" aria-controls="try-screen">Shopping</button>
+      <button type="button" role="tab" data-tab="money" aria-selected="false" aria-controls="try-screen">Money</button>
+    </div>
+  </div>
+  <div class="try-tv">
+    <div class="try-board" role="img" aria-label="The family's TV, showing the same day"><div class="try-in"><div class="try-top">Today</div><div class="try-cols"><div class="try-col" style="--c:#ff8a55"><b>Alex</b><p>Reply to the school trip</p></div><div class="try-col" style="--c:#6d9fff"><b>Sam</b><p>School run<small>8:15 am</small></p><p>Bins out: blue and green</p></div><div class="try-col" style="--c:#4fd1a5"><b>Maya</b><p>Swimming<small>4:30 pm</small></p><p>Pack the PE kit</p></div><div class="try-col" style="--c:#cf94ff"><b>Leo</b><p>Dentist<small>10:30 am</small></p></div></div><div class="try-next"><p>Priya turns 8<small>Leo</small></p><p>Car tax due<small>Alex</small></p></div></div></div>
+    <p class="try-say" role="status">Try a message, or tick something off, and watch the TV.</p>
+  </div>
+</div>
+    <p class="fine">A small copy of the app, with a made-up family. It understands your message the same way the app does, and what you type never leaves this page.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap center reveal">
     <span class="eyebrow">The everyday chaos</span>
@@ -565,7 +608,7 @@ img{height:auto}
   </div>
 </section>
 
-<section id="features" style="padding-top:20px">
+<section id="features" style="padding:20px 0 0">
   <div class="wrap center reveal">
     <span class="eyebrow">One nest, every screen</span>
     <h2>The same family picture,<br>wherever you glance.</h2>
@@ -576,6 +619,14 @@ img{height:auto}
     <article class="reveal"><div class="ico">📺</div><h3>The living-room TV</h3><p>A calm, big-type board on the TV you already have, driven by the remote. Pairs with a 6-digit code.</p><ul><li>Today, tomorrow, the week</li><li>Coming up: birthdays, renewals</li><li>Themes to match the room</li><li>A library to show from your phone</li></ul></article>
     <article class="reveal"><div class="ico">🗣️</div><h3>Alexa and Echo</h3><p>Ask, add and tick off by voice. The Echos chime and can read new notifications out loud.</p><ul><li>"What's on this weekend?"</li><li>"Add milk to the shopping"</li><li>"What did I miss?"</li></ul></article>
   </div>
+
+  <div class="mny" id="money"><div class="wrap" style="padding-top:88px;padding-bottom:104px">
+    <div class="head reveal">
+      <div><span class="eyebrow">Money, for the adults only</span><h2>Know what's left until pay day, without giving anyone your bank login</h2></div>
+      <p class="lead">A budget from pay day to pay day, bills before they land, and who owes whom. Type it, say it or photograph the receipt. <b>It has its own lock, and children's phones can't open it.</b></p>
+    </div>
+    <div class="screens reveal"><img src="media/laptop-money.webp" width="1280" height="810" loading="lazy" alt="Money on a laptop: £172.27 left of a £2,900 plan, with each budget line"><img src="media/phone-money.webp" width="480" height="1039" loading="lazy" alt="Money on a phone: spent this period, and what's left"></div>
+  </div></div>
 </section>
 
 <section class="bigscreen" id="bigscreen" aria-labelledby="bs-h">
@@ -1088,8 +1139,8 @@ img{height:auto}
   <div class="wrap install">
     <div class="term reveal" aria-label="Terminal">
       <div class="bar"><i></i><i></i><i></i></div>
-<pre><span class="dim">$</span> git clone https://github.com/usualylabs/openbaya-home.git openbaya
-<span class="dim">$</span> cd openbaya && npm install
+<pre><span class="dim">$</span> git clone https://github.com/usualylabs/openbaya-home.git
+<span class="dim">$</span> cd openbaya-home && npm install
 <span class="dim">$</span> npm run setup
 <span class="ok">✓</span> Signed in to Cloudflare
 <span class="ok">✓</span> Made database "openbaya"
@@ -1118,31 +1169,24 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
   </div>
 </section>
 
-<section>
+<section id="questions">
   <div class="wrap narrow">
     <div class="center reveal"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
     <div style="margin-top:34px" class="reveal">
-      <details class="faq"><summary>Is it really free?</summary><p>Yes. The code is free and open source, and a family's hub fits comfortably in Cloudflare's free plan. Alexa skills for your own account are free. Voice Monkey, for spoken alerts, has a free plan of 200 a month.</p></details>
-      <details class="faq"><summary>Do I need to be technical?</summary><p>You need to run four commands on a computer once, or ask a friend or an AI assistant to. After that, everything happens on phones.</p></details>
+      <details class="faq"><summary>What's the catch?</summary><p>Setup. There's no app-store button: someone pastes four lines on a computer, once. And it's a free hobby project, so there's no helpline, only guides and GitHub.</p></details>
+      <details class="faq"><summary>Is it really free, and will it stay free?</summary><p>Yes. The code is free and open source, and it's yours to keep even if we stop. A family's hub fits comfortably in Cloudflare's free plan, and there's nothing of ours to pay for. Alexa skills for your own account are free. Voice Monkey, for spoken alerts, has a free plan of 200 a month.</p></details>
+      <details class="faq"><summary>Do I need to be technical?</summary><p>For about 15 minutes, a little: you run four commands on a computer once, or ask a friend or an AI assistant to. After that, everything happens on phones.</p></details>
+      <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo set to English (UK) for voice. A spare tablet works as a wall display too. It can show your Google and iCloud calendars. Times are UK time for now.</p></details>
+      <details class="faq"><summary>Does Money connect to my bank?</summary><p>No, and it never asks for a login. You add what you spend, or bring in a statement you've downloaded.</p></details>
+      <details class="faq"><summary>Can other people see my family's data?</summary><p>No. Your hub lives in your own Cloudflare account and devices must be paired with a code. There's no central OpenBaya service. See the <a href="privacy.html">privacy notice</a>.</p></details>
+      <details class="faq"><summary>Is the Library safe for the children?</summary><p>Children's phones and the TV show only the children's and everyone's cards, and only adults can add or change things. YouTube plays only the links you saved, in YouTube's own player in privacy mode, with no YouTube app needed on the TV and nothing else suggested around it: no autoplay rabbit hole and no recommended videos beside the one you chose. Interactive pages can't reach the internet. You can still keep an eye on what you add, as with any screen time.</p></details>
       <details class="faq"><summary>Can we use it on holiday?</summary><p>Yes. Open the holiday TV's browser at your hub's address plus /tv, then Family → Add a TV on your phone, tick Guest TV and pick when it ends. It shows only what you send it, never your calendar or names, and stops working at that time. Your phones work as usual wherever you are.</p></details>
       <details class="faq"><summary>Can I add a pile of worksheets at once?</summary><p>Yes. In Add to the Library, choose A file and pick as many files as you like; each gets its own row where you set its title and card, then one tap adds them all.</p></details>
       <details class="faq"><summary>Will the TV fall asleep during a long playlist?</summary><p>No. While the TV shows something from the Library it keeps itself awake, so the screen saver stays off; and pages that read aloud speak through the TV. Your phone shows what's playing, on the card, on the item and at the top of the Library, with Remote and Stop.</p></details>
-      <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo for voice. A spare tablet works as a wall display too.</p></details>
-      <details class="faq"><summary>Can other people see my family's data?</summary><p>No. Your hub lives in your own Cloudflare account and devices must be paired with a code. There's no central OpenBaya service. See the <a href="privacy.html">privacy notice</a>.</p></details>
-      <details class="faq"><summary>Is the Library safe for the children?</summary><p>Children's phones and the TV show only the children's and everyone's cards, and only adults can add or change things. YouTube plays only the links you saved, in YouTube's own player in privacy mode, with no YouTube app needed on the TV and nothing else suggested around it: no autoplay rabbit hole and no recommended videos beside the one you chose. Interactive pages can't reach the internet. You can still keep an eye on what you add, as with any screen time.</p></details>
       <details class="faq"><summary>How do updates work?</summary><p>Run <code>npm run update</code> on the computer, then tap ↻ in the app. Your data stays as it is.</p></details>
-      <details class="faq"><summary>Can I change it or build my own version?</summary><p>Please do. It's open source, plain TypeScript and JavaScript with ~190 tests, and <code>docs/AI-GUIDE.md</code> explains the whole thing to an AI coding assistant.</p></details>
-      <details class="faq"><summary>Is it a substitute for medical or safety reminders?</summary><p>No. It's a hobby project provided as is; notifications can be delayed. Don't rely on it alone for anything critical. See the <a href="privacy.html#disclaimer">disclaimer</a>.</p></details>
+      <details class="faq"><summary>Can I change it or build my own version?</summary><p>Please do. It's open source, plain TypeScript and JavaScript with 579 automatic tests, and <code>docs/AI-GUIDE.md</code> explains the whole thing to an AI coding assistant.</p></details>
+      <details class="faq"><summary>When shouldn't I rely on it?</summary><p>For anything dangerous to miss, such as medicine. It's a hobby project provided as is, and notifications can be late or lost. See the <a href="privacy.html#disclaimer">disclaimer</a>.</p></details>
     </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap reveal">
-    <img src="logo.svg" alt="" style="height:96px">
-    <h2>Give your family one calm place.</h2>
-    <p class="lead" style="margin:16px auto 0">Free, private and running tonight on the screens you already own.</p>
-    <div class="btns"><a class="btn primary" href="install.html">Install OpenBaya</a><a class="btn ghost" href="https://github.com/usualylabs/openbaya-home">★ View on GitHub</a></div>
   </div>
 </section>
 
@@ -1160,13 +1204,95 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
   </div>
 </section>
 
-<footer class="site">
-  <div class="wrap">
-    <span><img class="inl" src="logo.svg" alt=""> OpenBaya · a <a href="../">Usualy Labs</a> project</span>
-    <a href="install.html">Install</a><a href="guide.html">Guide</a><a href="privacy.html">Privacy &amp; disclaimer</a><a href="architecture.html">How it works</a><a href="https://github.com/usualylabs/openbaya-home">GitHub</a><a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/THREAT-MODEL.md">Threat model</a><a href="https://github.com/usualylabs/openbaya-home/blob/main/CHANGELOG.md">Changelog</a>
-    <span class="spacer">Alexa, Echo and other names are trademarks of their owners</span>
+<section class="cta dark">
+  <div class="wrap reveal">
+    <img src="logo.svg" alt="" style="height:96px">
+    <h2>Tonight's bins could be on the TV</h2>
+    <div class="btns"><a class="btn primary" href="install.html">Start free</a></div>
   </div>
+</section>
+
+<footer class="site">
+  <nav class="wrap cols" aria-label="Everything from Usualy Labs">
+    <div>
+      <h2>OpenBaya</h2>
+      <ul>
+        <li><a href="#try">Try it</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#tour">Tour</a></li>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="architecture.html">How it works</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="install.html">Install free</a></li>
+        <li><a href="https://github.com/usualylabs/openbaya-home">GitHub</a></li>
+        <li><a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/THREAT-MODEL.md">Threat model</a></li>
+        <li><a href="https://github.com/usualylabs/openbaya-home/blob/main/CHANGELOG.md">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Usualy Labs</h2>
+      <ul>
+        <li><a href="/">Home page</a></li>
+        <li><a href="/interactive-htmls/">Interactive HTMLs</a></li>
+        <li><a href="/android-apps/">Android apps</a></li>
+      </ul>
+      <h2>Android downloads</h2>
+      <ul>
+        <li><a href="https://github.com/usualylabs/android-apps/releases/download/expense-planner/ExpensePlanner-1.27.0.apk">Expense Planner (APK)</a></li>
+        <li><a href="https://github.com/usualylabs/android-apps/releases/download/ingredient-advisor/IngredientAdvisor-0.3.0.apk">Food Ingredient Advisor (APK)</a></li>
+      </ul>
+      <h2>Education &amp; Learning</h2>
+      <ul>
+        <li><a href="/interactive-htmls/tools/blockchain-hands-on/">Blockchain, Hands On</a></li>
+        <li><a href="/interactive-htmls/tools/grammar-school-finder/">UK Grammar School Finder</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Business &amp; Work</h2>
+      <ul>
+        <li><a href="/interactive-htmls/tools/payment-methods-explorer/">Payment Methods Explorer</a></li>
+        <li><a href="/interactive-htmls/tools/scenario-budget-forecast/">Scenario Budget &amp; Forecast</a></li>
+        <li><a href="/interactive-htmls/tools/sdd-to-user-stories/">SDD to User Stories</a></li>
+        <li><a href="/interactive-htmls/tools/statement-reconciliation/">Statement Reconciliation</a></li>
+        <li><a href="/interactive-htmls/tools/uk-cash-flow-simulator/">UK Small Business Cash Flow Simulator</a></li>
+      </ul>
+      <h2>Music &amp; Entertainment</h2>
+      <ul>
+        <li><a href="/interactive-htmls/tools/piano-72-chords-chord-trees/">Piano 72 Chords: Chord Trees with Keyboard Positions</a></li>
+        <li><a href="/interactive-htmls/tools/piano-chords-practice/">Piano Chords Practice: Major, Minor &amp; 72 Inversions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Money &amp; Tax</h2>
+      <ul>
+        <li><a href="/interactive-htmls/tools/debt-payoff-planner/">Debt Payoff Planner</a></li>
+        <li><a href="/interactive-htmls/tools/fi-planner-uk/">Financial Independence Planner (UK)</a></li>
+        <li><a href="/interactive-htmls/tools/saye-sale-planner/">SAYE Sale Planner</a></li>
+        <li><a href="/interactive-htmls/tools/uk-take-home-pay-calculator/">UK Take-Home Pay &amp; Contracting Calculator</a></li>
+      </ul>
+      <h2>UK Visas &amp; Related</h2>
+      <ul>
+        <li><a href="/interactive-htmls/tools/uk-ilr-documents/">ILR Documents and Letters</a></li>
+        <li><a href="/interactive-htmls/tools/uk-indefinite-leave-to-remain/">ILR Eligibility Calculator</a></li>
+        <li><a href="/interactive-htmls/tools/life-in-the-uk-timeline/">Life in the UK Test Timeline</a></li>
+        <li><a href="/interactive-htmls/tools/uk-standard-visitor-visa/">Standard Visitor Visa</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Property &amp; Home</h2>
+      <ul>
+        <li><a href="/interactive-htmls/tools/moving-home-checklist/">Moving Home Checklist</a></li>
+        <li><a href="/interactive-htmls/tools/rent-vs-buy-calculator/">Rent vs Buy Calculator (UK)</a></li>
+        <li><a href="/interactive-htmls/tools/south-london-first-time-buyer-guide/">South London First-Time Buyer Guide &amp; Mortgage Planner</a></li>
+        <li><a href="/interactive-htmls/tools/uk-mortgage-planner/">UK Mortgage Planner</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="wrap base"><span><img class="inl" src="logo.svg" alt=""> OpenBaya, a <a href="/">Usualy Labs</a> project</span><span>Alexa, Echo and other names are trademarks of their owners</span></div>
 </footer>
+<script src="site.js" defer></script>
+<script type="module" src="try.js"></script>
 
 <script>
 // Reveal on scroll
