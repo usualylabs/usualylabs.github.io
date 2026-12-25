@@ -52,7 +52,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a {
-  color: var(--coral);
+  color: var(--coral-text, var(--coral));
 }
 a:focus-visible,
 button:focus-visible {
@@ -183,7 +183,7 @@ section {
   font: 800 12.5px system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--coral);
+  color: var(--coral-text, var(--coral));
   margin-bottom: 12px;
 }
 h1,
@@ -557,23 +557,28 @@ footer.site .base a { color: #fff; }
 @media (max-width: 900px) { .begin { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .begin-other { grid-template-columns: 1fr; } }
 
-/* The four newer themes: their own accent, on light and on the always-dark sections */
-html[data-palette="emerald"] { --coral: #14583a; --coral2: #1a6b47; --on: #fff; }
+/* Coral is too pale to read on the light pages, so words in it are deeper there */
+html:is([data-palette="blossom"], [data-palette="meadow"]) { --coral-text: #b04024; }
+html:is([data-palette="blossom"], [data-palette="meadow"]) :is(.hero, .dark, .bigscreen) { --coral-text: var(--coral); }
+
+/* The newer themes: their own accent, on light and on the always-dark sections */
+html:is([data-palette="emerald"], [data-palette="money"]) { --coral: #14583a; --coral2: #1a6b47; --on: #fff; }
 html[data-palette="graphite"] { --coral: #ececee; --coral2: #ececee; --on: #0d0e10; }
 html[data-palette="editorial"] { --coral: #1238c4; --coral2: #1238c4; --on: #fff; }
 html[data-palette="editorial-night"] { --coral: #a9bcff; --coral2: #a9bcff; --on: #000; }
-html[data-palette="emerald"] :is(.hero, .dark, .bigscreen) { --coral: #8fe3b8; --coral2: #8fe3b8; --on: #0d1a13; }
+html:is([data-palette="emerald"], [data-palette="money"]) :is(.hero, .dark, .bigscreen) { --coral: #8fe3b8; --coral2: #8fe3b8; --on: #0d1a13; }
 html[data-palette="editorial"] :is(.hero, .dark, .bigscreen) { --coral: #a9bcff; --coral2: #a9bcff; --on: #000; }
-html:is([data-palette="emerald"], [data-palette="graphite"], [data-palette^="editorial"]) :is(.btn.primary, .orb, .steps > li::before, .ar-flows button[aria-pressed="true"]) { color: var(--on); box-shadow: none; }
-html:is([data-palette="emerald"], [data-palette="graphite"], [data-palette^="editorial"]) .steps > li::before { color: var(--on); }
-html:is([data-palette="emerald"], [data-palette="graphite"], [data-palette^="editorial"]) .orb { background: var(--coral) !important; }
-html:is([data-palette="emerald"], [data-palette="graphite"], [data-palette^="editorial"]) :is(.grad, .hero h1 em) { background: none; color: var(--coral); }
-html:is([data-palette="emerald"], [data-palette="graphite"], [data-palette^="editorial"]) .dark .eyebrow { color: var(--coral); }
-html[data-palette="emerald"] .hero { background: linear-gradient(180deg, #0b2b1d, #0f3d29); }
+html:is([data-palette="emerald"], [data-palette="money"], [data-palette="graphite"], [data-palette^="editorial"]) :is(.btn.primary, .orb, .steps > li::before, .ar-flows button[aria-pressed="true"]) { color: var(--on); box-shadow: none; }
+html:is([data-palette="emerald"], [data-palette="money"], [data-palette="graphite"], [data-palette^="editorial"]) .steps > li::before { color: var(--on); }
+html:is([data-palette="emerald"], [data-palette="money"], [data-palette="graphite"], [data-palette^="editorial"]) .orb { background: var(--coral) !important; }
+html:is([data-palette="emerald"], [data-palette="money"], [data-palette="graphite"], [data-palette^="editorial"]) :is(.grad, .hero h1 em) { background: none; color: var(--coral); }
+html:is([data-palette="emerald"], [data-palette="money"], [data-palette="graphite"], [data-palette^="editorial"]) .dark .eyebrow { color: var(--coral); }
+html:is([data-palette="emerald"], [data-palette="money"]) .hero { background: linear-gradient(180deg, #0b2b1d, #0f3d29); }
 html:is([data-palette="graphite"], [data-palette^="editorial"]) :is(.hero, section.dark, section.bigscreen, footer.site) { background: #0d0e10; }
 html:is([data-palette="graphite"], [data-palette^="editorial"]) footer.site { border-color: #2a2c30; }
 .begin .lead { margin-top: 18px; }
 /* On a phone you can't paste the lines, so the other ways come first */
 @media (max-width: 700px) { .begin-how { display: flex; flex-direction: column; gap: 32px; } .begin-other { order: -1; padding: 0 0 28px; border-top: 0; border-bottom: 1px solid var(--line); } }
+html[data-palette="money"] .nav { --coral: #8fe3b8; --coral2: #8fe3b8; --on: #0d1a13; border-bottom-color: transparent; }
 html:is([data-palette="graphite"], [data-palette="editorial-night"]) .ar-card .n { color: var(--on); }
 .lock .note b { color: inherit; }
