@@ -74,7 +74,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 .float-tag small{display:block;font-weight:600;color:#5a6080;font-size:12.5px}
 .float-tag.t1{left:-2%;top:18%}.float-tag.t2{left:38%;bottom:12px;animation-delay:-2s}.float-tag.t3{right:22%;top:-4%;animation-delay:-3.5s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-@media(max-width:760px){.stage .tv{width:100%}.stage .phone{width:38%;right:-2%;bottom:-10px}.float-tag{display:none}.stage{padding-bottom:70px}}
+@media(max-width:760px){.stage .tv{width:100%}.stage .phone{padding:5px;width:38%;right:-2%;bottom:-10px}.float-tag{display:none}.stage{padding-bottom:70px}}
 /* ---------- Stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:-10px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 16px;text-align:center;box-shadow:var(--shadow)}
@@ -122,7 +122,7 @@ img{height:auto}
 .tile .txt{padding:24px 24px 0}
 .tile p{color:var(--muted);margin:8px 0 0;font-size:15.5px}
 .tile .pic{margin-top:auto;padding:22px 24px 0;display:flex;justify-content:center;gap:14px;background:linear-gradient(180deg,transparent,var(--bg2))}
-.tile .pic img{width:min(240px,46%);border-radius:24px 24px 0 0;border:5px solid #1b1f2c;border-bottom:0;box-shadow:var(--shadow);aspect-ratio:585/760;object-fit:cover;object-position:top}
+.tile .pic img{width:min(240px,46%);border-radius:16.5% 16.5% 0 0 / 12.7% 12.7% 0 0;border:6px solid #08090c;border-bottom:0;box-shadow:var(--iphone),var(--shadow);aspect-ratio:585/760;object-fit:cover;object-position:top}
 .tile.w2{grid-column:span 2}.tile.w3{grid-column:span 3}.tile.w4{grid-column:span 4}
 .tile .tag{display:inline-block;font:750 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
 @media(max-width:900px){.bento{grid-template-columns:1fr}.tile.w2,.tile.w3,.tile.w4{grid-column:auto}}
@@ -339,8 +339,8 @@ img{height:auto}
 .bs-hud .bar i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#ff9a6b,#e8577a,#a7a2d6)}
 .bs-back{position:absolute;top:18px;left:50%;transform:translate(-50%,-10px);opacity:0;font:800 15px system-ui;background:rgba(15,25,20,.8);backdrop-filter:blur(8px);color:#bff0c0;border:1px solid rgba(160,230,160,.35);border-radius:999px;padding:9px 16px;white-space:nowrap}
 
-.bs-phone{position:absolute;left:0;bottom:-60px;width:min(230px,22%);border-radius:34px;padding:9px;background:#0c0d10;box-shadow:0 40px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1);transform:rotate(-6deg);z-index:2}
-.bs-phone img{display:block;width:100%;border-radius:26px}
+.bs-phone{position:absolute;left:0;bottom:-60px;width:min(230px,22%);border-radius:17% / 7.9%;padding:7px;background:#08090c;box-shadow:var(--iphone),0 40px 80px -20px rgba(0,0,0,.85);transform:rotate(-6deg);z-index:2}
+.bs-phone img{display:block;width:100%;height:auto;border-radius:14.5% / 6.7%}
 .bs-tap{position:absolute;left:50%;bottom:20%;width:56px;height:56px;margin-left:-28px;border-radius:50%;border:3px solid rgba(255,190,150,.9);opacity:0}
 .bs-cast{position:absolute;left:16%;bottom:34%;font:800 13px system-ui;color:#1b130a;background:#ffb38a;border-radius:999px;padding:7px 12px;box-shadow:0 10px 30px rgba(255,140,90,.45);opacity:0;z-index:3;white-space:nowrap}
 
@@ -509,9 +509,23 @@ img{height:auto}
 .mny .lead{color:#d8eadf;margin:0}.mny .lead b{color:#fff}
 .mny .screens{position:relative;margin-top:48px;padding-right:176px}
 .mny .screens img:first-child{width:100%;border-radius:16px}
-.mny .screens img:last-child{position:absolute;right:0;bottom:-32px;width:250px;border-radius:26px;border:5px solid #0b1f16}
+.mny .screens img:last-child{position:absolute;right:0;bottom:-32px;width:250px}
 @media(max-width:900px){.mny .head{grid-template-columns:1fr}}
 @media(max-width:600px){.mny{margin-top:64px}.mny .screens{padding:0;margin-top:32px}.mny .screens img:first-child{display:none}.mny .screens img:last-child{position:static;width:min(100%,300px);margin:0 auto}}
+.iphone{border:6px solid #08090c;border-radius:16.5% / 7.6%;box-shadow:var(--iphone),var(--shadow-lg)}
+.mny h3{color:#fff}.mny p,.mny li,.mny figcaption{color:#d8eadf}
+.mny-move{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px 64px;align-items:center;margin-top:120px}
+.mny-move h3,.mny-h{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 12px}
+.mny-steps{list-style:none;margin:20px 0;padding:0}.mny-steps li{padding:14px 0;border-top:1px solid rgb(255 255 255/18%)}.mny-steps b{color:#fff}
+.mny .mny-apps{font-size:14px;margin:0}
+.mny-h{margin-top:96px}
+.mny-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
+.mny-three figure{margin:0}.mny-three img{display:block;width:min(100%,260px);height:auto;margin:0 auto 24px}
+.mny-three figcaption b{display:block;color:#fff;font-size:20px;margin-bottom:4px}
+.mny-wide{display:block;width:100%;height:auto;border-radius:16px;margin-top:72px}
+.mny-end{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin:32px 0 0}.mny-end span{flex:1 1 320px;font-size:15px}
+.mny .mny-btn{background:#fff;color:#155c3c}
+@media(max-width:900px){.mny-move{grid-template-columns:1fr;margin-top:80px}.mny-move .phone{margin:0 auto}.mny-three{grid-template-columns:1fr;gap:56px}.mny-three figcaption{max-width:420px;margin:0 auto;text-align:center}}
 section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
 </style>
 </head>
@@ -577,6 +591,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
     </div>
     <div class="try" data-try>
   <div class="try-phone" aria-label="A phone you can use">
+    <div class="try-status" aria-hidden="true"><b>9:41</b><i></i><svg viewBox="0 0 66 14" width="66" height="14" fill="currentColor"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3.5" width="3" height="9.5" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M31 13l2.6-2.7a3.8 3.8 0 0 0-5.2 0zM26.2 8l1.5 1.5a4.8 4.8 0 0 1 6.6 0L35.800 8a7 7 0 0 0-9.600 0zM23.300 5l1.500 1.500a9 9 0 0 1 12.400 0L38.700 5a11.200 11.200 0 0 0-15.400 0z"/><rect x="43" y="1.500" width="20" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="3.500" width="16" height="7" rx="2"/></svg></div>
     <div class="try-screen" id="try-screen" role="tabpanel" aria-label="Phone screen"><p class="try-h">Hello, Alex</p><noscript>This preview needs JavaScript. The <a href="guide.html" style="color:inherit">guide</a> shows every screen.</noscript></div>
     <div class="try-tabs" role="tablist" aria-label="Phone tabs">
       <button type="button" role="tab" data-tab="today" aria-selected="true" aria-controls="try-screen">Today</button>
@@ -626,7 +641,28 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
       <div><span class="eyebrow">Money, for the adults only</span><h2>Know what's left until pay day, without giving anyone your bank login</h2></div>
       <p class="lead">A budget from pay day to pay day, bills before they land, and who owes whom. Type it, say it or photograph the receipt. <b>It has its own lock, and children's phones can't open it.</b></p>
     </div>
-    <div class="screens reveal"><img src="media/laptop-money.webp" width="1280" height="810" loading="lazy" alt="Money on a laptop: £172.27 left of a £2,900 plan, with each budget line"><img src="media/phone-money.webp" width="480" height="1039" loading="lazy" alt="Money on a phone: spent this period, and what's left"></div>
+    <div class="screens reveal"><img src="media/laptop-money.webp" width="1600" height="1013" loading="lazy" alt="Money on a laptop: £382.27 left of a £3,110 plan, with each budget line"><img class="iphone" src="media/phone-money.webp" width="585" height="1266" loading="lazy" alt="Money on a phone: £2,727.73 spent this period, £382.27 left"></div>
+    <div class="mny-move reveal">
+      <div class="phone"><video src="media/money-tour.mp4" poster="media/phone-money.webp" controls muted playsinline preload="none" width="584" height="1266" aria-label="Money on a phone: another app's file is brought in, then reports, the budget and the forecast"></video></div>
+      <div>
+        <h3>Moving in is one file</h3>
+        <p>Export from the app you use now and choose the file. In this recording, 995 entries from an old budgeting app come in with their account and payees.</p>
+        <ul class="mny-steps">
+          <li><b>It knows the format.</b> YNAB, Money Manager, Wallet by BudgetBakers, Spendee, Money Lover, Goodbudget, Emma, Snoop, Mint, Monarch, GnuCash and more. For any other CSV or Excel file, you match the columns once.</li>
+          <li><b>You see it before it's saved.</b> Entries that are there already are passed over.</li>
+          <li><b>You can change your mind.</b> One Undo takes the whole import back out, and Redo returns it.</li>
+        </ul>
+        <p class="mny-apps">App names belong to their owners, who aren't connected with OpenBaya.</p>
+      </div>
+    </div>
+    <h3 class="mny-h reveal">Then everything is in one place</h3>
+    <div class="mny-three reveal">
+      <figure><img class="iphone" src="media/phone-money-data.webp" width="585" height="1266" loading="lazy" alt="The Data screen: choose this week's statement, and receipts waiting"><figcaption><b>Keep it together</b>Current accounts, savings, cards, loans and cash, for both adults. Once a week, bring in the bank's statement: each line finds the receipt you photographed.</figcaption></figure>
+      <figure><img class="iphone" src="media/phone-money-reports.webp" width="585" height="1266" loading="lazy" alt="Spending by category as a ring chart, with the month before for comparison"><figcaption><b>See where it goes</b>By category, shop, month or person, next to the period before. When something creeps up you can see it, and decide what to cut.</figcaption></figure>
+      <figure><img class="iphone" src="media/phone-money-plan.webp" width="585" height="1266" loading="lazy" alt="A budget from 25 November to 24 December with £382.27 left and what's left on each line"><figcaption><b>Plan what's next</b>A budget from pay day to pay day, bills before they land, a forecast of your balances, savings goals and a way out of debt.</figcaption></figure>
+    </div>
+    <img class="mny-wide reveal" src="media/laptop-money-reports.webp" width="1600" height="1013" loading="lazy" alt="Reports on a laptop: spending by category as a chart and a table, with the change since the month before">
+    <p class="mny-end reveal"><a class="btn mny-btn" href="guide.html#money">See how Money works</a><span>Free, with no bank login and no adverts. Your figures stay in your family's own hub. Money keeps track; it isn't financial advice.</span></p>
   </div></div>
 </section>
 
@@ -650,7 +686,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
         <div class="bs-back" aria-hidden="true">✓ Time's up. Back to the calendar.</div>
       </div>
     </div>
-    <div class="bs-phone"><img src="media/phone-library-item.jpg" width="390" height="844" alt="The phone's Library item with a Show on TV button" loading="lazy"><span class="bs-tap" aria-hidden="true"></span></div>
+    <div class="bs-phone"><img src="media/phone-library-item.jpg" width="585" height="1266" alt="The phone's Library item with a Show on TV button" loading="lazy"><span class="bs-tap" aria-hidden="true"></span></div>
     <span class="bs-cast" aria-hidden="true">📺 Show on TV</span>
   </div>
 
@@ -944,7 +980,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
 
     <div class="tile w2 reveal">
       <div class="txt"><span class="tag">Cards</span><h3>A shelf for every subject</h3><p>Ready-made cards to fill, or make your own with an emoji. Children see the children's cards; only adults add or change things.</p></div>
-      <div class="pic"><img src="media/phone-library.jpg" width="390" height="844" alt="Library tab with cards for Maths, Science, Geography, Quizzes, Stories, Practice and Plans" loading="lazy"><img src="media/phone-library-item.jpg" width="390" height="844" alt="A picture in the Library with Open full screen and Show on TV" loading="lazy"></div>
+      <div class="pic"><img src="media/phone-library.jpg" width="585" height="1266" alt="Library tab with cards for Maths, Science, Geography, Quizzes, Stories, Practice and Plans" loading="lazy"><img src="media/phone-library-item.jpg" width="390" height="844" alt="A picture in the Library with Open full screen and Show on TV" loading="lazy"></div>
     </div>
 
     <div class="tile w2 reveal">
@@ -1058,7 +1094,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
 
 <section id="tour">
   <div class="wrap center reveal">
-    <span class="eyebrow">The 45-second tour</span>
+    <span class="eyebrow">The 40-second tour</span>
     <h2>See it on a real phone.</h2>
   </div>
   <div class="wrap videos">
@@ -1179,6 +1215,7 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
       <details class="faq"><summary>Is it really free, and will it stay free?</summary><p>Yes. The code is free and open source, and it's yours to keep even if we stop. A family's hub fits comfortably in Cloudflare's free plan, and there's nothing of ours to pay for. Alexa skills for your own account are free. Voice Monkey, for spoken alerts, has a free plan of 200 a month.</p></details>
       <details class="faq"><summary>Do I need to be technical?</summary><p>For about 15 minutes, a little: you run four commands on a computer once, or ask a friend or an AI assistant to. After that, everything happens on phones.</p></details>
       <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo set to English (UK) for voice. A spare tablet works as a wall display too. It can show your Google and iCloud calendars. Times are UK time for now.</p></details>
+      <details class="faq"><summary>Can I bring my history from another money app?</summary><p>Yes. Export it from that app as a file and choose it in Money, Data, Migration import. YNAB, Money Manager, Wallet, Spendee, Emma, Snoop and others are recognised; for anything else in CSV or Excel you match the columns. You see it all before it's saved, and one Undo takes it back.</p></details>
       <details class="faq"><summary>Does Money connect to my bank?</summary><p>No, and it never asks for a login. You add what you spend, or bring in a statement you've downloaded.</p></details>
       <details class="faq"><summary>Can other people see my family's data?</summary><p>No. Your hub lives in your own Cloudflare account and devices must be paired with a code. There's no central OpenBaya service. See the <a href="privacy.html">privacy notice</a>.</p></details>
       <details class="faq"><summary>Is the Library safe for the children?</summary><p>Children's phones and the TV show only the children's and everyone's cards, and only adults can add or change things. YouTube plays only the links you saved, in YouTube's own player in privacy mode, with no YouTube app needed on the TV and nothing else suggested around it: no autoplay rabbit hole and no recommended videos beside the one you chose. Interactive pages can't reach the internet. You can still keep an eye on what you add, as with any screen time.</p></details>

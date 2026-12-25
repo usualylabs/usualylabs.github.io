@@ -4,8 +4,12 @@
 .try button, .try input, .try textarea { font: inherit; color: inherit; }
 .try button { cursor: pointer; }
 .try :focus-visible { outline: 3px solid #ffc94a; outline-offset: 2px; }
-.try-phone { width: 100%; max-width: 344px; height: 584px; margin: 0 auto; display: flex; flex-direction: column; background: var(--t-bg);
-  border: 8px solid #060b09; border-radius: 40px; box-shadow: 0 32px 64px rgb(0 0 0 / 45%); overflow: hidden; }
+.try-phone { width: 100%; max-width: 330px; height: 660px; margin: 0 auto; display: flex; flex-direction: column; background: var(--t-bg);
+  border: 8px solid #08090c; border-radius: 54px; box-shadow: var(--iphone), 0 32px 64px rgb(0 0 0 / 45%); overflow: hidden; }
+.try-status { flex: none; display: grid; grid-template-columns: 1fr 104px 1fr; align-items: center; justify-items: center; height: 48px; padding: 4px 6px 0; }
+.try-status b { font-size: 15px; font-weight: 600; }
+.try-status i { width: 104px; height: 30px; border-radius: 15px; background: #000; }
+.try-phone.money .try-status { background: #155c3c; color: #fff; }
 .try-screen { flex: 1; overflow: auto; padding: 16px 16px 8px; scrollbar-width: none; }
 .try-screen::-webkit-scrollbar { display: none; }
 .try-h { font-weight: 700; margin: 0 0 8px; font-size: 20px; line-height: 24px; }
@@ -62,7 +66,7 @@
 .try-say { margin: 16px 0 0; min-height: 48px; font-size: 16px; line-height: 24px; color: var(--t-dim); text-align: center; text-wrap: balance; }
 .try-say b { color: var(--t-ink); }
 @media (min-width: 960px) { .try { grid-template-columns: 344px 1fr; gap: 48px; } }
-@media (max-width: 599px) { .try-phone { height: 464px; } .try { gap: 16px; scroll-margin-top: 72px; } .try-tv { order: -1; } .try-say { margin-top: 8px; }
+@media (max-width: 599px) { .try-phone { max-width: 300px; height: 600px; } .try { gap: 16px; scroll-margin-top: 72px; } .try-tv { order: -1; } .try-say { margin-top: 8px; }
   .try-cols { grid-template-columns: 1fr 1fr; } .try-board { aspect-ratio: 1 / 1; } .try-in { font-size: 4.2cqw; } .try-top { font-size: 4.6cqw; } .try-top span { font-size: 3.6cqw; }
   .try-col b { font-size: 3.8cqw; margin: 0; } .try-col p small, .try-next small { font-size: 3.6cqw; } .try-next { grid-template-columns: 1fr 1fr; min-height: 13cqw; } .try-next p:nth-child(3) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .try-new { animation: none; } .try-bar i { transition: none; } }
