@@ -71,7 +71,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <div class="begin-how">
     <ol class="steps">
       <li><h2>Make a free Cloudflare account</h2><p>It's where your family's data will live. <a href="https://dash.cloudflare.com/sign-up">Sign up at Cloudflare</a>.</p></li>
-      <li><h2>Paste four lines on a computer</h2><p>They go in its command window (Terminal on a Mac, PowerShell on Windows). You need <a href="https://nodejs.org">Node.js</a> and <a href="https://git-scm.com">Git</a>, both free. The setup does the rest and says what it's doing.</p>
+      <li><h2>Paste four lines on a computer</h2><p>They go in its command window (Terminal on a Mac, Command Prompt on Windows). You need <a href="https://nodejs.org">Node.js</a> and <a href="https://git-scm.com">Git</a>, both free. The setup does the rest and says what it's doing.</p>
 <pre id="cmd">git clone https://github.com/usualylabs/openbaya-home.git
 cd openbaya-home
 npm install
@@ -104,15 +104,15 @@ npm run setup</pre>
 <tr><td><a href="https://voicemonkey.io">Voice Monkey</a></td><td>Echos speaking alerts (optional)</td><td>Free: 200 a month</td><td>A third-party service; see <a href="privacy.html">privacy</a>.</td></tr>
 <tr><td><a href="https://github.com">GitHub</a></td><td>Only to suggest changes</td><td>Free</td><td>Not needed to install or update.</td></tr>
 </tbody></table></div>
-<p>On the computer (Windows, Mac or Linux): <a href="https://nodejs.org">Node.js 22 LTS</a> and <a href="https://git-scm.com">Git</a>. Windows: <code>winget install OpenJS.NodeJS.LTS Git.Git</code>. Mac: <code>brew install node git</code>.</p>
+<p>On the computer (Windows, Mac or Linux): <a href="https://nodejs.org">Node.js 22 LTS</a> and <a href="https://git-scm.com">Git</a>. Windows: <code>winget install OpenJS.NodeJS.LTS Git.Git</code>. Mac: <code>brew install node git</code>. A newer Node.js is fine too. Then open a new window so it can find them.</p>
 
 <h2 id="hub">1 · The hub (5 minutes)</h2>
-<p>Paste the <a href="#cmd">four lines above</a>. The last one, <code>npm run setup</code>, tells you what it's doing at each step:</p>
+<p>Paste the <a href="#cmd">four lines above</a>. The last one, <code>npm run setup</code>, tells you what it's doing at each step. On Windows use Command Prompt, as PowerShell often refuses to run <code>npm</code>. Ignore the warnings <code>npm install</code> prints.</p>
 <ol class="steps">
 <li><b>Cloudflare sign-in.</b> A browser opens the first time; allow access.</li>
 <li><b>Database.</b> Makes a D1 database called <code>openbaya</code> and saves its id in <code>hub/wrangler.toml</code>.</li>
 <li><b>Tables.</b> Creates them (later updates only ever add).</li>
-<li><b>Online.</b> Deploys to <code>https://openbaya-hub.&lt;your-subdomain&gt;.workers.dev</code>.</li>
+<li><b>Online.</b> Deploys to <code>https://openbaya-hub.&lt;your-subdomain&gt;.workers.dev</code>. A new Cloudflare account is first asked for that subdomain: answer Yes and type a short name you like (not your surname, as it's part of the address).</li>
 <li><b>Keys.</b> Makes the setup key, calendar encryption key and notification keys, and stores them in Cloudflare. The setup and calendar keys are also written to <code>openbaya-keys.txt</code>.</li>
 <li><b>Check.</b> Waits until the hub answers, then prints the address and your <b>setup key</b>.</li>
 </ol>
@@ -136,7 +136,7 @@ npx wrangler secret put VAPID_SUBJECT   <span class="c"># your hub's address</sp
 <ol class="steps">
 <li>On the phone, open your hub's address.</li>
 <li><b>Add it to the Home Screen first.</b> iPhone: Safari → Share → <b>Add to Home Screen</b>. Android: Chrome menu → <b>Install app</b>. Open it from the new icon (on iPhone, notifications only work this way).</li>
-<li>Tap <b>Set up your family</b>: the setup key, your home's name, and everyone who lives there, each with a colour. Pick which one is you.</li>
+<li>Under <b>Set up your family</b>: the setup key, a name for your household, and everyone who lives there, yourself first (tick <b>Child</b> for the children). Then <b>Create household</b>.</li>
 <li>Family → This device → <b>turn notifications on</b> → <b>Send a test</b>.</li>
 </ol>
 <div class="note">This phone is the <b>primary</b> device: the only one that can remove devices or factory-reset. It can hand the role to another phone. Times are UK time.</div>
@@ -147,7 +147,7 @@ npx wrangler secret put VAPID_SUBJECT   <span class="c"># your hub's address</sp
 </div>
 
 <h2 id="others">3 · Everyone else's phones (1 minute each)</h2>
-<p>On a set-up phone: Family → <b>+ Add a device</b> shows a 6-digit code for 3 minutes. On the new phone open the hub's address, choose <b>Join</b>, enter the code, then add it to the Home Screen and turn notifications on.</p>
+<p>On the new phone, open the hub's address first: it asks for a code. Then, on a set-up phone, Family → <b>+ Add a device</b> shows one that changes every 30 seconds. Type it on the new phone and tap <b>Join</b>, then add it to the Home Screen and turn notifications on.</p>
 
 <h2 id="tv">4 · The TV (5 minutes)</h2>
 <ul>
@@ -192,6 +192,9 @@ npx wrangler secret put VAPID_SUBJECT   <span class="c"># your hub's address</sp
 <h2 id="trouble">Troubleshooting</h2>
 <div class="table-scroll"><table><thead><tr><th>You see</th><th>Try</th></tr></thead><tbody>
 <tr><td>"Not signed in to Cloudflare"</td><td><code>npx wrangler login</code> in <code>hub</code>, then <code>npm run setup</code> again.</td></tr>
+<tr><td>"running scripts is disabled" (Windows)</td><td>PowerShell is blocking <code>npm</code>: use Command Prompt instead.</td></tr>
+<tr><td>"npm" or "git" isn't recognised</td><td>Install Node.js or Git, then open a new window.</td></tr>
+<tr><td><code>Missing script: "setup"</code></td><td>Copies downloaded on 24 or 25 December 2026 had this fault: <code>git pull</code>, then <code>npm run setup</code>.</td></tr>
 <tr><td>No workers.dev address</td><td>Cloudflare → Workers → openbaya-hub → Settings → Domains → enable workers.dev.</td></tr>
 <tr><td><code>/health</code> says <code>"db":"error"</code></td><td>Run <code>npm run setup</code> again (database id or tables missing).</td></tr>
 <tr><td>"Already set up"</td><td>Your family exists: join with a code from Family → + Add a device.</td></tr>
