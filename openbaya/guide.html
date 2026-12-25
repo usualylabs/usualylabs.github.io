@@ -94,6 +94,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <li><b>Calendar</b>: today's events in each person's colour; tap to edit. Finished ones fade, what's on now is green and what's next is orange, with a coloured dot for each person. "Show or hide kinds" filters birthdays, bins, school and more.</li>
 <li><b>Meals</b> planned for today, and <b>Chores</b> due or overdue: tap the circle to tick.</li>
 <li><b>Coming up</b>: birthdays with ages, renewals, festivals and school dates, with prep, the time and the place.</li>
+<li><b>To pay</b>: payments due or overdue. Tap <b>Paid</b>, or the payment itself to snooze it.</li>
 <li><b>Red banner</b>: a critical alert nobody has answered yet. Tap <b>Got it</b> to stop it on every phone.</li>
 </ul>
 
@@ -111,6 +112,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <tr><td>Who's it for</td><td>Tap one or more people; each sees it and gets its reminders.</td></tr>
 <tr><td>Where, kind</td><td>Birthday, appointment, school, social, bins, festival, renewal, kids clubs / classes, vacation plan, other.</td></tr>
 <tr><td>‼️ Critical</td><td>Keeps alerting the phones of whoever it's for, every 30 seconds up to 10 times (change both in Family → Reminders), until someone taps <b>Got it</b>. The sheet says whose phone will ring. To-dos have the same box.</td></tr>
+<tr><td>💳 Payment</td><td>Keeps reminding the adults it's for, several times a day, until someone marks it <b>Paid</b>. Tick it on a new event or one already in the calendar; tap an event from a linked calendar to tick that too, for one date or every later one of the name. <b>Payment reminders</b> gives this one its own number a day.</td></tr>
 <tr><td>Source</td><td>Events made from a pasted message, photo or PDF keep the original at the bottom: the picture and the text.</td></tr>
 <tr><td>Born in</td><td>Birthdays show the age they turn; they repeat yearly with reminders the evening before and that morning.</td></tr>
 <tr><td>Prep</td><td>Things to do before, shown in the Car park and Coming up.</td></tr>
@@ -185,6 +187,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
 <h2 id="reminders">Reminders</h2>
 <p>Family → Reminders: <b>event reminders</b>, <b>morning summary</b>, <b>bins out tonight</b>, <b>packed lunch tomorrow</b>, <b>renewals coming up</b>, <b>due today</b>, <b>week ahead</b>, <b>school pick-up</b> (on school days only, from the term dates, moved for early finishes) and <b>load next year's calendars</b>. Tap one to change when it runs or who gets it. Under week ahead, <b>How far ahead things show in Coming up</b> has Days, Hours and Minutes boxes for each kind. Type one or more numbers (6, 5, 1; on an iPhone use the dot key: 6.5.1). A notification arrives at each value, to the people the event is for (the adults for birthdays and children), and it shows in Coming up from the earliest. Empty means only when it has prep still to do. Each event's own reminders, birthdays and thank-you nudges come on top. Each phone turns notifications on under Family → This device, and <b>Send a test</b> checks it.</p>
+<p><b>Payments</b>: from the day it's due, an event ticked 💳 Payment reminds 3 times a day between 09:00 and 20:00 to start with, every day, overdue ones included, until it's paid. Change how many, the hours, how early they start and how long Snooze waits in Family → Reminders → <b>Payments</b>. On Android the notification has <b>Paid</b> and <b>Snooze</b> buttons; iPhones don't show buttons for web apps, so tap the notification for the same choices. <b>Paid</b> stops it for everyone; <b>Snooze</b> and <b>Got it, stop reminding me</b> are only for you. Today lists what's still <b>To pay</b>.</p>
 
 <h2 id="family">Family</h2>
 <div class="table-scroll"><table><tbody>
