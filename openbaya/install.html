@@ -194,7 +194,8 @@ npx wrangler secret put VAPID_SUBJECT   <span class="c"># your hub's address</sp
 <tr><td>"Not signed in to Cloudflare"</td><td><code>npx wrangler login</code> in <code>hub</code>, then <code>npm run setup</code> again.</td></tr>
 <tr><td>"running scripts is disabled" (Windows)</td><td>PowerShell is blocking <code>npm</code>: use Command Prompt instead.</td></tr>
 <tr><td>"npm" or "git" isn't recognised</td><td>Install Node.js or Git, then open a new window.</td></tr>
-<tr><td><code>Missing script: "setup"</code></td><td>Copies downloaded on 24 or 25 December 2026 had this fault: <code>git pull</code>, then <code>npm run setup</code>.</td></tr>
+<tr><td><code>Missing script: "setup"</code></td><td>Copies downloaded on 24 or 25 December 2026 had this fault: catch up as in the next row, then <code>npm run setup</code>.</td></tr>
+<tr><td>"Not possible to fast-forward"</td><td>Your copy is from before 26 December 2026. In its folder, run these once, one at a time: <code>git checkout -- package-lock.json</code>, <code>git stash</code>, <code>git fetch</code>, <code>git reset --hard origin/main</code>, <code>git stash pop</code>. Your settings are kept. Then <code>npm run update</code>.</td></tr>
 <tr><td>No workers.dev address</td><td>Cloudflare → Workers → openbaya-hub → Settings → Domains → enable workers.dev.</td></tr>
 <tr><td><code>/health</code> says <code>"db":"error"</code></td><td>Run <code>npm run setup</code> again (database id or tables missing).</td></tr>
 <tr><td>"Already set up"</td><td>Your family exists: join with a code from Family → + Add a device.</td></tr>
