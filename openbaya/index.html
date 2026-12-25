@@ -519,6 +519,9 @@ img{height:auto}
 .mny-steps{list-style:none;margin:20px 0;padding:0}.mny-steps li{padding:14px 0;border-top:1px solid rgb(255 255 255/18%)}.mny-steps b{color:#fff}
 .mny .mny-apps{font-size:14px;margin:0}
 .mny-h{margin-top:96px}
+.mny-score{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 24px;margin:28px 0}.mny-score div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.mny-score dd{margin:0;font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1;color:#a9ecc9;font-variant-numeric:tabular-nums}.mny-score dt{max-width:8.5em;margin-top:8px;font-size:14px;line-height:1.35;color:#d8eadf}
+.mny-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:28px}.mny-ways>div{border-top:2px solid #a9ecc9;padding-top:16px}.mny-ways b{color:#fff;font-size:18px;line-height:1.3}.mny-ways p{margin:8px 0 0;font-size:16px}
+@media(max-width:1000px){.mny-ways{grid-template-columns:1fr 1fr}}@media(max-width:560px){.mny-ways{grid-template-columns:1fr;gap:24px}.mny-score{grid-template-columns:1fr 1fr}}
 .mny-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
 .mny-three figure{margin:0}.mny-three img{display:block;width:min(100%,260px);height:auto;margin:0 auto 24px}
 .mny-three figcaption b{display:block;color:#fff;font-size:20px;margin-bottom:4px}
@@ -563,7 +566,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
     </div>
     <div class="stage">
       <div class="glow"></div>
-      <div class="tv"><video data-src="media/tv-tour.mp4" poster="media/tv-forest-today.jpg" preload="none" muted loop playsinline width="1280" height="720" aria-label="The OpenBaya TV view cycling through Today, Tomorrow, Week and Coming up"></video></div>
+      <div class="tv"><video data-src="media/tv-tour.mp4" poster="media/tv-forest-today.jpg" preload="none" muted loop playsinline width="1280" height="720" aria-label="The OpenBaya TV view cycling through Today, Tomorrow, Week, Coming up and the Library"></video></div>
       <div class="phone"><video data-src="media/phone-tour.mp4" poster="media/phone-today.jpg" preload="none" muted loop playsinline width="585" height="1266" aria-label="The OpenBaya phone app: Today, smart capture, lists and themes"></video></div>
       <div class="float-tag t1">🔔 <span>Bins out tonight<small>Blue and green · 7 pm</small></span></div>
       <div class="float-tag t3">🎂 <span>Priya turns 9 tomorrow<small>Lego set to give back</small></span></div>
@@ -639,9 +642,43 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
   <div class="mny" id="money"><div class="wrap" style="padding-top:88px;padding-bottom:104px">
     <div class="head reveal">
       <div><span class="eyebrow">Money, for the adults only</span><h2>Know what's left until pay day, without giving anyone your bank login</h2></div>
-      <p class="lead">A budget from pay day to pay day, bills before they land, and who owes whom. Type it, say it or photograph the receipt. <b>It has its own lock, and children's phones can't open it.</b></p>
+      <p class="lead">A budget from pay day to pay day, bills before they land, and who owes whom. Photograph your receipts, bring in the bank's file, and they pair up by themselves. <b>It has its own lock, and children's phones can't open it.</b></p>
     </div>
     <div class="screens reveal"><img src="media/laptop-money.webp" width="1600" height="1013" loading="lazy" alt="Money on a laptop: £382.27 left of a £3,110 plan, with each budget line"><img class="iphone" src="media/phone-money.webp" width="585" height="1266" loading="lazy" alt="Money on a phone: £2,727.73 spent this period, £382.27 left"></div>
+    <div class="mny-move reveal">
+      <div class="phone"><video src="media/weekly-tour.mp4" poster="media/phone-money-match.webp" controls muted playsinline preload="none" width="584" height="1266" aria-label="Money on a phone: five receipts are read at once, the bank's file is chosen, each line finds its receipt, and one is opened with its items and photo"></video></div>
+      <div>
+        <h3>Photograph the receipt. The bank statement does the rest.</h3>
+        <p>No typing up the week's spending on a Sunday night. Snap receipts as you go, choose the bank's file once a week, and each receipt finds its line.</p>
+        <dl class="mny-score">
+          <div><dt>lines from the bank</dt><dd>10</dd></div>
+          <div><dt>receipts found their line</dt><dd>5</dd></div>
+          <div><dt>already in Money, spotted</dt><dd>4</dd></div>
+          <div><dt>things typed</dt><dd>0</dd></div>
+        </dl>
+        <ul class="mny-steps">
+          <li><b>Several receipts at once.</b> Pick the photos together and carry on. Your phone reads the shop, the date, the total and the items, and the photos go to no one but your own hub.</li>
+          <li><b>It pairs them up.</b> By amount and date, even when the bank is a few days behind the till. If two could fit, it asks instead of guessing.</li>
+          <li><b>Nothing counts twice.</b> A waiting receipt stays out of every total until its bank line arrives. Lines you've brought in before are passed over.</li>
+          <li><b>It knows your shops.</b> A shop you've used before brings its category with it.</li>
+        </ul>
+        <p class="mny-apps">That's the count from this recording of the real app, with a made-up family. The reading is sped up.</p>
+      </div>
+    </div>
+    <h3 class="mny-h reveal">One purchase, one finished entry</h3>
+    <div class="mny-three reveal">
+      <figure><img class="iphone" src="media/phone-money-data.webp" width="585" height="1266" loading="lazy" alt="Five receipts waiting, £164.45 in all, each with its shop, date and total"><figcaption><b>Receipts wait their turn</b>Nothing to fill in. Paid with cash instead? That's one tap.</figcaption></figure>
+      <figure><img class="iphone" src="media/phone-money-match.webp" width="585" height="1266" loading="lazy" alt="The bank's lines, with a receipt shown under each one it matches: 5 receipts joined"><figcaption><b>The bank's lines find them</b>Check it all before anything is saved, with anything unsure put in front of you.</figcaption></figure>
+      <figure><img class="iphone" src="media/phone-money-entry.webp" width="585" height="1266" loading="lazy" alt="An entry for £42.00 with the receipt's three items, its total and its photo"><figcaption><b>And it's all there</b>What you bought, item by item, with the photo. Handy when the school coat has to go back.</figcaption></figure>
+    </div>
+    <h3 class="mny-h reveal">Every way in, and a way back out</h3>
+    <div class="mny-ways reveal">
+      <div><b>Your bank's own file</b><p>CSV, Excel, OFX, QIF, CAMT or MT940. It finds the columns itself where it can, and remembers them for next week.</p></div>
+      <div><b>An Excel sheet that knows you</b><p>Paste the bank's lines and add categories, tags and shops from drop-downs made of your own lists.</p></div>
+      <div><b>Your whole setup in one workbook</b><p>Accounts, categories, payees, rules and exchange rates. Change hundreds of rows in Excel, bring it back and see every change first.</p></div>
+      <div><b>Undo any import</b><p>Not only the last one. Those that came after it go too, your receipts go back to waiting, and Redo returns the lot.</p></div>
+    </div>
+    <img class="mny-wide reveal" src="media/laptop-money-weekly.webp" width="1600" height="1013" loading="lazy" alt="The week's statement on a laptop: money out, new entries and 5 receipts joined, then each bank line with its category and its receipt">
     <div class="mny-move reveal">
       <div class="phone"><video src="media/money-tour.mp4" poster="media/phone-money.webp" controls muted playsinline preload="none" width="584" height="1266" aria-label="Money on a phone: another app's file is brought in, then reports, the budget and the forecast"></video></div>
       <div>
@@ -657,7 +694,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
     </div>
     <h3 class="mny-h reveal">Then everything is in one place</h3>
     <div class="mny-three reveal">
-      <figure><img class="iphone" src="media/phone-money-data.webp" width="585" height="1266" loading="lazy" alt="The Data screen: choose this week's statement, and receipts waiting"><figcaption><b>Keep it together</b>Current accounts, savings, cards, loans and cash, for both adults. Once a week, bring in the bank's statement: each line finds the receipt you photographed.</figcaption></figure>
+      <figure><img class="iphone" src="media/phone-money-accounts.webp" width="585" height="1266" loading="lazy" alt="All the family's accounts on one screen with their balances"><figcaption><b>Keep it together</b>Current accounts, savings, cards, loans and cash, for both adults, with one total for what you have.</figcaption></figure>
       <figure><img class="iphone" src="media/phone-money-reports.webp" width="585" height="1266" loading="lazy" alt="Spending by category as a ring chart, with the month before for comparison"><figcaption><b>See where it goes</b>By category, shop, month or person, next to the period before. When something creeps up you can see it, and decide what to cut.</figcaption></figure>
       <figure><img class="iphone" src="media/phone-money-plan.webp" width="585" height="1266" loading="lazy" alt="A budget from 25 November to 24 December with £382.27 left and what's left on each line"><figcaption><b>Plan what's next</b>A budget from pay day to pay day, bills before they land, a forecast of your balances, savings goals and a way out of debt.</figcaption></figure>
     </div>
@@ -1108,7 +1145,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
         <li><b>Lists</b>: shopping by aisle, "At M&S", fridge & cupboard, gifts with a budget.</li>
         <li><b>Themes</b>: Blossom, Midnight and Meadow (eleven in all).</li>
       </ol>
-      <p style="color:var(--muted)">And on the TV: <a href="media/tv-tour.mp4">the TV tour</a> (Today, Tomorrow, Week and Coming up in two themes). All screens show a made-up family.</p>
+      <p style="color:var(--muted)">And on the TV: <a href="media/tv-tour.mp4">the TV tour</a> (Today, Tomorrow, Week, Coming up and the Library). All screens show a made-up family.</p>
       <a class="btn ghost" href="guide.html">Read the full guide →</a>
     </div>
   </div>
@@ -1217,6 +1254,7 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
       <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo set to English (UK) for voice. A spare tablet works as a wall display too. It can show your Google and iCloud calendars. Times are UK time for now.</p></details>
       <details class="faq"><summary>Can I bring my history from another money app?</summary><p>Yes. Export it from that app as a file and choose it in Money, Data, Migration import. YNAB, Money Manager, Wallet, Spendee, Emma, Snoop and others are recognised; for anything else in CSV or Excel you match the columns. You see it all before it's saved, and one Undo takes it back.</p></details>
       <details class="faq"><summary>Does Money connect to my bank?</summary><p>No, and it never asks for a login. You add what you spend, or bring in a statement you've downloaded.</p></details>
+      <details class="faq"><summary>How do receipts find their bank line?</summary><p>By amount and date, then the shop's name. Photograph receipts through the week and keep them for the bank statement; when you bring the statement in, each line picks up its receipt. If two could fit, you're asked. A crumpled or faded receipt can be misread, so you see every line before it's saved, and the photo can stay with the entry.</p></details>
       <details class="faq"><summary>Can other people see my family's data?</summary><p>No. Your hub lives in your own Cloudflare account and devices must be paired with a code. There's no central OpenBaya service. See the <a href="privacy.html">privacy notice</a>.</p></details>
       <details class="faq"><summary>Is the Library safe for the children?</summary><p>Children's phones and the TV show only the children's and everyone's cards, and only adults can add or change things. YouTube plays only the links you saved, in YouTube's own player in privacy mode, with no YouTube app needed on the TV and nothing else suggested around it: no autoplay rabbit hole and no recommended videos beside the one you chose. Interactive pages can't reach the internet. You can still keep an eye on what you add, as with any screen time.</p></details>
       <details class="faq"><summary>Can we use it on holiday?</summary><p>Yes. Open the holiday TV's browser at your hub's address plus /tv, then Family → Add a TV on your phone, tick Guest TV and pick when it ends. It shows only what you send it, never your calendar or names, and stops working at that time. Your phones work as usual wherever you are.</p></details>
