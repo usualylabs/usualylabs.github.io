@@ -56,7 +56,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install OpenBaya from your phone</title>
-<meta name="description" content="Install OpenBaya, the free family display, from an iPhone or Android phone. No computer needed: every step with pictures.">
+<meta name="description" content="Set up OpenBaya, the free family display, in about five minutes on just your phone. No laptop, no commands, no GitHub account. Every step has a picture.">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=7">
 </head>
@@ -74,21 +74,40 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <a href="architecture.html">How it works</a>
         <a href="./#questions">Questions</a>
       </div>
-      <a class="btn primary" href="install.html">Install free</a>
+      <a class="btn primary" href="install-phone.html" aria-current="page">Install free</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
   </div>
 </header>
 
 <div class="page-hero"><div class="wrap narrow">
-  <span class="eyebrow">Install from your phone</span>
-  <h1>No computer needed. About 20 minutes, once.</h1>
-  <p class="lead">You make a small installer in your own free Cloudflare account, and it sets up OpenBaya for you. Your family's data stays in that account.</p>
+  <span class="eyebrow">New · Install from your phone</span>
+  <h1>Your own family cloud. Five minutes. Just your phone.</h1>
+  <p class="lead">No laptop, no command line, no GitHub account. Paste one short installer, tap Install, and it builds everything for you: a private database, the whole app, your password and your reminders, all in a free account that belongs to you.</p>
+  <ul class="ph-zero"><li><b>0</b> laptops</li><li><b>0</b> commands</li><li><b>0</b> GitHub accounts</li><li><b>£0</b> to pay</li></ul>
+  <p class="ph-small">Five minutes is for the setup once your free Cloudflare account is ready. Take your time if it's your first go.</p>
   <nav class="toc" aria-label="On this page"><a href="#files">1 · Get the files</a><a href="#installer">2 · Make the installer</a><a href="#code">3 · Get a code</a><a href="#install">4 · Install</a><a href="#family">5 · Your family</a><a href="#update">Updating</a><a href="#stuck">If you get stuck</a></nav>
 </div></div>
 <p id="said" role="status"></p>
 
+<section class="ph-show"><div class="wrap">
+    <div class="ph-row">
+      <figure><div class="phone"><img src="media/install/phone-ready.webp" width="585" height="1266" alt="The installer on a phone, with a setup password ready and one Install OpenBaya button" loading="lazy"></div><figcaption>Tap Install</figcaption></figure>
+      <figure><div class="phone"><img src="media/install/phone-sending.webp" width="585" height="1266" alt="The installer sending OpenBaya's files by itself" loading="lazy"></div><figcaption>It does the work</figcaption></figure>
+      <figure><div class="phone"><img src="media/install/phone-done.webp" width="585" height="1266" alt="OpenBaya is installed, with the family's own address" loading="lazy"></div><figcaption>It's yours</figcaption></figure>
+    </div>
+</div></section>
+
 <main class="doc phone-guide"><div class="wrap narrow">
+
+<h2 id="does">One tap does what used to need a laptop</h2>
+<ul class="ph-does">
+  <li><b>Makes your private database</b>, in your account and nobody else's.</li>
+  <li><b>Sends the whole app</b>, every screen of it, straight from your phone.</li>
+  <li><b>Locks it</b> with a setup password only you have.</li>
+  <li><b>Starts the clocks</b>, so reminders arrive and calendars stay fresh.</li>
+  <li><b>Updates the same way.</b> Choose the newer download, and everything your family saved stays.</li>
+</ul>
 
 <div class="note"><b>Before you start:</b> use Wi-Fi, as about 17 MB is downloaded and then sent. Use an ordinary browser tab, not a private or Incognito one. In the pictures, tap where the red outline is; numbers show the order.</div>
 
@@ -195,7 +214,7 @@ export default {
 <li><div class="say"><h3>Add everyone</h3><p>Type your setup password under <b>Setup key</b>. Add your household, yourself first, and tick <b>Child</b> for the children. Then tap <b>Create household</b>.</p></div><div class="taps"><figure class="tap"><img src="media/install/13-family.webp" width="780" height="1020" alt="The setup key box, then Create household, outlined in order" loading="lazy"></figure></div></li>
 <li><div class="say"><h3>Turn on notifications</h3><p>In <b>Family</b>, find <b>This device</b>. Turn notifications on, then tap <b>Send a test</b>.</p></div></li>
 </ol>
-<div class="note"><b>That's it.</b> Next, add <a href="install.html#others">everyone else's phones</a> and <a href="install.html#tv">the TV</a>. <a href="install.html#alexa">Alexa</a> is optional and does need a computer for 15 minutes.</div>
+<div class="note"><b>That's it. You're running your family's own private cloud, and you did it on a phone.</b> Next, add <a href="install.html#others">everyone else's phones</a> and <a href="install.html#tv">the TV</a>. <a href="install.html#alexa">Alexa</a> is optional and does need a computer for 15 minutes.</div>
 
 <h2 id="update">Updating later</h2>
 <ol class="steps">
@@ -215,7 +234,7 @@ export default {
 <tr><td>"Notifications are blocked" (Android)</td><td>Open your address in the browser, tap the icon at the left of the address bar, then <b>Permissions</b>, and allow notifications. Close OpenBaya fully and open it again.</td></tr>
 <tr><td>"The setup password has changed"</td><td>In Cloudflare, open <b>openbaya</b>, then <b>Settings</b>, and put <b>SETUP_KEY</b> back to your first password.</td></tr>
 </tbody></table></div>
-<p>Have a computer? <a href="install.html">Install with four lines instead</a>.</p>
+<div class="note"><b>Like to tinker?</b> To change the code, follow the <a href="install.html">install guide for a computer</a>.</div>
 
 </div></main>
 
@@ -231,7 +250,8 @@ export default {
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="architecture.html">How it works</a></li>
         <li><a href="./#questions">Questions</a></li>
-        <li><a href="install.html">Install free</a></li>
+        <li><a href="install-phone.html">Install from your phone</a></li>
+        <li><a href="install.html">Install from a computer</a></li>
         <li><a href="https://github.com/usualylabs/openbaya-home">GitHub</a></li>
         <li><a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/THREAT-MODEL.md">Threat model</a></li>
         <li><a href="https://github.com/usualylabs/openbaya-home/blob/main/CHANGELOG.md">Changelog</a></li>

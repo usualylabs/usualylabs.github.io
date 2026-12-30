@@ -585,3 +585,27 @@ html:is([data-palette="graphite"], [data-palette="editorial-night"]) .ar-card .n
   .phone-guide .steps > li { grid-template-columns: minmax(0, 1fr); }
   .phone-guide .taps { margin-left: -54px; }
 }
+
+/* ---------- Install from a phone: the home page's section and the guide's opening ---------- */
+.ph-zero { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ph-zero li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 650; }
+.ph-zero b { color: var(--coral); font-size: 1.35em; font-weight: 850; margin-right: 3px; }
+.center .ph-zero { justify-content: center; }
+.ph-small { color: var(--muted); font-size: 14.5px; margin: 14px 0 0; }
+.ph-row { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); justify-content: center; gap: 34px; margin-top: 44px; }
+.ph-row figure { margin: 0; text-align: center; }
+.ph-row .phone { width: 100%; }
+.ph-row .phone img { display: block; width: 100%; height: auto; }
+.ph-row figcaption { margin-top: 14px; font-weight: 750; }
+.ph-show { padding: 0 0 10px; }
+.ph-show .ph-row { margin-top: 10px; }
+.ph-go { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
+.ph-does { list-style: none; margin: 18px 0 30px; padding: 0; }
+.ph-does li { padding: 12px 0 12px 34px; border-top: 1px solid var(--line); position: relative; }
+.ph-does li::before { content: "✓"; position: absolute; left: 4px; color: var(--coral); font-weight: 850; }
+@media (max-width: 700px) {
+  .ph-row { gap: 10px; }
+  .ph-row .phone { padding: 4px; border-radius: 20px; }
+  .ph-row .phone img { border-radius: 16px; }
+  .ph-row figcaption { font-size: 14px; margin-top: 10px; }
+}

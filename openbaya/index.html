@@ -63,7 +63,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=6"><link rel="stylesheet" href="try.css">
+<link rel="stylesheet" href="site.css?v=7"><link rel="stylesheet" href="try.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenBaya","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, LG webOS, any browser, Amazon Alexa","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"url":"https://usualylabs.github.io/openbaya/","codeRepository":"https://github.com/usualylabs/openbaya-home","description":"A free, open-source, self-hosted family display: one calendar, lists and reminders across phones, TV and Alexa."}
 </script>
@@ -197,6 +197,7 @@ img{height:auto}
 .compare th.us{color:var(--coral)}
 .compare td.us{font-weight:700;background:color-mix(in srgb,var(--coral) 7%,transparent)}
 .compare tr:last-child td{border-bottom:0}
+@media(max-width:400px){.compare{font-size:12.5px}.compare th,.compare td{padding:9px 6px;overflow-wrap:anywhere}}
 /* ---------- Install ---------- */
 .install{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:44px}
 .term{background:#0f1424;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden}
@@ -206,7 +207,7 @@ img{height:auto}
 .term .ok{color:#7fe0b0}.term .dim{color:#7d86b5}.term .key{color:#ffc94a}
 .ai{margin-top:18px;background:linear-gradient(135deg,#2a1f45,#1d2a4a);color:#e9ecff;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
 .ai b{color:#fff}
-.ai .prompt{margin-top:12px;background:#0006;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#dfe3ff}
+.ai .prompt{overflow-wrap:anywhere;margin-top:12px;background:#0006;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#dfe3ff}
 .ai button{margin-top:12px;background:#fff;color:#1f2540;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
 @media(max-width:900px){.install{grid-template-columns:1fr}}
 /* ---------- Story ---------- */
@@ -564,7 +565,7 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
         <a href="architecture.html">How it works</a>
         <a href="#questions">Questions</a>
       </div>
-      <a class="btn primary" href="install.html">Install free</a>
+      <a class="btn primary" href="install-phone.html">Install free</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
   </div>
@@ -577,10 +578,10 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
       <h1 id="h">Your home already has a family display.<br><em>Switch it on.</em></h1>
       <p class="sub">OpenBaya weaves the phones, TV and Alexa you already own into one calm family hub: shared calendar, lists, reminders and gifts. It runs in <b>your own</b> free cloud, so nobody else ever sees your family's life.</p>
       <div class="ctas">
-        <a class="btn primary" href="install.html">Set it up in 15 minutes →</a>
+        <a class="btn primary" href="install-phone.html">Set up in 5 minutes on your phone →</a>
         <a class="btn ghost" href="#tour">▶ Watch the tour</a>
       </div>
-      <div class="trust"><span>No new hardware</span><span>No subscription</span><span>No ads or tracking in the app</span><span>Open source</span></div>
+      <div class="trust"><span>No laptop needed</span><span>No new hardware</span><span>No subscription</span><span>No ads or tracking in the app</span><span>Open source</span></div>
     </div>
     <div class="stage">
       <div class="glow"></div>
@@ -600,9 +601,26 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
     <div class="stat"><b>0</b><span>new gadgets to buy</span></div>
     <div class="stat"><b>4</b><span>screens: phone, TV, Alexa, Echo</span></div>
     <div class="stat"><b>11</b><span>hand-made themes</span></div>
-    <div class="stat"><b>15 min</b><span>from zero to your family's hub</span></div>
+    <div class="stat"><b>5 min</b><span>to set up, just on your phone</span></div>
   </div>
 </div>
+
+<section id="phone-install" class="ph-home" aria-labelledby="ph-h">
+  <div class="wrap center reveal">
+    <span class="eyebrow">New · No laptop needed</span>
+    <h2 id="ph-h">Your phone just became<br><span class="grad">the whole IT department.</span></h2>
+    <p class="lead">Your family's own private cloud, set up from the sofa. One tap builds the database, sends the app, locks it with your password and starts the reminders. Five minutes, once your free Cloudflare account is ready.</p>
+    <ul class="ph-zero"><li><b>0</b> laptops</li><li><b>0</b> commands</li><li><b>0</b> GitHub accounts</li><li><b>£0</b> to pay</li></ul>
+  </div>
+  <div class="wrap reveal">
+    <div class="ph-row">
+      <figure><div class="phone"><img src="media/install/phone-ready.webp" width="585" height="1266" alt="The installer on a phone, with a setup password ready and one Install OpenBaya button" loading="lazy"></div><figcaption>Tap Install</figcaption></figure>
+      <figure><div class="phone"><img src="media/install/phone-sending.webp" width="585" height="1266" alt="The installer sending OpenBaya's files by itself" loading="lazy"></div><figcaption>It does the work</figcaption></figure>
+      <figure><div class="phone"><img src="media/install/phone-done.webp" width="585" height="1266" alt="OpenBaya is installed, with the family's own address" loading="lazy"></div><figcaption>It's yours</figcaption></figure>
+    </div>
+    <div class="ph-go"><a class="btn primary" href="install-phone.html">Install from your phone →</a><a class="btn ghost" href="#install">I'd rather use a computer</a></div>
+  </div>
+</section>
 
 <section class="dark" id="try" aria-labelledby="try-h">
   <div class="wrap">
@@ -1225,9 +1243,9 @@ section.cta.dark{background:linear-gradient(180deg,#0e1915,#13241d)}
 
 <section style="background:var(--bg2)" id="install">
   <div class="wrap center reveal">
-    <span class="eyebrow">Get started</span>
+    <span class="eyebrow">For tinkerers</span>
     <h2>Four commands. One cup of tea.</h2>
-    <p class="lead">You need a free Cloudflare account, and either a phone or a computer. The setup does the rest and tells you what it's doing.</p>
+    <p class="lead">Want to change the code and make OpenBaya your own? Use a computer with Node.js and a free Cloudflare account. The setup script does the rest and tells you what it's doing. Only want to use it? <a href="install-phone.html">Your phone is enough</a>.</p>
   </div>
   <div class="wrap install">
     <div class="term reveal" aria-label="Terminal">
@@ -1247,7 +1265,7 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
     </div>
     <div class="reveal">
       <ol class="steps">
-        <li><b>Run the setup</b> <a href="install-phone.html">from your phone</a> or on any computer: it creates your hub in your own Cloudflare account.</li>
+        <li><b>Run the setup</b> on any computer: it creates your hub in your own Cloudflare account.</li>
         <li><b>Open it on your phone</b>, add it to the Home Screen, and set up your family.</li>
         <li><b>Add the others</b>: phones and the TV join with a 6-digit code.</li>
         <li><b>Optional:</b> <code>npm run setup:alexa</code> for your own Alexa skill, and Voice Monkey for spoken alerts.</li>
@@ -1266,9 +1284,9 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
   <div class="wrap narrow">
     <div class="center reveal"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
     <div style="margin-top:34px" class="reveal">
-      <details class="faq"><summary>What's the catch?</summary><p>Setup. There's no app-store button: someone spends 15 to 20 minutes setting it up, once, on a phone or a computer. And it's a free hobby project, so there's no helpline, only guides and GitHub.</p></details>
+      <details class="faq"><summary>What's the catch?</summary><p>Setup. There's no app-store button: someone follows the picture guide once, on their phone. It takes about 5 minutes when the free Cloudflare account is ready. And it's a free hobby project, so there's no helpline, only guides and GitHub.</p></details>
       <details class="faq"><summary>Is it really free, and will it stay free?</summary><p>Yes. The code is free and open source, and it's yours to keep even if we stop. A family's hub fits comfortably in Cloudflare's free plan, and there's nothing of ours to pay for. Alexa skills for your own account are free. Voice Monkey, for spoken alerts, has a free plan of 200 a month.</p></details>
-      <details class="faq"><summary>Do I need to be technical?</summary><p>For about 20 minutes, a little: you follow <a href="install-phone.html">a picture for each step on your phone</a>, or run four commands on a computer. A friend or an AI assistant can help. After that, everything happens on phones.</p></details>
+      <details class="faq"><summary>Do I need to be technical?</summary><p>No. You copy, paste and tap on your phone, with <a href="install-phone.html">a picture guide</a> beside you. No laptop, commands or GitHub account. If you do like to tinker, <a href="install.html">the computer guide</a> gives you all the code. After that, everything happens on phones.</p></details>
       <details class="faq"><summary>Which devices does it work on?</summary><p>iPhone and Android (as an installed web app with notifications), any TV with a browser (LG webOS has its own launcher), and Amazon Echo set to English (UK) for voice. A spare tablet works as a wall display too. It can show your Google and iCloud calendars. Times are UK time for now.</p></details>
       <details class="faq"><summary>Can I bring my history from another money app?</summary><p>Yes. Export it from that app as a file and choose it in Money, Data, Migration import. YNAB, Money Manager, Expense Manager, Wallet, Spendee, Emma, Snoop and others are recognised; for anything else in CSV, Excel, a database backup (.db) or XML you match the columns, accounts and categories yourself. Choose a start and end date to bring in only part of it. You see it all before it's saved, and one Undo takes it back.</p></details>
       <details class="faq"><summary>Can someone beside me read our balances?</summary><p>Not at a glance. Net worth, balances, plans and reports show as **** until you touch one, and hide again when you touch it again. Money also has its own lock.</p></details>
@@ -1304,7 +1322,7 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
   <div class="wrap reveal">
     <img src="logo.svg" alt="" style="height:96px">
     <h2>Tonight's bins could be on the TV</h2>
-    <div class="btns"><a class="btn primary" href="install.html">Start free</a></div>
+    <div class="btns"><a class="btn primary" href="install-phone.html">Start free on your phone</a></div>
   </div>
 </section>
 
@@ -1320,7 +1338,8 @@ with the setup key: <span class="key">k7m2q-x9p4t-…</span></pre>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="architecture.html">How it works</a></li>
         <li><a href="#questions">Questions</a></li>
-        <li><a href="install.html">Install free</a></li>
+        <li><a href="install-phone.html">Install from your phone</a></li>
+        <li><a href="install.html">Install from a computer</a></li>
         <li><a href="https://github.com/usualylabs/openbaya-home">GitHub</a></li>
         <li><a href="https://github.com/usualylabs/openbaya-home/blob/main/docs/THREAT-MODEL.md">Threat model</a></li>
         <li><a href="https://github.com/usualylabs/openbaya-home/blob/main/CHANGELOG.md">Changelog</a></li>
