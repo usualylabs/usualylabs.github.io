@@ -12,6 +12,7 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
 The page collects nothing about you and sets no cookies; it loads one script from Cloudflare Web Analytics to count visits anonymously. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
+- 1.6.2 (2026-12-30): Folder access for Claude has its own card under Technology, linking to GitHub.
 - 1.6.1 (2026-12-30): Technology card updated for Folder access for Claude 0.4.0, which reads the Windows app's newer data folder.
 - 1.6.0 (2026-12-30): a Technology card, with Folder access for Claude as its first project. Cards sit two by two on wide screens.
 - 1.5.0 (2026-12-30): a Refresh button beside the theme menu on every Usualy Labs page, for people who open the site from a home-screen shortcut.

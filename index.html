@@ -103,6 +103,10 @@ h1 span{color:var(--coral)}
 .list a{position:relative;z-index:1;font-weight:600}
 .go{margin-top:auto;font:700 15px system-ui,sans-serif;color:var(--coral)}
 .stat{display:inline-block;font:700 13px system-ui,sans-serif;background:var(--stat);color:var(--stat-ink);border-radius:999px;padding:3px 10px;width:fit-content}
+.proj{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--muted);font-size:14px;text-decoration:none}
+.proj:hover{border-color:var(--coral)}
+.proj-t{font-size:17px;font-weight:700;color:var(--ink)}
+.proj .soon{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--stat);color:var(--stat-ink)}
 .principles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:28px 0 0}
 .principles div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
 .principles b{display:block;color:var(--ink);margin-bottom:2px}
@@ -158,14 +162,17 @@ footer p{margin:6px 0}
 <span class="go">See OpenBaya, install it free →</span>
 </section>
 <section class="tile t4">
-<span class="ic" aria-hidden="true">🗂️</span>
-<h2><a href="https://github.com/usualylabs/folder-access-for-claude">Technology</a> <span class="soon">New</span></h2>
+<span class="ic" aria-hidden="true">💻</span>
+<h2>Technology</h2>
 <p>Small tools for understanding and checking the technology you use.</p>
 <span class="stat">1 project · free for personal use</span>
-<div class="chips"><span class="chip">AI privacy</span><span class="chip">Python 3.8+</span><span class="chip">Command line</span><span class="chip">Works offline</span></div>
-<span class="list"><b>Folder access for Claude</b>: see which folders the Claude AI assistant can reach on your computer, in one private page. It covers Claude Code, Cowork, connectors and plugins, the files Claude changed, the folders it viewed, and the services your command line tools are signed in to.</span>
-<span class="list">It only reads, sends nothing anywhere, and never keeps passwords or keys. The report stays on your computer. Unofficial, not made or endorsed by Anthropic.</span>
+<a class="proj" href="https://github.com/usualylabs/folder-access-for-claude">
+<span class="proj-t"><span aria-hidden="true">🗂️</span> Folder access for Claude <span class="soon">New</span></span>
+<span>See which folders the Claude AI assistant can reach on your computer, in one private page. It covers Claude Code, Cowork, connectors and plugins, the files Claude changed, the folders it viewed, and the services your command line tools are signed in to.</span>
+<span class="chips"><span class="chip">AI privacy</span><span class="chip">Python 3.8+</span><span class="chip">Command line</span><span class="chip">Works offline</span></span>
+<span>It only reads, sends nothing anywhere, and never keeps passwords or keys. The report stays on your computer. Unofficial, not made or endorsed by Anthropic.</span>
 <span class="go">See it on GitHub →</span>
+</a>
 </section>
 </main>
 
