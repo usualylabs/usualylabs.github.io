@@ -12,6 +12,7 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
 The page collects nothing about you and sets no cookies; it loads one script from Cloudflare Web Analytics to count visits anonymously. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
+- 1.7.1 (2026-12-30): all four cards in one row on wide screens, using more of the page width, with a shorter header.
 - 1.7.0 (2026-12-30): a Technology page with a card per tool, and a page explaining Folder access for Claude with screenshots.
 - 1.6.2 (2026-12-30): Folder access for Claude has its own card under Technology, linking to GitHub.
 - 1.6.1 (2026-12-30): Technology card updated for Folder access for Claude 0.4.0, which reads the Windows app's newer data folder.
