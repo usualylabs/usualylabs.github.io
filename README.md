@@ -7,10 +7,12 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
   - [Moving Home Checklist](https://usualylabs.github.io/interactive-htmls/tools/moving-home-checklist/): every place to update your address, grouped by area and ranked from do-now to can-wait.
   - [Standard Visitor Visa](https://usualylabs.github.io/interactive-htmls/tools/uk-standard-visitor-visa/): documents, sponsor advice and letters for bringing family or friends to the UK.
 - [Android apps](https://usualylabs.github.io/android-apps/): apps for your phone.
+- Technology: [Folder access for Claude](https://github.com/usualylabs/folder-access-for-claude), a private report of which folders Claude can reach on your computer.
 
 The page collects nothing about you and sets no cookies; it loads one script from Cloudflare Web Analytics to count visits anonymously. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
+- 1.6.0 (2026-12-30): a Technology card, with Folder access for Claude as its first project. Cards sit two by two on wide screens.
 - 1.5.0 (2026-12-30): a Refresh button beside the theme menu on every Usualy Labs page, for people who open the site from a home-screen shortcut.
 - 1.4.0 (2026-12-25): a new colour theme, Money (green), eleven in all plus Auto, shared with every Usualy Labs page. Blossom and Meadow are easier to read.
 - 1.3.0 (2026-12-24): four more colour themes (Emerald, Graphite, Editorial, Editorial night), ten in all plus Auto, shared with every Usualy Labs page.
