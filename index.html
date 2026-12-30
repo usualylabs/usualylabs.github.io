@@ -103,10 +103,6 @@ h1 span{color:var(--coral)}
 .list a{position:relative;z-index:1;font-weight:600}
 .go{margin-top:auto;font:700 15px system-ui,sans-serif;color:var(--coral)}
 .stat{display:inline-block;font:700 13px system-ui,sans-serif;background:var(--stat);color:var(--stat-ink);border-radius:999px;padding:3px 10px;width:fit-content}
-.proj{display:flex;flex-direction:column;gap:10px;margin-top:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--muted);font-size:14px;text-decoration:none}
-.proj:hover{border-color:var(--coral)}
-.proj-t{font-size:17px;font-weight:700;color:var(--ink)}
-.proj .soon{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--stat);color:var(--stat-ink)}
 .principles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:28px 0 0}
 .principles div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
 .principles b{display:block;color:var(--ink);margin-bottom:2px}
@@ -163,16 +159,12 @@ footer p{margin:6px 0}
 </section>
 <section class="tile t4">
 <span class="ic" aria-hidden="true">💻</span>
-<h2>Technology</h2>
+<h2><a href="technology/">Technology</a> <span class="soon">New</span></h2>
 <p>Small tools for understanding and checking the technology you use.</p>
-<span class="stat">1 project · free for personal use</span>
-<a class="proj" href="https://github.com/usualylabs/folder-access-for-claude">
-<span class="proj-t"><span aria-hidden="true">🗂️</span> Folder access for Claude <span class="soon">New</span></span>
-<span>See which folders the Claude AI assistant can reach on your computer, in one private page. It covers Claude Code, Cowork, connectors and plugins, the files Claude changed, the folders it viewed, and the services your command line tools are signed in to.</span>
-<span class="chips"><span class="chip">AI privacy</span><span class="chip">Python 3.8+</span><span class="chip">Command line</span><span class="chip">Works offline</span></span>
-<span>It only reads, sends nothing anywhere, and never keeps passwords or keys. The report stays on your computer. Unofficial, not made or endorsed by Anthropic.</span>
-<span class="go">See it on GitHub →</span>
-</a>
+<span class="stat">1 tool · free and open source</span>
+<div class="chips"><span class="chip">AI privacy</span><span class="chip">Open source</span></div>
+<span class="list"><a href="technology/folder-access-for-claude/">Folder access for Claude</a>: see which folders the Claude AI assistant can reach on your computer, in one private page. It only reads, and sends nothing.</span>
+<span class="go">Open Technology →</span>
 </section>
 </main>
 
@@ -185,7 +177,7 @@ footer p{margin:6px 0}
 <footer>
 <p><b>Usualy Labs</b> · Everything here is free general information and software, not professional advice of any kind (financial, tax, legal, medical or other). Provided as is, without warranty; to the fullest extent permitted by law, no liability is accepted for any loss arising from its use. Each tool and app has its own data sources, credits, privacy note and disclaimer.</p>
 <p>Privacy: this page sets no cookies and collects nothing about you; like every page on this site it counts visits anonymously with Cloudflare Web Analytics (no cookies, nothing that identifies you). It reads the two catalogues on this same site to show what's available; your theme choice is remembered only in your browser. Report problems on each project's GitHub Issues page; never post personal or company information there.</p>
-<p>© 2026 Usualy Labs. The source code of this page and of OpenBaya is MIT licensed. The interactive HTML tools, the Android apps and Folder access for Claude, and the Usualy Labs name, logo and artwork, are not open source and all rights are reserved; bundled libraries and fonts keep their own licences, listed in each project. Data and reference material come from public sources, credited in each tool, and remain the property of their owners under their own terms. Google Play is a trademark of Google LLC. Claude is a trademark of Anthropic, PBC.</p>
+<p>© 2026 Usualy Labs. The source code of this page, of OpenBaya and of Folder access for Claude is MIT licensed. The interactive HTML tools and the Android apps, and the Usualy Labs name, logo and artwork, are not open source and all rights are reserved; bundled libraries and fonts keep their own licences, listed in each project. Data and reference material come from public sources, credited in each tool, and remain the property of their owners under their own terms. Google Play is a trademark of Google LLC. Claude is a trademark of Anthropic, PBC.</p>
 </footer>
 </div>
 <script src="/interactive-htmls/tools.js"></script>

@@ -8,7 +8,7 @@ B=https://usualylabs.github.io; G=..; today=$(date +%F)
   echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   u(){ echo "  <url><loc>$B/$1</loc><lastmod>$today</lastmod></url>"; }
   u ""
-  for p in $(git ls-files 'openbaya/*.html'); do u "${p%index.html}"; done
+  for p in $(git ls-files 'openbaya/*.html' 'technology/*.html'); do u "${p%index.html}"; done
   u "interactive-htmls/"
   for s in $(grep -o '"slug": "[^"]*"' $G/interactive-htmls/tools.json | cut -d'"' -f4); do u "interactive-htmls/tools/$s/"; done
   for p in $(git -C $G/android-apps ls-files '*.html'); do u "android-apps/${p%index.html}"; done

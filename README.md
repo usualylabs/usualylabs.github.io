@@ -7,11 +7,12 @@ Home page for https://usualylabs.github.io/ - little helpers for a usual day.
   - [Moving Home Checklist](https://usualylabs.github.io/interactive-htmls/tools/moving-home-checklist/): every place to update your address, grouped by area and ranked from do-now to can-wait.
   - [Standard Visitor Visa](https://usualylabs.github.io/interactive-htmls/tools/uk-standard-visitor-visa/): documents, sponsor advice and letters for bringing family or friends to the UK.
 - [Android apps](https://usualylabs.github.io/android-apps/): apps for your phone.
-- Technology: [Folder access for Claude](https://github.com/usualylabs/folder-access-for-claude), a private report of which folders Claude can reach on your computer.
+- [Technology](https://usualylabs.github.io/technology/): tools for understanding and checking the technology you use. First one: [Folder access for Claude](https://usualylabs.github.io/technology/folder-access-for-claude/), a private report of which folders Claude can reach on your computer.
 
 The page collects nothing about you and sets no cookies; it loads one script from Cloudflare Web Analytics to count visits anonymously. Everything here is general information, not professional advice; see each tool or app for its sources, credits, privacy note and disclaimer.
 
 ## Version history
+- 1.7.0 (2026-12-30): a Technology page with a card per tool, and a page explaining Folder access for Claude with screenshots.
 - 1.6.2 (2026-12-30): Folder access for Claude has its own card under Technology, linking to GitHub.
 - 1.6.1 (2026-12-30): Technology card updated for Folder access for Claude 0.4.0, which reads the Windows app's newer data folder.
 - 1.6.0 (2026-12-30): a Technology card, with Folder access for Claude as its first project. Cards sit two by two on wide screens.
