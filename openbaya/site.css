@@ -570,3 +570,18 @@ html:is([data-palette="graphite"], [data-palette^="editorial"]) footer.site { bo
 html[data-palette="money"] .nav { --coral: #8fe3b8; --coral2: #8fe3b8; --on: #0d1a13; border-bottom-color: transparent; }
 html:is([data-palette="graphite"], [data-palette="editorial-night"]) .ar-card .n { color: var(--on); }
 .lock .note b { color: inherit; }
+
+/* Phone install guide: each step beside its picture, or above it on a phone */
+.phone-guide .steps { margin-top: 22px; }
+.phone-guide .steps > li { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px 32px; padding-bottom: 38px; }
+.phone-guide .steps h3 { margin: 4px 0 6px; }
+.phone-guide .say p { margin: 0 0 12px; }
+.phone-guide .say > :only-child, .phone-guide .steps > li:not(:has(.taps)) .say { grid-column: 1 / -1; }
+.phone-guide .tap { margin: 0; }
+.phone-guide .tap img { border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.phone-guide pre { max-height: 300px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; }
+.phone-guide .btn.primary { color: var(--on, #fff); }
+@media (max-width: 700px) {
+  .phone-guide .steps > li { grid-template-columns: minmax(0, 1fr); }
+  .phone-guide .taps { margin-left: -54px; }
+}
